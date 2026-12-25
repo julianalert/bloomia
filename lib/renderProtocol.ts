@@ -35,14 +35,14 @@ export function fillProtocolTemplate(
     "Libido",
   ];
   const FP_COLORS = [
-    "rgba(176,90,114,0.95)",
-    "rgba(176,90,114,0.95)",
-    "rgba(176,90,114,0.9)",
-    "rgba(192,120,64,0.8)",
-    "rgba(107,158,133,0.75)",
-    "rgba(107,158,133,0.65)",
-    "rgba(123,79,126,0.6)",
-    "rgba(123,79,126,0.5)",
+    "rgba(228,150,128,0.95)",
+    "rgba(228,150,128,0.95)",
+    "rgba(228,150,128,0.9)",
+    "rgba(246,172,120,0.8)",
+    "rgba(176,209,173,0.75)",
+    "rgba(176,209,173,0.65)",
+    "rgba(207,188,240,0.6)",
+    "rgba(207,188,240,0.5)",
   ];
   const scores = protocol.cover.fingerprint_scores ?? [];
   const wrapsHtml = FP_LABELS.map((label, i) => {

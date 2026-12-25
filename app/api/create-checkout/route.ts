@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
     const { orderId } = await req.json();
 
     const { data: order, error } = await supabase
-      .from("orders")
+      .from("bloomia_protocol_orders")
       .select("email, name")
       .eq("id", orderId)
       .single();
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
     });
 
     await supabase
-      .from("orders")
+      .from("bloomia_protocol_orders")
       .update({ stripe_session_id: session.id, status: "pending" })
       .eq("id", orderId);
 

@@ -1,6 +1,11 @@
+// What an order's intake_data can hold. The assessment (lib/quiz.ts) asks for:
+// symptoms, worst_symptom, stage, duration, hrt, conditions, wake_freq, diet,
+// activity, goals, age, name, email. The other fields are only on orders made
+// with the earlier, longer assessment.
 export interface IntakeData {
   // Step 1 — Symptoms
   symptoms?: string[];
+  // A symptom key (e.g. "night_sweats"); free text on older orders
   worst_symptom?: string;
   stage?: "peri_early" | "peri_late" | "menopause" | "post" | "unsure";
 

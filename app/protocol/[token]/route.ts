@@ -39,7 +39,7 @@ export async function GET(_req: NextRequest, { params }: { params: { token: stri
   }
 
   const { data: order, error } = await supabase
-    .from("orders")
+    .from("bloomia_protocol_orders")
     .select("intake_data, protocol_data, status")
     .eq("access_token", token)
     .single();

@@ -1,19 +1,19 @@
-// Called on Step 1 "Continue" — creates the order record immediately
-// with just the first step's data. Returns orderId stored in sessionStorage.
+// Called on the first answer saved: creates the order record with what has
+// been answered so far. Returns orderId, which the browser keeps in sessionStorage.
 
 import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 
 export async function POST(req: NextRequest) {
   try {
-    const { stepData } = await req.json();
+    const { stepData, currentStep } = await req.json();
 
     const { data, error } = await supabase
-      .from("orders")
+      .from("bloomia_protocol_orders")
       .insert({
         intake_data: stepData,
         status: "incomplete",
-        current_step: 1,
+        current_step: Number.isInteger(currentStep) && currentStep > 0 ? currentStep : 1,
       })
       .select("id")
       .single();

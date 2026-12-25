@@ -5,29 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sophie's Personalized Menopause Management Protocol</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: DM; src: url('/type/body.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+  @font-face { font-family: News; src: url('/type/editorial.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: News; src: url('/type/italic.woff2') format('woff2'); font-weight: 200 800; font-style: italic; font-display: swap; }
+
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --ink:         #1C1418;
-    --ink-soft:    #3A2F36;
-    --parchment:   #FAF6F0;
-    --parchment-2: #F2EBE1;
-    --border:      #E0D5C8;
-    --border-dark: #C8BCAF;
-    --rose:        #B05A72;
-    --rose-light:  #E8A4B5;
-    --rose-pale:   #F7EBEf;
-    --sage:        #6B9E85;
-    --sage-pale:   #EAF3EE;
-    --amber:       #C07840;
-    --amber-pale:  #FBF0E4;
-    --plum:        #7B4F7E;
-    --plum-pale:   #F0EAF5;
-    --text-main:   #2C2228;
-    --text-body:   #4A3E44;
-    --text-muted:  #8A7A82;
+    --ink:         #42142a;
+    --ink-soft:    #641838;
+    --parchment:   #fffcf8;
+    --parchment-2: #fff3ef;
+    --border:      #eadbdc;
+    --border-dark: #d5bdc3;
+    --rose:        #a51947;
+    --rose-light:  #ffbfa8;
+    --rose-pale:   #fce6e8;
+    --sage:        #3f7a5b;
+    --sage-pale:   #e6efe6;
+    --amber:       #b45422;
+    --amber-pale:  #ffeada;
+    --plum:        #62438a;
+    --plum-pale:   #f0e9fb;
+    --text-main:   #371b2a;
+    --text-body:   #594450;
+    --text-muted:  #735563;
   }
 
   @media print {
@@ -37,9 +41,9 @@
   }
 
   body {
-    background: #E8E0D8;
+    background: #f6e9e6;
     color: var(--text-main);
-    font-family: 'Inter', sans-serif;
+    font-family: DM, Arial, sans-serif;
     font-size: 14px;
     line-height: 1.65;
   }
@@ -67,7 +71,7 @@
     top: -80px; right: -80px;
     width: 320px; height: 320px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(176,90,114,0.25) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(228,150,128,0.25) 0%, transparent 70%);
   }
   .cover::after {
     content: '';
@@ -75,7 +79,7 @@
     bottom: -40px; left: -40px;
     width: 200px; height: 200px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(107,158,133,0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(176,209,173,0.15) 0%, transparent 70%);
   }
   .cover-top {
     display: flex;
@@ -86,7 +90,7 @@
     z-index: 1;
   }
   .doc-logo {
-    font-family: 'Playfair Display', serif;
+    font-family: News, Georgia, serif;
     font-size: 16px;
     color: rgba(255,255,255,0.55);
     letter-spacing: 0.04em;
@@ -110,7 +114,7 @@
     font-weight: 500;
   }
   .cover h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: News, Georgia, serif;
     font-size: 38px;
     font-weight: 400;
     line-height: 1.2;
@@ -119,7 +123,7 @@
   }
   .cover h1 em { font-style: italic; color: var(--rose-light); }
   .cover-name {
-    font-family: 'Playfair Display', serif;
+    font-family: News, Georgia, serif;
     font-size: 22px;
     font-style: italic;
     color: rgba(255,255,255,0.65);
@@ -179,7 +183,7 @@
     text-align: center;
   }
   .cover-meta-item .val {
-    font-family: 'Playfair Display', serif;
+    font-family: News, Georgia, serif;
     font-size: 18px;
     color: white;
     display: block;
@@ -231,7 +235,7 @@
     font-weight: 500;
   }
   .sec-meta h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: News, Georgia, serif;
     font-size: 24px;
     font-weight: 400;
     color: var(--ink);
@@ -299,7 +303,7 @@
     margin-bottom: 10px;
   }
   .protocol-card h4 {
-    font-family: 'Playfair Display', serif;
+    font-family: News, Georgia, serif;
     font-size: 16px;
     font-weight: 500;
     color: var(--ink);
@@ -368,7 +372,7 @@
     margin-bottom: 4px;
   }
   .tl-title {
-    font-family: 'Playfair Display', serif;
+    font-family: News, Georgia, serif;
     font-size: 16px;
     color: var(--ink);
     margin-bottom: 6px;
@@ -401,7 +405,7 @@
   .supp-table tbody tr {
     border-bottom: 1px solid var(--border);
   }
-  .supp-table tbody tr:nth-child(even) { background: rgba(250,246,240,0.8); }
+  .supp-table tbody tr:nth-child(even) { background: rgba(255,243,239,0.8); }
   .supp-table tbody td {
     padding: 12px 16px;
     color: var(--text-body);
@@ -456,7 +460,7 @@
     margin-bottom: 28px;
   }
   .doc-brief h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: News, Georgia, serif;
     font-size: 20px;
     font-weight: 400;
     margin-bottom: 18px;
@@ -541,7 +545,7 @@
     align-items: center;
   }
   .doc-footer-logo {
-    font-family: 'Playfair Display', serif;
+    font-family: News, Georgia, serif;
     font-size: 14px;
     color: var(--text-muted);
   }
@@ -567,7 +571,7 @@
     border: none;
     padding: 10px 20px;
     border-radius: 6px;
-    font-family: 'Inter', sans-serif;
+    font-family: DM, Arial, sans-serif;
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
@@ -637,35 +641,35 @@
       <p class="fp-title">Your Symptom Fingerprint</p>
       <div class="fingerprint">
         <div class="fp-bar-wrap">
-          <div class="fp-bar" style="height:72px; background: rgba(176,90,114,0.85);"></div>
+          <div class="fp-bar" style="height:72px; background: rgba(228,150,128,0.85);"></div>
           <div class="fp-label">Hot flashes</div>
         </div>
         <div class="fp-bar-wrap">
-          <div class="fp-bar" style="height:88px; background: rgba(176,90,114,0.95);"></div>
+          <div class="fp-bar" style="height:88px; background: rgba(228,150,128,0.95);"></div>
           <div class="fp-label">Night sweats</div>
         </div>
         <div class="fp-bar-wrap">
-          <div class="fp-bar" style="height:80px; background: rgba(176,90,114,0.9);"></div>
+          <div class="fp-bar" style="height:80px; background: rgba(228,150,128,0.9);"></div>
           <div class="fp-label">Sleep</div>
         </div>
         <div class="fp-bar-wrap">
-          <div class="fp-bar" style="height:64px; background: rgba(192,120,64,0.8);"></div>
+          <div class="fp-bar" style="height:64px; background: rgba(246,172,120,0.8);"></div>
           <div class="fp-label">Weight</div>
         </div>
         <div class="fp-bar-wrap">
-          <div class="fp-bar" style="height:56px; background: rgba(107,158,133,0.75);"></div>
+          <div class="fp-bar" style="height:56px; background: rgba(176,209,173,0.75);"></div>
           <div class="fp-label">Anxiety</div>
         </div>
         <div class="fp-bar-wrap">
-          <div class="fp-bar" style="height:48px; background: rgba(107,158,133,0.65);"></div>
+          <div class="fp-bar" style="height:48px; background: rgba(176,209,173,0.65);"></div>
           <div class="fp-label">Brain fog</div>
         </div>
         <div class="fp-bar-wrap">
-          <div class="fp-bar" style="height:36px; background: rgba(123,79,126,0.6);"></div>
+          <div class="fp-bar" style="height:36px; background: rgba(207,188,240,0.6);"></div>
           <div class="fp-label">Libido</div>
         </div>
         <div class="fp-bar-wrap">
-          <div class="fp-bar" style="height:28px; background: rgba(123,79,126,0.5);"></div>
+          <div class="fp-bar" style="height:28px; background: rgba(207,188,240,0.5);"></div>
           <div class="fp-label">Joint pain</div>
         </div>
       </div>

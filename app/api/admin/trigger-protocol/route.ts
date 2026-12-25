@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   // If no orderId given, grab the most recent order that has an email
   if (!orderId) {
     const { data, error } = await supabase
-      .from("orders")
+      .from("bloomia_protocol_orders")
       .select("id")
       .not("email", "is", null)
       .order("created_at", { ascending: false })
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
 
   // Fetch the full order
   const { data: order, error } = await supabase
-    .from("orders")
+    .from("bloomia_protocol_orders")
     .select("intake_data, email, name, status")
     .eq("id", orderId)
     .single();
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
   try {
     // Mark as paid so the rest of the system treats it correctly
     await supabase
-      .from("orders")
+      .from("bloomia_protocol_orders")
       .update({ status: "paid" })
       .eq("id", orderId);
 
@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
     const accessToken = randomBytes(24).toString("base64url");
 
     await supabase
-      .from("orders")
+      .from("bloomia_protocol_orders")
       .update({ status: "delivered", protocol_data: protocol, access_token: accessToken })
       .eq("id", orderId);
 
@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error(`✗ Protocol generation failed — order ${orderId}:`, err);
     await supabase
-      .from("orders")
+      .from("bloomia_protocol_orders")
       .update({ status: "failed", error_message: String(err) })
       .eq("id", orderId);
     return NextResponse.json({ error: String(err) }, { status: 500 });

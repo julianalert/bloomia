@@ -12,7 +12,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Missing orderId" }, { status: 400 });
     }
 
-    const { error } = await supabase.rpc("merge_intake_data", {
+    const { error } = await supabase.rpc("bloomia_merge_intake_data", {
       p_order_id: orderId,
       p_partial: stepData,
       p_step: currentStep,

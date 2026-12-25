@@ -1,0 +1,20 @@
+/* Payment confirmation */
+.done .prose{width:min(690px,100%);margin:0 auto;padding:clamp(28px,4.4vw,56px);text-align:center}
+.done .tick{width:72px;height:72px;margin:0 auto 26px}
+.done .tick svg{width:32px;height:32px}
+.done h1{font-size:clamp(2.3rem,3.6vw,3.2rem);line-height:1.06}
+.done h1 em{font-style:italic}
+.done .prose>p{margin-top:16px;font-size:1.05rem}
+.done .prose>p.muted{font-size:.94rem;color:var(--muted)}
+.done .next{margin:30px 0 8px;padding:24px 26px;border-radius:16px;background:var(--soft);text-align:left}
+.done .next ol{list-style:none;padding:0;margin:14px 0 0;display:grid}
+.done .next li{display:flex;gap:18px;align-items:baseline;padding:13px 0;border-top:1px solid #f1dcd9;color:#594450;line-height:1.5}
+.done .next li:first-child{border-top:0;padding-top:4px}
+.done .next li:last-child{padding-bottom:0}
+.done .next li>span{font:italic 400 1.75rem/1 var(--serif);letter-spacing:-.04em;color:var(--berry);flex:none;min-width:1.25em}
+.done .ref{overflow-wrap:anywhere}
+.done .link{margin-top:22px}
+@media(max-width:740px){
+  .done h1{font-size:2.2rem}
+  .done .next{padding:20px 18px}
+}

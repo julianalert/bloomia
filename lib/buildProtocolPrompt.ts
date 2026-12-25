@@ -35,28 +35,101 @@ const hrtContext: Record<string, string> = {
   stopped: "She recently stopped HRT.",
 };
 
+const durationLabels: Record<string, string> = {
+  lt6mo: "less than 6 months",
+  "6_12": "6–12 months",
+  "1_3yr": "1–3 years",
+  "3plus": "3+ years",
+};
+
+const dietLabels: Record<string, string> = {
+  omni: "omnivore",
+  pesc: "pescatarian",
+  veg: "vegetarian",
+  vegan: "vegan",
+  lowcarb: "low-carb / keto",
+  med: "Mediterranean",
+};
+
+const activityLabels: Record<string, string> = {
+  sed: "mostly sedentary",
+  light: "light (occasional walks)",
+  mod: "moderate (2–3 times a week)",
+  active: "active (4–5 times a week)",
+  very: "very active (daily)",
+};
+
+const conditionLabels: Record<string, string> = {
+  thyroid: "thyroid condition",
+  breast_cancer: "history of breast cancer",
+  cardio: "cardiovascular disease",
+  diabetes: "diabetes / insulin resistance",
+  osteo: "osteoporosis",
+};
+
+const SEVERITY_WORDS = ["", "mild", "moderate", "severe"];
+
+/** A profile line, left out entirely when the answer was not collected */
+const line = (label: string, value: string | number | undefined | null | false): string | null =>
+  value === undefined || value === null || value === false || value === "" ? null : `- ${label}: ${value}`;
+
 export function buildProtocolPrompt(data: IntakeData): string {
   const symptoms = data.symptoms ?? [];
-  const severity = data.severity ?? { hf: 0, sl: 0, mo: 0, wt: 0, fa: 0, bf: 0 };
-  const conditions = data.conditions ?? [];
+  const severity = data.severity ?? {};
+  const conditions = (data.conditions ?? []).filter((c) => c !== "none");
 
   const topSymptoms = symptoms.map((s) => symptomLabels[s] ?? s).join(", ");
 
-  const severityNarrative = [
-    severity.hf === 3 ? "severe hot flashes / night sweats" : severity.hf === 2 ? "moderate hot flashes" : null,
-    severity.sl === 3 ? "severely disrupted sleep" : severity.sl === 2 ? "moderately disrupted sleep" : null,
-    severity.mo === 3 ? "severe anxiety / mood instability" : severity.mo === 2 ? "moderate mood issues" : null,
-    severity.wt >= 2 ? "significant weight / body composition concerns" : null,
-    severity.fa >= 2 ? "notable fatigue" : null,
-    severity.bf >= 2 ? "brain fog affecting daily function" : null,
-  ]
-    .filter(Boolean)
+  // The assessment asks which symptom disrupts her life the most. Older orders
+  // rated every symptom 1–3 instead and typed the worst one in their own words;
+  // both are read here.
+  const worst = data.worst_symptom
+    ? symptomLabels[data.worst_symptom] ?? data.worst_symptom
+    : undefined;
+  const rated = symptoms
+    .filter((s) => severity[s] >= 2 && s !== data.worst_symptom)
+    .map((s) => `${SEVERITY_WORDS[severity[s]] ?? "notable"} ${symptomLabels[s] ?? s}`)
     .join("; ");
 
   const hasBreastCancerHistory = conditions.includes("breast_cancer");
   const safetyWarning = hasBreastCancerHistory
     ? "\n\nCRITICAL SAFETY: This woman has a history of breast cancer. Do NOT recommend HRT, phytoestrogens, black cohosh, red clover, or any estrogenic supplements. Focus exclusively on non-hormonal, evidence-based approaches."
     : "";
+
+  const sleep = [
+    data.sleep_hours ? `averaging ${data.sleep_hours}` : null,
+    data.wake_freq ? `waking ${data.wake_freq.toLowerCase()} per night` : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  const profile = [
+    `- Name: ${data.name}${data.age ? `, Age: ${data.age}` : ""}`,
+    `- Stage: ${stageLabels[data.stage ?? "unsure"] ?? data.stage}`,
+    `- Symptoms reported (${symptoms.length}): ${topSymptoms}`,
+    line("Most disruptive symptom, in her words or by her choice (make this the first priority)", worst),
+    line("Other severity ratings", rated),
+    line("Duration", durationLabels[data.duration ?? ""] ?? data.duration),
+    `- HRT status: ${hrtContext[data.hrt ?? "none"]}`,
+    `- Health conditions: ${conditions.length ? conditions.map((c) => conditionLabels[c] ?? c).join(", ") : "none reported"}`,
+    line("Current supplements/meds", data.current_supplements),
+    line(
+      "Diet style",
+      data.diet && `${dietLabels[data.diet] ?? data.diet}${data.diet_quality ? `, quality self-rated ${data.diet_quality}/5` : ""}`
+    ),
+    line("Dietary restrictions", data.diet_restrictions),
+    line("Nutrition challenges", (data.nutrition_challenges ?? []).join(", ").replace(/_/g, " ")),
+    line("Activity level", data.activity && (activityLabels[data.activity] ?? data.activity)),
+    line("Exercise she does or enjoys", (data.exercise ?? []).join(", ")),
+    line("Sleep", sleep),
+    line("Sleep disruptors", (data.sleep_disruptors ?? []).join(", ").replace(/_/g, " ")),
+    line("Stress level", data.stress),
+    line("Primary goals", (data.goals ?? []).join(", ").replace(/_/g, " ")),
+    line("Motivation level", data.motivation),
+    line("In her own words", data.free_text && `"${data.free_text}"`),
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   return `
 You are a specialist menopause health writer creating a deeply personalized Menopause Management Protocol document for a real woman.
@@ -65,28 +138,9 @@ The tone is warm, expert, and direct — like a brilliant friend who happens to 
 
 ## About ${data.name}
 
-- Name: ${data.name}, Age: ${data.age}
-- Stage: ${stageLabels[data.stage ?? "unsure"] ?? data.stage}
-- Symptoms reported (${symptoms.length}): ${topSymptoms}
-- Severity: ${severityNarrative || "mild across most symptoms"}
-- Duration: ${(data.duration ?? "")
-    .replace("lt6mo", "less than 6 months")
-    .replace("6_12", "6–12 months")
-    .replace("1_3yr", "1–3 years")
-    .replace("3plus", "3+ years")}
-- HRT status: ${hrtContext[data.hrt ?? "none"]}
-- Health conditions: ${conditions.length ? conditions.join(", ") : "none reported"}
-- Current supplements/meds: ${data.current_supplements || "none mentioned"}
-- Diet style: ${data.diet}, quality self-rated ${data.diet_quality}/5
-- Dietary restrictions: ${data.diet_restrictions || "none"}
-- Nutrition challenges: ${(data.nutrition_challenges ?? []).join(", ") || "none specified"}
-- Exercise: ${(data.exercise ?? []).join(", ") || "none currently"}, activity level: ${data.activity}
-- Sleep: averaging ${data.sleep_hours} hours, waking ${data.wake_freq} per night
-- Sleep disruptors: ${(data.sleep_disruptors ?? []).join(", ") || "unclear"}
-- Stress level: ${data.stress}
-- Primary goals: ${(data.goals ?? []).join(", ").replace(/_/g, " ")}
-- Motivation level: ${data.motivation}
-- In her own words: "${data.free_text || "not provided"}"
+${profile}
+
+Only the details listed above were asked. Do not invent anything about her that is not listed (her diet quality, restrictions, sleep environment, stress, or what she has tried): where a section needs a detail you do not have, give the recommendation that fits her symptoms and stage, and say what to adjust if her situation differs.
 ${safetyWarning}
 
 ## Your task

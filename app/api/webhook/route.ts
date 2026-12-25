@@ -13,7 +13,7 @@ export const runtime = "nodejs";
 async function processOrder(orderId: string, stripeSessionId: string) {
   try {
     const { data: order, error } = await supabase
-      .from("orders")
+      .from("bloomia_protocol_orders")
       .select("intake_data, email, name")
       .eq("id", orderId)
       .single();
@@ -21,7 +21,7 @@ async function processOrder(orderId: string, stripeSessionId: string) {
     if (error || !order) throw new Error("Order not found");
 
     await supabase
-      .from("orders")
+      .from("bloomia_protocol_orders")
       .update({ status: "paid", stripe_session_id: stripeSessionId })
       .eq("id", orderId);
 
@@ -30,7 +30,7 @@ async function processOrder(orderId: string, stripeSessionId: string) {
     const accessToken = randomBytes(24).toString("base64url");
 
     await supabase
-      .from("orders")
+      .from("bloomia_protocol_orders")
       .update({ status: "delivered", protocol_data: protocol, access_token: accessToken })
       .eq("id", orderId);
 
@@ -41,7 +41,7 @@ async function processOrder(orderId: string, stripeSessionId: string) {
   } catch (err) {
     console.error(`✗ Protocol generation failed — order ${orderId}:`, err);
     await supabase
-      .from("orders")
+      .from("bloomia_protocol_orders")
       .update({ status: "failed", error_message: String(err) })
       .eq("id", orderId);
   }
