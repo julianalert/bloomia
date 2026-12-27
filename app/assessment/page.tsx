@@ -109,8 +109,7 @@ export default function AssessmentPage() {
 
   useEffect(() => {
     if (!ready) return;
-    shownAt.current = Date.now();
-    track("step_viewed", { step: stepOf(current), step_key: current });
+    shownAt.current = Date.now(); // for the seconds reported with step_completed
   }, [ready, current]);
 
   const screens = screensFor(data);
@@ -261,7 +260,6 @@ export default function AssessmentPage() {
 
   function goBack() {
     if (index === 0 || saving) return;
-    track("step_back", { step: stepOf(screen.key), step_key: screen.key });
     setError(null);
     setCurrent(screens[index - 1].key);
     window.scrollTo({ top: 0 });

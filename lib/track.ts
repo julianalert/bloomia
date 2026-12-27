@@ -26,9 +26,7 @@ export type Attribution = Partial<
 
 export type TrackEvent =
   | "quiz_opened"
-  | "step_viewed"
   | "step_completed"
-  | "step_back"
   | "quiz_completed"
   | "result_viewed"
   | "order_viewed"
@@ -139,6 +137,8 @@ function saName(event: TrackEvent, props: TrackProps): string {
 
 export function track(event: TrackEvent, props: TrackProps = {}): void {
   if (typeof window === "undefined") return;
+  // A browser driven by a program (a test, a scraper) is not a visitor
+  if (navigator.webdriver) return;
   try {
     let orderId: string | null = props.order_id ?? null;
     try {
@@ -170,17 +170,14 @@ export function track(event: TrackEvent, props: TrackProps = {}): void {
       keepalive: true,
     }).catch(() => {});
 
-    // Views and back taps would only add noise there
-    if (event !== "step_viewed" && event !== "step_back") {
-      // Simple Analytics' own queue: holds events fired before its script has loaded
-      if (!window.sa_event) {
-        const queue = ((...args: unknown[]) => {
-          (queue.q = queue.q ?? []).push(args);
-        }) as Window["sa_event"] & { q?: unknown[][] };
-        window.sa_event = queue;
-      }
-      window.sa_event?.(saName(event, props));
+    // Simple Analytics' own queue: holds events fired before its script has loaded
+    if (!window.sa_event) {
+      const queue = ((...args: unknown[]) => {
+        (queue.q = queue.q ?? []).push(args);
+      }) as Window["sa_event"] & { q?: unknown[][] };
+      window.sa_event = queue;
     }
+    window.sa_event?.(saName(event, props));
 
     if (event === "quiz_completed") trackMetaLead();
     if (event === "checkout_started") trackMetaCheckout();

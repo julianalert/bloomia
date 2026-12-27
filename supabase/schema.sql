@@ -116,15 +116,16 @@ grant execute on function bloomia_merge_intake_data(uuid, jsonb, integer) to ser
 --
 -- event          step / step_key          answer
 -- quiz_opened    –                        –   (meta: utm_*, referrer, landing_page, resumed)
--- step_viewed    the screen shown         –
 -- step_completed the screen answered      chosen option(s); never typed text
--- step_back      the screen left          –
 -- quiz_completed –                        –   (meta: symptom_count, goal_count, stage)
 -- result_viewed  –                        –   (meta: symptom_count, feeling_count)
 -- order_viewed   –                        –   (meta: from_email)
 -- checkout_started                            (meta: source, addons)
 -- success_viewed
 -- upsell_viewed, upsell_accepted, upsell_declined   (meta: offer = full | starter)
+--
+-- Kept for 90 days: /api/cleanup-events removes older rows once a day, and
+-- /api/track stores at most 100 events per browser and none from crawlers.
 --
 -- session_id is one browser. order_id links to bloomia_protocol_orders once
 -- the first answer has been saved, so paid orders can be traced to a source.
