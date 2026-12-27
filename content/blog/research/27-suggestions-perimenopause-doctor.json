@@ -1,0 +1,281 @@
+{
+  "request": {
+    "view": "suggestions",
+    "terms": [
+      "perimenopause doctor"
+    ],
+    "limit": 60,
+    "minVolume": 40,
+    "maxDifficulty": 45,
+    "location": 2840,
+    "language": "en"
+  },
+  "cost": 0.01344,
+  "keywords": [
+    {
+      "keyword": "perimenopause doctor near me",
+      "volume": 1300,
+      "difficulty": 2,
+      "cpc": 11.75,
+      "competition": 0.49,
+      "intent": "navigational",
+      "trend": [
+        880,
+        1000,
+        1000,
+        1300,
+        1300,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1600,
+        1600
+      ]
+    },
+    {
+      "keyword": "perimenopause doctor",
+      "volume": 880,
+      "difficulty": 1,
+      "cpc": 16.4,
+      "competition": 0.12,
+      "intent": "informational",
+      "trend": [
+        590,
+        880,
+        590,
+        720,
+        720,
+        480,
+        390,
+        390,
+        480,
+        1000,
+        1900,
+        2400
+      ]
+    },
+    {
+      "keyword": "doctor for perimenopause",
+      "volume": 880,
+      "difficulty": 18,
+      "cpc": 13.41,
+      "competition": 0.17,
+      "intent": "informational",
+      "trend": [
+        1600,
+        1300,
+        1600,
+        720,
+        880,
+        390,
+        210,
+        390,
+        1300,
+        880,
+        320,
+        320
+      ]
+    },
+    {
+      "keyword": "doctor for perimenopause symptoms",
+      "volume": 320,
+      "difficulty": 16,
+      "cpc": 0.43,
+      "competition": 0.01,
+      "intent": "commercial",
+      "trend": [
+        390,
+        260,
+        140,
+        210,
+        480,
+        170,
+        50,
+        170,
+        260,
+        390,
+        480,
+        1000
+      ]
+    },
+    {
+      "keyword": "doctor recommended supplements for perimenopause",
+      "volume": 320,
+      "difficulty": 26,
+      "cpc": 3.88,
+      "competition": 1,
+      "intent": "transactional",
+      "trend": [
+        0,
+        210,
+        210,
+        320,
+        390,
+        320,
+        390,
+        390,
+        390,
+        480,
+        590,
+        480
+      ]
+    },
+    {
+      "keyword": "best perimenopause doctor near me",
+      "volume": 140,
+      "difficulty": 11,
+      "cpc": 13.54,
+      "competition": 0.48,
+      "intent": "commercial",
+      "trend": [
+        70,
+        90,
+        110,
+        140,
+        170,
+        140,
+        110,
+        140,
+        170,
+        170,
+        210,
+        210
+      ]
+    },
+    {
+      "keyword": "what doctor to see for perimenopause",
+      "volume": 70,
+      "difficulty": 20,
+      "cpc": 14.69,
+      "competition": 0.44,
+      "intent": "informational",
+      "trend": [
+        50,
+        70,
+        70,
+        90,
+        70,
+        70,
+        70,
+        70,
+        70,
+        90,
+        110,
+        90
+      ]
+    },
+    {
+      "keyword": "what doctor do you see for perimenopause",
+      "volume": 70,
+      "difficulty": 18,
+      "cpc": 10.62,
+      "competition": 0.49,
+      "intent": "informational",
+      "trend": [
+        40,
+        70,
+        50,
+        70,
+        50,
+        70,
+        70,
+        70,
+        70,
+        70,
+        110,
+        70
+      ]
+    },
+    {
+      "keyword": "best doctor for perimenopause",
+      "volume": 50,
+      "difficulty": 0,
+      "cpc": 4.4,
+      "competition": 0.61,
+      "intent": "commercial",
+      "trend": [
+        30,
+        40,
+        50,
+        70,
+        70,
+        30,
+        50,
+        40,
+        50,
+        40,
+        50,
+        30
+      ]
+    },
+    {
+      "keyword": "perimenopause symptoms doctor",
+      "volume": 50,
+      "difficulty": 17,
+      "cpc": null,
+      "competition": 0.03,
+      "intent": "informational",
+      "trend": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        20,
+        10,
+        10,
+        70,
+        170,
+        390
+      ]
+    },
+    {
+      "keyword": "perimenopause doctor specialist",
+      "volume": 50,
+      "difficulty": 9,
+      "cpc": 8.43,
+      "competition": 0.46,
+      "intent": "informational",
+      "trend": [
+        70,
+        70,
+        50,
+        20,
+        30,
+        20,
+        20,
+        20,
+        20,
+        70,
+        90,
+        70
+      ]
+    },
+    {
+      "keyword": "doctor for perimenopause near me",
+      "volume": 40,
+      "difficulty": 9,
+      "cpc": 17.1,
+      "competition": 0.72,
+      "intent": "transactional",
+      "trend": [
+        40,
+        30,
+        20,
+        40,
+        30,
+        20,
+        30,
+        30,
+        50,
+        50,
+        50,
+        40
+      ]
+    }
+  ],
+  "total": 12
+}

@@ -1,0 +1,39 @@
+{
+  "request": {
+    "view": "suggestions",
+    "terms": [
+      "perimenopause hormone test"
+    ],
+    "limit": 60,
+    "minVolume": 40,
+    "maxDifficulty": 45,
+    "location": 2840,
+    "language": "en"
+  },
+  "cost": 0.01212,
+  "keywords": [
+    {
+      "keyword": "hormone test perimenopause",
+      "volume": 880,
+      "difficulty": 13,
+      "cpc": 15.67,
+      "competition": 0.75,
+      "intent": "informational",
+      "trend": [
+        590,
+        880,
+        720,
+        720,
+        880,
+        720,
+        720,
+        1000,
+        1300,
+        880,
+        1000,
+        1000
+      ]
+    }
+  ],
+  "total": 1
+}

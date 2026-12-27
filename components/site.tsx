@@ -17,6 +17,7 @@ const links: [string, string][] = [
   ["/#how", "How it works"],
   ["/#inside", "What’s inside"],
   ["/#faq", "FAQs"],
+  ["/blog", "Blog"],
 ];
 
 /** Landing-page masthead: section links, the main call to action and a mobile menu. */
