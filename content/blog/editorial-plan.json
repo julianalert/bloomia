@@ -1,0 +1,942 @@
+[
+  {
+    "order": 1,
+    "slug": "perimenopause-fatigue",
+    "title": "Perimenopause Fatigue: Why You Are So Tired and What Helps",
+    "category": "body",
+    "primary": "perimenopause fatigue",
+    "secondary": [
+      "perimenopause exhaustion",
+      "tired perimenopause",
+      "tiredness perimenopause"
+    ],
+    "volume": 5400,
+    "kd": 0,
+    "brief": "The tiredness that sleep does not fix. What is known about why it happens in perimenopause (broken sleep, night sweats, heavy periods and low iron, mood), what else causes the same tiredness and is worth a blood test (thyroid, anemia, sleep apnea, depression), and what a woman can change this week. Say plainly which signs mean she should see a doctor soon, and which mean today.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 2,
+    "slug": "perimenopause-rage",
+    "title": "Perimenopause Rage: Why the Short Fuse, and What Helps",
+    "category": "mood-and-mind",
+    "primary": "perimenopause rage",
+    "secondary": [
+      "perimenopause and rage"
+    ],
+    "volume": 1900,
+    "kd": 4,
+    "brief": "The sudden anger that does not feel like her. What the research says about mood and the hormone swings of perimenopause, why broken sleep makes it worse, what helps in the moment and over weeks, and how to talk about it at home. Separate irritability from depression or anxiety that needs care, and give the crisis line where the style guide asks for it.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 3,
+    "slug": "perimenopause-test",
+    "title": "Is There a Test for Perimenopause? What Blood Tests Can Tell You",
+    "category": "is-it-perimenopause",
+    "primary": "perimenopause test",
+    "secondary": [
+      "tests for perimenopause",
+      "hormone test perimenopause",
+      "at home perimenopause test"
+    ],
+    "volume": 12100,
+    "kd": 2,
+    "brief": "The answer first: for most women over 45 the diagnosis is made from symptoms and periods, not from a test, and the guidelines say why (hormone levels swing day to day). When a doctor does order tests and what each one looks for, what at-home kits measure and their limits, and what to bring to the appointment instead. Cite the guidelines by name.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 4,
+    "slug": "perimenopause-insomnia",
+    "title": "Perimenopause Insomnia: Why You Cannot Sleep and What to Try",
+    "category": "sleep",
+    "primary": "perimenopause insomnia",
+    "secondary": [
+      "menopause insomnia",
+      "menopause sleep problems"
+    ],
+    "volume": 2900,
+    "kd": 8,
+    "brief": "Trouble falling asleep and staying asleep in perimenopause. What is known about the causes (night sweats, hormone changes, mood, age), what the guidelines recommend first (the behavioural method known as CBT-I) and what its steps are in plain words, what else is offered by a doctor, and the signs of another sleep problem (loud snoring with pauses, restless legs). No product, no dose.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 5,
+    "slug": "perimenopause-heart-palpitations",
+    "title": "Heart Palpitations in Perimenopause: When to Get Checked",
+    "category": "body",
+    "primary": "perimenopause heart palpitations",
+    "secondary": [
+      "heart palpitations in perimenopause",
+      "perimenopause and heart palpitations"
+    ],
+    "volume": 3600,
+    "kd": 5,
+    "brief": "The fluttering or pounding heart, often with a hot flash or at night. What studies say about how common it is, what can set it off, and what a doctor checks. This is a post where safety comes first: the warning signs that mean emergency care (chest pain, fainting, breathlessness) sit in the first screen, and the post never tells her it is 'just hormones'.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 6,
+    "slug": "can-you-get-pregnant-during-perimenopause",
+    "title": "Can You Get Pregnant During Perimenopause?",
+    "category": "is-it-perimenopause",
+    "primary": "can you get pregnant during perimenopause",
+    "secondary": [
+      "perimenopause and birth control"
+    ],
+    "volume": 6600,
+    "kd": 0,
+    "brief": "Yes, until menopause is confirmed: say it in the first sentence. Why ovulation still happens with irregular periods, what the guidelines say about how long contraception is needed (by age), why a missed period is not proof either way, and what to ask a doctor. Keep to the guidelines; name no brand of contraceptive.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 7,
+    "slug": "why-do-i-keep-waking-up-at-3am",
+    "title": "Why Do I Keep Waking Up at 3am? What Is Going On and What Helps",
+    "category": "sleep",
+    "primary": "why do i keep waking up at 3am",
+    "secondary": [
+      "waking up at 3am",
+      "how to stop waking up at 3am"
+    ],
+    "volume": 6600,
+    "kd": 25,
+    "brief": "The search closest to what Bloomia's customers describe. Why waking in the second half of the night is common in midlife (lighter sleep late in the night, night sweats, alcohol, worry, the clock-watching loop), what to do when it happens tonight, and what to change over two weeks. The signs that it is something else (sleep apnea, low mood). The assessment link fits best after the 'what to change' section.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 8,
+    "slug": "dizziness-perimenopause",
+    "title": "Dizziness in Perimenopause: Causes, What Helps, When to Get Checked",
+    "category": "body",
+    "primary": "dizziness perimenopause",
+    "secondary": [
+      "can perimenopause cause dizziness",
+      "perimenopause vertigo dizziness",
+      "is dizziness a symptom of perimenopause"
+    ],
+    "volume": 2400,
+    "kd": 0,
+    "brief": "Light-headedness and spinning in the perimenopause years. What studies do and do not show about a link, the common other causes (inner ear, blood pressure, low iron with heavy periods, anxiety, medication), what helps, and what a doctor checks. Say plainly which signs mean she should see a doctor soon, and which mean today.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 9,
+    "slug": "perimenopause-doctor",
+    "title": "Which Doctor to See for Perimenopause, and How to Find One Who Listens",
+    "category": "your-doctor",
+    "primary": "perimenopause doctor",
+    "secondary": [
+      "perimenopause doctor near me",
+      "menopause specialist",
+      "menopause specialist near me"
+    ],
+    "volume": 880,
+    "kd": 1,
+    "brief": "Who treats perimenopause (a family doctor, a gynecologist, a certified menopause practitioner), how to find one with the public directory of The Menopause Society, what to prepare (a symptom and period log, three questions, what she has tried), and what to do when she is told it is 'just stress'. Practical and US-first; link only to directories you opened.",
+    "status": "planned",
+    "format": "how-to"
+  },
+  {
+    "order": 10,
+    "slug": "night-sweats-before-period",
+    "title": "Night Sweats Before Your Period: Is It Perimenopause?",
+    "category": "sleep",
+    "primary": "night sweats before period",
+    "secondary": [
+      "can't sleep before period"
+    ],
+    "volume": 3600,
+    "kd": 4,
+    "brief": "Waking hot and damp in the days before a period. Why falling estrogen before a period can do it, how that differs from the night sweats of late perimenopause, the other causes of night sweats a doctor should rule out when they are drenching or come with fever or weight loss, and what helps her sleep through them.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 11,
+    "slug": "perimenopause-breast-pain",
+    "title": "Breast Pain in Perimenopause: Why It Happens and What Eases It",
+    "category": "body",
+    "primary": "perimenopause breast pain",
+    "secondary": [
+      "perimenopause breast tenderness"
+    ],
+    "volume": 5400,
+    "kd": 0,
+    "brief": "Sore, tender or heavy breasts in perimenopause. Why changing hormone levels can cause it, how cyclical pain differs from pain in one spot, what helps (fit of a bra, what the evidence says and does not say about diet changes), and the changes that need a doctor quickly (a lump, skin change, discharge, pain in one place that stays).",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 12,
+    "slug": "perimenopause-anxiety",
+    "title": "Perimenopause Anxiety: Why It Can Start Now, and What Helps",
+    "category": "mood-and-mind",
+    "primary": "perimenopause anxiety",
+    "secondary": [
+      "can perimenopause cause anxiety",
+      "perimenopause anxiety attacks"
+    ],
+    "volume": 2400,
+    "kd": 15,
+    "brief": "Anxiety that is new, or worse, in her forties. What the research says about perimenopause and anxiety, how a hot flash and a panic attack can feel alike, what helps (the approaches the guidelines name, and everyday changes), and when to ask for care. Give the crisis line where the style guide asks for it. Never suggest she can skip care.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 13,
+    "slug": "hot-flashes-during-period",
+    "title": "Hot Flashes During Your Period: Is It Perimenopause?",
+    "category": "body",
+    "primary": "hot flashes during period",
+    "secondary": [
+      "hot flashes before period"
+    ],
+    "volume": 5400,
+    "kd": 4,
+    "brief": "Hot flashes that come around her period, often years before periods stop. What is known about why (estrogen falls just before and during a period), how to tell it from other causes of flushing, and what it says about where she is in the transition. A table: hot flashes by timing and what each may mean.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 14,
+    "slug": "perimenopause-itching",
+    "title": "Itchy Skin in Perimenopause: Causes and What Calms It",
+    "category": "body",
+    "primary": "perimenopause itching",
+    "secondary": [
+      "itchy skin perimenopause",
+      "perimenopause itching at night"
+    ],
+    "volume": 4400,
+    "kd": 0,
+    "brief": "Itching with no rash, often worse at night. What is known about estrogen and skin dryness, the other causes worth ruling out (thyroid, liver, iron, a new product, medication), simple skin care that helps, and when itching needs a doctor. No product names.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 15,
+    "slug": "low-progesterone-symptoms",
+    "title": "Low Progesterone Symptoms: What They Are and What They Are Not",
+    "category": "glossary",
+    "primary": "low progesterone symptoms",
+    "secondary": [
+      "signs of low progesterone"
+    ],
+    "volume": 27100,
+    "kd": 0,
+    "brief": "A large search full of pages that sell tests and creams. Say what progesterone does, why levels fall and swing in perimenopause, which symptoms are plausibly linked and which claims have no evidence, and why a single blood level rarely settles it. Follow the endocrine and menopause societies; no supplement, no cream, no dose.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 16,
+    "slug": "can-perimenopause-cause-nausea",
+    "title": "Can Perimenopause Cause Nausea?",
+    "category": "body",
+    "primary": "can perimenopause cause nausea",
+    "secondary": [
+      "nausea from perimenopause",
+      "hot flashes with nausea"
+    ],
+    "volume": 5400,
+    "kd": 0,
+    "brief": "Answer first: nausea is reported by some women in perimenopause, often with hot flashes or around a period, and it has many other causes. What is and is not established, what else to rule out (pregnancy first, since it is still possible), what helps, and when to see a doctor.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 17,
+    "slug": "does-progesterone-cause-weight-gain",
+    "title": "Does Progesterone Cause Weight Gain?",
+    "category": "options",
+    "primary": "does progesterone cause weight gain",
+    "secondary": [
+      "can progesterone cause weight gain"
+    ],
+    "volume": 12100,
+    "kd": 0,
+    "brief": "Answer first with what trials and guidelines say, separating bloating and fluid from fat, and prescribed progesterone from the body's own. What actually drives weight change at midlife. Never advise starting, stopping or changing a prescription: that conversation is with her doctor.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 18,
+    "slug": "perimenopause-bloating",
+    "title": "Perimenopause Bloating: Why It Happens and What Eases It",
+    "category": "body",
+    "primary": "perimenopause bloating",
+    "secondary": [
+      "bloating in perimenopause"
+    ],
+    "volume": 2400,
+    "kd": 0,
+    "brief": "Bloating that comes and goes with the cycle or stays. What is known about hormones, fluid and the gut in perimenopause, what eases it, and the bloating that needs a doctor: persistent, with pain, with feeling full quickly or with a change in bowel habit. Say that last part early and plainly.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 19,
+    "slug": "perimenopause-and-headaches",
+    "title": "Perimenopause Headaches and Migraines: Why They Change and What Helps",
+    "category": "body",
+    "primary": "perimenopause and headaches",
+    "secondary": [
+      "headaches perimenopause",
+      "headaches with perimenopause"
+    ],
+    "volume": 3600,
+    "kd": 4,
+    "brief": "Why headaches and migraine often change in perimenopause (hormone swings, sleep), keeping a headache and period diary, what helps, and what a doctor may offer. The red flags of a headache that needs urgent care go in the first screen.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 20,
+    "slug": "sleep-aids-for-menopause",
+    "title": "Sleep Aids for Menopause: What the Evidence Says About Each Kind",
+    "category": "sleep",
+    "primary": "sleep aids for menopause",
+    "secondary": [
+      "what helps menopause sleep"
+    ],
+    "volume": 1900,
+    "kd": 3,
+    "brief": "A comparison by kind, never by product: the behavioural method the guidelines put first, what trials found for the over-the-counter kinds women ask about, the cautions the sleep and geriatric societies give for some of them, and what a doctor can prescribe. One table: kind, what the evidence shows, what to know. No brand, no dose, no link to a seller, no 'best'.",
+    "status": "planned",
+    "format": "comparison"
+  },
+  {
+    "order": 21,
+    "slug": "hip-pain-menopause",
+    "title": "Hip Pain in Menopause: Why Your Hips Ache and What Helps",
+    "category": "body",
+    "primary": "hip pain menopause",
+    "secondary": [
+      "aching hips menopause",
+      "menopause and hip joint pain"
+    ],
+    "volume": 4400,
+    "kd": 0,
+    "brief": "Aching hips in the menopause years. What is known (joint aches are common in the transition; tendon problems at the side of the hip are more common in women after 40), what helps (load, strength, sleep position), and the signs that need an examination. Links up to the joint pain post once it is live.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 22,
+    "slug": "strength-training-for-menopause-belly",
+    "title": "Strength Training for Menopause Belly: What It Can and Cannot Do",
+    "category": "options",
+    "primary": "strength training for menopause belly",
+    "secondary": [
+      "menopause belly"
+    ],
+    "volume": 2400,
+    "kd": 5,
+    "brief": "An honest how-to: why fat moves to the waist around menopause, what trials show strength training does (muscle, bone, some waist change) and does not (spot reduction), and a starter week a beginner can follow, as a numbered plan. The usual line about checking with a doctor before starting if she has a condition. No promise of a result.",
+    "status": "planned",
+    "format": "how-to"
+  },
+  {
+    "order": 23,
+    "slug": "perimenopause-cramps",
+    "title": "Perimenopause Cramps: Cramping With or Without a Period",
+    "category": "body",
+    "primary": "perimenopause cramps",
+    "secondary": [
+      "cramps but no period perimenopause"
+    ],
+    "volume": 1900,
+    "kd": 0,
+    "brief": "Cramps that are stronger, or that come without a period. Why irregular ovulation and heavier periods can do it, the other causes worth checking (fibroids, endometriosis, adenomyosis), what eases them, and when pelvic pain needs an appointment.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 24,
+    "slug": "low-estrogen-symptoms",
+    "title": "Low Estrogen Symptoms: The Signs, the Causes and What to Ask",
+    "category": "glossary",
+    "primary": "low estrogen symptoms",
+    "secondary": [
+      "signs of low estrogen"
+    ],
+    "volume": 27100,
+    "kd": 8,
+    "brief": "What estrogen does, which symptoms follow when it falls (hot flashes, night sweats, vaginal dryness, sleep), why levels in perimenopause are erratic and not simply low, and why a blood level is rarely the answer over 45. What to ask a doctor. Follow the guidelines; no supplement and no dose.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 25,
+    "slug": "bleeding-between-periods-perimenopause",
+    "title": "Bleeding Between Periods in Perimenopause: What Needs Checking",
+    "category": "body",
+    "primary": "bleeding between periods perimenopause",
+    "secondary": [
+      "spotting perimenopause"
+    ],
+    "volume": 3600,
+    "kd": 8,
+    "brief": "Spotting and bleeding between periods. What irregular ovulation does to bleeding, and the clear list from the gynecology guidelines of bleeding that should always be checked (very heavy, after sex, between periods that keeps happening, any bleeding after 12 months without a period). This post leans toward 'get it checked': never reassure past the guidelines.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 26,
+    "slug": "perimenopause-brain-fog",
+    "title": "Perimenopause Brain Fog: Why Words Go Missing and What Helps",
+    "category": "mood-and-mind",
+    "primary": "perimenopause brain fog",
+    "secondary": [
+      "menopause brain fog"
+    ],
+    "volume": 2400,
+    "kd": 14,
+    "brief": "Forgetting words and losing the thread. What the long-term studies of women in the transition found (real, usually mild, and for most it improves after), how sleep and mood feed it, what helps, and how it differs from the signs of dementia that need an assessment.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 27,
+    "slug": "perimenopause-restless-legs",
+    "title": "Restless Legs in Perimenopause: Why Your Legs Will Not Settle at Night",
+    "category": "sleep",
+    "primary": "perimenopause restless legs",
+    "secondary": [
+      "restless legs menopause"
+    ],
+    "volume": 390,
+    "kd": 0,
+    "brief": "The urge to move the legs at night. What restless legs syndrome is, what studies say about midlife women, the link with low iron that makes a blood test worth asking for, what helps, and when it needs treatment.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 28,
+    "slug": "heavy-periods-perimenopause",
+    "title": "Heavy Periods in Perimenopause: What Is Normal and When to Get Help",
+    "category": "body",
+    "primary": "heavy periods perimenopause",
+    "secondary": [
+      "perimenopause periods"
+    ],
+    "volume": 3600,
+    "kd": 6,
+    "brief": "Flooding and long periods. How to tell heavy from too heavy (the measures doctors use), why it happens, the link with low iron and tiredness, what a doctor can offer, and when it is urgent. A table of 'common' against 'get it checked'.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 29,
+    "slug": "when-does-perimenopause-start",
+    "title": "When Does Perimenopause Start? The Usual Age and the First Signs",
+    "category": "is-it-perimenopause",
+    "primary": "when does perimenopause start",
+    "secondary": [
+      "perimenopause at what age"
+    ],
+    "volume": 33100,
+    "kd": 14,
+    "brief": "Answer first: most often in the mid-forties, sometimes the late thirties, with the figures from a public health body. What the first signs usually are, what makes it earlier, and what 'early' and 'premature' menopause mean. A big search at low difficulty: this is the first of the pillar questions.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 30,
+    "slug": "hair-loss-menopause",
+    "title": "Menopause Hair Loss: Why Hair Thins and What Is Known to Help",
+    "category": "body",
+    "primary": "hair loss menopause",
+    "secondary": [
+      "perimenopause hair loss",
+      "thinning hair menopause"
+    ],
+    "volume": 5400,
+    "kd": 7,
+    "brief": "Thinning hair in perimenopause and after. The usual pattern, the other causes a blood test can find (iron, thyroid), what dermatology guidance says helps and how long anything takes, and what has no evidence. Name treatments only as the guidance does, with no brand and no dose.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 31,
+    "slug": "perimenopause-diet",
+    "title": "Perimenopause Diet: What the Evidence Says About Eating in Your 40s",
+    "category": "options",
+    "primary": "perimenopause diet",
+    "secondary": [
+      "what to eat in perimenopause"
+    ],
+    "volume": 4400,
+    "kd": 9,
+    "brief": "One row per change women are told to make (protein, fibre, calcium and vitamin D from food, a Mediterranean pattern, less alcohol, soy foods): what was studied, what the guidelines say, how strong the evidence is. Then what is sold for this and not supported, said plainly. No calorie target, no supplement, no promise about weight.",
+    "status": "planned",
+    "format": "comparison"
+  },
+  {
+    "order": 32,
+    "slug": "perimenopause-low-libido",
+    "title": "Low Libido in Perimenopause: Why Desire Changes and What Helps",
+    "category": "body",
+    "primary": "perimenopause low libido",
+    "secondary": [
+      "vaginal dryness perimenopause"
+    ],
+    "volume": 720,
+    "kd": 13,
+    "brief": "Desire that fades, and sex that has become uncomfortable. What changes (hormones, dryness, sleep, mood, the relationship), what the guidelines say helps for dryness and for desire, and how to raise it with a doctor. Plain and adult in tone, never coy.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 33,
+    "slug": "average-age-for-menopause",
+    "title": "The Average Age for Menopause, and What Changes It",
+    "category": "is-it-perimenopause",
+    "primary": "average age for menopause",
+    "secondary": [
+      "average age menopause"
+    ],
+    "volume": 18100,
+    "kd": 11,
+    "brief": "Answer first with the figure and its source for the US. The normal range, what makes it earlier or later (smoking, surgery, family history), what early and premature menopause are, and why her mother's age is a hint and not a forecast.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 34,
+    "slug": "perimenopause-and-joint-pain",
+    "title": "Joint Pain in Perimenopause: Why Everything Aches and What Helps",
+    "category": "body",
+    "primary": "perimenopause and joint pain",
+    "secondary": [
+      "joint pain in perimenopause",
+      "joint pain and menopause"
+    ],
+    "volume": 3600,
+    "kd": 8,
+    "brief": "Stiff, aching joints in the transition. What studies show about how common it is, what is and is not known about estrogen and joints, how it differs from arthritis that needs treatment, and what helps (movement, strength, sleep, weight on the joints). The pillar of the aches cluster: the hip post links up to it.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 35,
+    "slug": "perimenopause-supplements",
+    "title": "Perimenopause Supplements: What the Evidence Actually Says",
+    "category": "options",
+    "primary": "perimenopause supplements",
+    "secondary": [
+      "supplements for perimenopause"
+    ],
+    "volume": 14800,
+    "kd": 10,
+    "brief": "The post where trust is won or lost. For each supplement women ask about, say what the trials and The Menopause Society's position found, in a table: tested for what, what was found, what is unknown, known risks and interactions. No dose, no brand, no link to a seller, no 'best'. Say that supplements are not checked like medicines and that she should tell her doctor what she takes.",
+    "status": "planned",
+    "format": "comparison"
+  },
+  {
+    "order": 36,
+    "slug": "how-long-does-menopause-last",
+    "title": "How Long Does Menopause Last? Symptoms Year by Year",
+    "category": "is-it-perimenopause",
+    "primary": "how long does menopause last",
+    "secondary": [
+      "how long do menopause symptoms last"
+    ],
+    "volume": 33100,
+    "kd": 13,
+    "brief": "Sort out the words first (menopause is one day; the symptoms last years), then give what the long-term studies found about how long hot flashes and other symptoms go on, and why it varies. A timeline table.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 37,
+    "slug": "perimenopause-at-35",
+    "title": "Perimenopause at 35: Is It Possible, and What Else It Could Be",
+    "category": "is-it-perimenopause",
+    "primary": "perimenopause at 35",
+    "secondary": [
+      "perimenopause at 36",
+      "perimenopause at 37",
+      "perimenopause at 38"
+    ],
+    "volume": 880,
+    "kd": 16,
+    "brief": "For the woman told she is too young. How often the transition starts in the late thirties, what premature ovarian insufficiency is and why it needs a doctor, what else causes the same symptoms at 35 to 38, and how to ask for an assessment. One page for 35 to 38: do not split it.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 38,
+    "slug": "does-hrt-cause-weight-gain",
+    "title": "Does HRT Cause Weight Gain? What the Trials Found",
+    "category": "options",
+    "primary": "does hrt cause weight gain",
+    "secondary": [
+      "does hormone replacement therapy cause weight gain"
+    ],
+    "volume": 8100,
+    "kd": 10,
+    "brief": "Answer first with what the large trials and the guidelines say. Why weight changes at midlife with or without hormone therapy, what bloating at the start is, and what to raise with her prescriber. Never advise for or against treatment.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 39,
+    "slug": "stages-of-menopause",
+    "title": "The Stages of Menopause: Perimenopause, Menopause, Postmenopause",
+    "category": "glossary",
+    "primary": "stages of menopause",
+    "secondary": [
+      "menopause stages"
+    ],
+    "volume": 5400,
+    "kd": 13,
+    "brief": "The reference page for the words. Each stage: what defines it, the usual ages, what periods and symptoms do, with one table. Mention the staging system clinicians use, in plain words. Links to the two 'versus' posts and to the age posts.",
+    "status": "planned",
+    "format": "glossary"
+  },
+  {
+    "order": 40,
+    "slug": "menopause-night-sweats",
+    "title": "Menopause Night Sweats: Why They Happen and What Helps You Sleep",
+    "category": "sleep",
+    "primary": "menopause night sweats",
+    "secondary": [
+      "perimenopause night sweats",
+      "how to stop night sweats",
+      "hot flashes at night"
+    ],
+    "volume": 1900,
+    "kd": 22,
+    "brief": "Night sweats in perimenopause and after. What is understood about why, what helps in the bedroom tonight, what the guidelines say works when they keep breaking her sleep (hormonal and non-hormonal, named as the guidelines name them), and the night sweats that are not menopause and need checking.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 41,
+    "slug": "premenopause-vs-perimenopause",
+    "title": "Premenopause vs Perimenopause: What Is the Difference?",
+    "category": "glossary",
+    "primary": "premenopause vs perimenopause",
+    "secondary": [
+      "premenopausal vs perimenopausal"
+    ],
+    "volume": 9900,
+    "kd": 16,
+    "brief": "Two words people mix up. A side-by-side table (what it means, periods, symptoms, fertility, typical age), how a clinician works out which applies, and why 'premenopause' is used loosely. The post never tells her which one she is in.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 42,
+    "slug": "perimenopause-vs-menopause",
+    "title": "Perimenopause vs Menopause: What Changes, and How It Is Worked Out",
+    "category": "is-it-perimenopause",
+    "primary": "perimenopause vs menopause",
+    "secondary": [
+      "difference between perimenopause and menopause"
+    ],
+    "volume": 9900,
+    "kd": 18,
+    "brief": "Side-by-side table first, then the practical differences: periods, pregnancy, symptoms, what a doctor offers at each, and what changes once twelve months have passed without a period. It explains how the stage is worked out; it never tells her which one she is in.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 43,
+    "slug": "how-long-does-perimenopause-last",
+    "title": "How Long Does Perimenopause Last?",
+    "category": "is-it-perimenopause",
+    "primary": "how long does perimenopause last",
+    "secondary": [
+      "how long is perimenopause"
+    ],
+    "volume": 12100,
+    "kd": 18,
+    "brief": "Answer first with the range and its source. The early and late phases and how periods mark them, what makes it shorter or longer, and the signs that the end is near.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 44,
+    "slug": "irregular-periods-perimenopause",
+    "title": "Irregular Periods in Perimenopause: What to Expect, Phase by Phase",
+    "category": "body",
+    "primary": "irregular periods perimenopause",
+    "secondary": [
+      "perimenopause irregular periods",
+      "perimenopause periods"
+    ],
+    "volume": 14800,
+    "kd": 12,
+    "brief": "How cycles change from early to late perimenopause (shorter first, then skipped), what is within the normal range, how to track it, and the bleeding that always needs checking. Links to the heavy periods and between-periods posts.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 45,
+    "slug": "what-are-the-34-symptoms-of-perimenopause",
+    "title": "The 34 Symptoms of Perimenopause: The List, and Where It Comes From",
+    "category": "is-it-perimenopause",
+    "primary": "what are the 34 symptoms of perimenopause",
+    "secondary": [
+      "34 symptoms of perimenopause"
+    ],
+    "volume": 5400,
+    "kd": 18,
+    "brief": "Give the list people look for, grouped by body system, and be honest that '34' is a popular number and not a medical one. For each group: how well established the link is, and the post of ours that goes deeper. A hub page for the cluster.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 46,
+    "slug": "what-does-progesterone-do",
+    "title": "What Does Progesterone Do? A Plain Guide for Your Forties",
+    "category": "glossary",
+    "primary": "what does progesterone do",
+    "secondary": [
+      "progesterone function"
+    ],
+    "volume": 12100,
+    "kd": 17,
+    "brief": "What the hormone does in the cycle, in pregnancy and for sleep and mood, why it falls first in perimenopause, and why it is prescribed with estrogen. A definition page: short, exact, sourced from endocrine references.",
+    "status": "planned",
+    "format": "glossary"
+  },
+  {
+    "order": 47,
+    "slug": "menopause-belly",
+    "title": "Menopause Belly: Why Your Waist Changes and What Is in Your Control",
+    "category": "body",
+    "primary": "menopause belly",
+    "secondary": [
+      "menopause belly fat"
+    ],
+    "volume": 3600,
+    "kd": 13,
+    "brief": "Why fat moves to the middle around menopause even when weight does not change, what it means for health, and what the evidence supports (strength, protein, sleep, alcohol). No promise, no before and after. Links to the strength training post.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 48,
+    "slug": "hrt-side-effects",
+    "title": "HRT Side Effects: The Common, the Rare and What to Report",
+    "category": "options",
+    "primary": "hrt side effects",
+    "secondary": [
+      "hormone replacement therapy side effects"
+    ],
+    "volume": 12100,
+    "kd": 21,
+    "brief": "From the guidelines and the public health pages: the side effects women notice in the first months, the risks that depend on age, type and route, and the symptoms to report at once. A table. Never a recommendation to start, stop or change: the decision is hers with her prescriber.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 49,
+    "slug": "perimenopause-weight-gain",
+    "title": "Perimenopause Weight Gain: Why It Happens and What Helps",
+    "category": "body",
+    "primary": "perimenopause weight gain",
+    "secondary": [
+      "weight gain in perimenopause"
+    ],
+    "volume": 5400,
+    "kd": 24,
+    "brief": "What the long-term studies show about weight and body shape through the transition (age and muscle loss more than hormones alone), the part sleep plays, and what is worth doing. No calorie target, no promise.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 50,
+    "slug": "hrt-pros-and-cons",
+    "title": "HRT Pros and Cons: What the Guidelines Say in 2027",
+    "category": "options",
+    "primary": "hrt pros and cons",
+    "secondary": [
+      "benefits of hrt"
+    ],
+    "volume": 2900,
+    "kd": 26,
+    "brief": "A fair two-column table from the current position statements: what hormone therapy is shown to help, the risks and who they apply to, who should not take it, and the alternatives. Written so she can take it to an appointment.",
+    "status": "planned",
+    "format": "comparison"
+  },
+  {
+    "order": 51,
+    "slug": "what-is-perimenopause",
+    "title": "What Is Perimenopause? A Clear Guide to the Years Before Menopause",
+    "category": "is-it-perimenopause",
+    "primary": "what is perimenopause",
+    "secondary": [
+      "perimenopause meaning",
+      "perimenopause definition"
+    ],
+    "volume": 49500,
+    "kd": 24,
+    "brief": "The pillar definition: what it is, when it starts, how long it lasts, what happens to hormones and periods, the common symptoms, how it is diagnosed, and what can be done. Every section links down to the post that owns the detail.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 52,
+    "slug": "does-hormone-replacement-therapy-cause-cancer",
+    "title": "Does HRT Cause Cancer? What the Research Shows",
+    "category": "options",
+    "primary": "does hormone replacement therapy cause cancer",
+    "secondary": [
+      "can hrt cause cancer"
+    ],
+    "volume": 4400,
+    "kd": 23,
+    "brief": "The most careful post of the plan. Give the figures as the guidelines and cancer institutes give them (absolute risk, by type of therapy and length of use), what changed since the 2002 study, and what remains uncertain. No reassurance and no alarm beyond the sources; every figure cited inline.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 53,
+    "slug": "perimenopause-treatment",
+    "title": "Perimenopause Treatment: Every Option, and What Each Is For",
+    "category": "options",
+    "primary": "perimenopause treatment",
+    "secondary": [
+      "treatment for perimenopause"
+    ],
+    "volume": 9900,
+    "kd": 24,
+    "brief": "The map of the options by symptom (hot flashes, sleep, mood, periods, vaginal dryness): hormone therapy, non-hormonal prescriptions, behavioural methods, everyday changes, with what the guidelines say about each. One table by symptom. The pillar of the 'options' cluster.",
+    "status": "planned",
+    "format": "comparison"
+  },
+  {
+    "order": 54,
+    "slug": "perimenopause-depression",
+    "title": "Perimenopause Depression: The Signs, the Risk and Getting Help",
+    "category": "mood-and-mind",
+    "primary": "perimenopause depression",
+    "secondary": [
+      "depression in perimenopause"
+    ],
+    "volume": 2400,
+    "kd": 28,
+    "brief": "What the guidelines on perimenopausal depression say: who is most at risk, how it shows, how it differs from mood swings, and what treatment involves. The crisis line and the signs that need help today sit in the first screen. Never suggest she manage depression alone.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 55,
+    "slug": "bleeding-after-menopause",
+    "title": "Bleeding After Menopause: Why It Always Needs Checking",
+    "category": "your-doctor",
+    "primary": "bleeding after menopause",
+    "secondary": [
+      "postmenopausal bleeding"
+    ],
+    "volume": 12100,
+    "kd": 29,
+    "brief": "First sentence: any bleeding a year or more after the last period should be checked by a doctor, even once, even light. The causes, most of them benign, what the appointment involves, and what to say when booking. No reassurance past the guidelines.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 56,
+    "slug": "mood-swings-perimenopause",
+    "title": "Perimenopause Mood Swings: What Is Happening and What Helps",
+    "category": "mood-and-mind",
+    "primary": "mood swings perimenopause",
+    "secondary": [
+      "perimenopause and mood swings"
+    ],
+    "volume": 1600,
+    "kd": 30,
+    "brief": "Moods that change fast. What studies show about mood in the transition and who is most at risk of depression, how to tell mood swings from depression, what helps, and when to ask for care. Links to the rage and anxiety posts; crisis line where the style guide asks for it.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 57,
+    "slug": "how-long-do-hot-flashes-last",
+    "title": "How Long Do Hot Flashes Last? One Flash, and the Years",
+    "category": "body",
+    "primary": "how long do hot flashes last",
+    "secondary": [
+      "how long does a hot flash last"
+    ],
+    "volume": 5400,
+    "kd": 32,
+    "brief": "Two answers: one flash (minutes) and the span (years, with the figures from the long-term studies and how they differ by when they began). What makes them last longer and what is offered when they do.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 58,
+    "slug": "what-causes-hot-flashes",
+    "title": "What Causes Hot Flashes? The Body's Thermostat, Explained",
+    "category": "body",
+    "primary": "what causes hot flashes",
+    "secondary": [
+      "why do hot flashes happen"
+    ],
+    "volume": 6600,
+    "kd": 32,
+    "brief": "What is understood about the brain's temperature control and falling estrogen, common triggers, and the other medical causes of flushing and sweats that are not menopause and need checking.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 59,
+    "slug": "perimenopause-symptoms",
+    "title": "Perimenopause Symptoms: The Full Guide, by What You Are Feeling",
+    "category": "is-it-perimenopause",
+    "primary": "perimenopause symptoms",
+    "secondary": [
+      "signs of perimenopause",
+      "symptoms of perimenopause"
+    ],
+    "volume": 201000,
+    "kd": 41,
+    "brief": "The pillar of the whole blog, written last in its cluster when the symptom posts exist to link to. Symptoms grouped by periods, heat, sleep, mood and mind, body; for each, how common and the post that goes deeper. What else can cause the same picture, and when to see a doctor.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 60,
+    "slug": "what-do-hot-flashes-feel-like",
+    "title": "What Do Hot Flashes Feel Like? How to Know if That Was One",
+    "category": "body",
+    "primary": "what do hot flashes feel like",
+    "secondary": [
+      "hot flash symptoms"
+    ],
+    "volume": 5400,
+    "kd": 39,
+    "brief": "A description women recognise (the wave of heat, flushing, sweat, then chill, sometimes a racing heart or anxiety), how long it lasts, how night sweats fit, and what else can feel similar.",
+    "status": "planned",
+    "format": "question"
+  },
+  {
+    "order": 61,
+    "slug": "hrt-in-perimenopause",
+    "title": "HRT in Perimenopause: Can You Start Before Your Periods Stop?",
+    "category": "options",
+    "primary": "hrt in perimenopause",
+    "secondary": [
+      "hormone therapy perimenopause"
+    ],
+    "volume": 60500,
+    "kd": 39,
+    "brief": "The largest search of the plan and the hardest: kept for when the blog has standing. What the guidelines say about hormone therapy before menopause, how it differs from contraception, who it suits and who it does not, and the questions to take to a prescriber. No recommendation.",
+    "status": "planned",
+    "format": "question"
+  }
+]

@@ -1,0 +1,186 @@
+{
+  "budgetUsd": 3,
+  "spentUsd": 0.6621,
+  "calls": [
+    {
+      "at": "2026-12-27T22:34:43.296Z",
+      "request": "ideas perimenopause symptoms | perimenopause | signs of perimenopause",
+      "costUsd": 0.036,
+      "file": "01-ideas-perimenopause-symptoms.json"
+    },
+    {
+      "at": "2026-12-27T22:34:54.251Z",
+      "request": "suggestions perimenopause",
+      "costUsd": 0.048,
+      "file": "02-suggestions-perimenopause.json"
+    },
+    {
+      "at": "2026-12-27T22:34:55.682Z",
+      "request": "suggestions menopause",
+      "costUsd": 0.048,
+      "file": "03-suggestions-menopause.json"
+    },
+    {
+      "at": "2026-12-27T22:34:56.946Z",
+      "request": "suggestions hot flashes",
+      "costUsd": 0.03,
+      "file": "04-suggestions-hot-flashes.json"
+    },
+    {
+      "at": "2026-12-27T22:34:57.886Z",
+      "request": "suggestions night sweats",
+      "costUsd": 0.03,
+      "file": "05-suggestions-night-sweats.json"
+    },
+    {
+      "at": "2026-12-27T22:34:59.117Z",
+      "request": "suggestions hrt",
+      "costUsd": 0.03,
+      "file": "06-suggestions-hrt.json"
+    },
+    {
+      "at": "2026-12-27T22:35:00.076Z",
+      "request": "suggestions hormone replacement therapy",
+      "costUsd": 0.024,
+      "file": "07-suggestions-hormone-replacement-therapy.json"
+    },
+    {
+      "at": "2026-12-27T22:35:01.103Z",
+      "request": "suggestions premenopausal",
+      "costUsd": 0.0198,
+      "file": "08-suggestions-premenopausal.json"
+    },
+    {
+      "at": "2026-12-27T22:35:02.231Z",
+      "request": "suggestions waking up at 3am",
+      "costUsd": 0.0192,
+      "file": "09-suggestions-waking-up-at-3am.json"
+    },
+    {
+      "at": "2026-12-27T22:35:03.142Z",
+      "request": "suggestions estrogen",
+      "costUsd": 0.036,
+      "file": "10-suggestions-estrogen.json"
+    },
+    {
+      "at": "2026-12-27T22:35:04.358Z",
+      "request": "suggestions progesterone",
+      "costUsd": 0.03,
+      "file": "11-suggestions-progesterone.json"
+    },
+    {
+      "at": "2026-12-27T22:35:25.079Z",
+      "request": "suggestions perimenopause anxiety",
+      "costUsd": 0.0192,
+      "file": "12-suggestions-perimenopause-anxiety.json"
+    },
+    {
+      "at": "2026-12-27T22:35:25.935Z",
+      "request": "suggestions perimenopause brain fog",
+      "costUsd": 0.01584,
+      "file": "13-suggestions-perimenopause-brain-fog.json"
+    },
+    {
+      "at": "2026-12-27T22:35:26.902Z",
+      "request": "suggestions perimenopause rage",
+      "costUsd": 0.01356,
+      "file": "14-suggestions-perimenopause-rage.json"
+    },
+    {
+      "at": "2026-12-27T22:35:27.709Z",
+      "request": "suggestions perimenopause insomnia",
+      "costUsd": 0.0144,
+      "file": "15-suggestions-perimenopause-insomnia.json"
+    },
+    {
+      "at": "2026-12-27T22:35:28.517Z",
+      "request": "suggestions perimenopause heart palpitations",
+      "costUsd": 0.01428,
+      "file": "16-suggestions-perimenopause-heart-palpitations.json"
+    },
+    {
+      "at": "2026-12-27T22:35:29.298Z",
+      "request": "suggestions perimenopause joint pain",
+      "costUsd": 0.01404,
+      "file": "17-suggestions-perimenopause-joint-pain.json"
+    },
+    {
+      "at": "2026-12-27T22:35:30.161Z",
+      "request": "suggestions perimenopause periods",
+      "costUsd": 0.0192,
+      "file": "18-suggestions-perimenopause-periods.json"
+    },
+    {
+      "at": "2026-12-27T22:35:31.169Z",
+      "request": "suggestions perimenopause at",
+      "costUsd": 0.0192,
+      "file": "19-suggestions-perimenopause-at.json"
+    },
+    {
+      "at": "2026-12-27T22:35:32.134Z",
+      "request": "suggestions menopause brain fog",
+      "costUsd": 0.018,
+      "file": "20-suggestions-menopause-brain-fog.json"
+    },
+    {
+      "at": "2026-12-27T22:35:32.946Z",
+      "request": "suggestions menopause anxiety",
+      "costUsd": 0.0192,
+      "file": "21-suggestions-menopause-anxiety.json"
+    },
+    {
+      "at": "2026-12-27T22:35:34.108Z",
+      "request": "suggestions menopause insomnia",
+      "costUsd": 0.01728,
+      "file": "22-suggestions-menopause-insomnia.json"
+    },
+    {
+      "at": "2026-12-27T22:35:35.063Z",
+      "request": "suggestions menopause belly",
+      "costUsd": 0.0192,
+      "file": "23-suggestions-menopause-belly.json"
+    },
+    {
+      "at": "2026-12-27T22:35:35.878Z",
+      "request": "suggestions menopause joint pain",
+      "costUsd": 0.0192,
+      "file": "24-suggestions-menopause-joint-pain.json"
+    },
+    {
+      "at": "2026-12-27T22:35:36.988Z",
+      "request": "suggestions perimenopause mood",
+      "costUsd": 0.0156,
+      "file": "25-suggestions-perimenopause-mood.json"
+    },
+    {
+      "at": "2026-12-27T22:35:37.855Z",
+      "request": "suggestions perimenopause dizziness",
+      "costUsd": 0.01428,
+      "file": "26-suggestions-perimenopause-dizziness.json"
+    },
+    {
+      "at": "2026-12-27T22:35:38.740Z",
+      "request": "suggestions perimenopause doctor",
+      "costUsd": 0.01344,
+      "file": "27-suggestions-perimenopause-doctor.json"
+    },
+    {
+      "at": "2026-12-27T22:35:39.578Z",
+      "request": "suggestions perimenopause hormone test",
+      "costUsd": 0.01212,
+      "file": "28-suggestions-perimenopause-hormone-test.json"
+    },
+    {
+      "at": "2026-12-27T22:35:40.690Z",
+      "request": "suggestions menopause sleep",
+      "costUsd": 0.0192,
+      "file": "29-suggestions-menopause-sleep.json"
+    },
+    {
+      "at": "2026-12-27T22:44:23.871Z",
+      "request": "overview perimenopause night sweats | menopause night sweats | night sweats before period | perimenopause sleep | perimenopause waking up at 3am | menopause wak",
+      "costUsd": 0.01392,
+      "file": "30-overview-perimenopause-night-sweats.json"
+    }
+  ]
+}

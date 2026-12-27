@@ -1,0 +1,303 @@
+{
+  "request": {
+    "view": "suggestions",
+    "terms": [
+      "perimenopause rage"
+    ],
+    "limit": 60,
+    "minVolume": 40,
+    "maxDifficulty": 45,
+    "location": 2840,
+    "language": "en"
+  },
+  "cost": 0.01356,
+  "keywords": [
+    {
+      "keyword": "perimenopause rage",
+      "volume": 1900,
+      "difficulty": 4,
+      "cpc": 2.3,
+      "competition": 0.41,
+      "intent": "informational",
+      "trend": [
+        1000,
+        1000,
+        1000,
+        1300,
+        2400,
+        1900,
+        2900,
+        1900,
+        1900,
+        1900,
+        2400,
+        1900
+      ]
+    },
+    {
+      "keyword": "perimenopause and rage",
+      "volume": 1900,
+      "difficulty": 4,
+      "cpc": 2.3,
+      "competition": 0.41,
+      "intent": "informational",
+      "trend": [
+        1000,
+        1000,
+        1000,
+        1300,
+        2400,
+        1900,
+        2900,
+        1900,
+        1900,
+        1900,
+        2400,
+        1900
+      ]
+    },
+    {
+      "keyword": "perimenopause rage treatment",
+      "volume": 170,
+      "difficulty": 5,
+      "cpc": 3.71,
+      "competition": 0.58,
+      "intent": "informational",
+      "trend": [
+        110,
+        110,
+        110,
+        50,
+        110,
+        170,
+        140,
+        140,
+        210,
+        260,
+        390,
+        320
+      ]
+    },
+    {
+      "keyword": "perimenopause rage symptoms",
+      "volume": 90,
+      "difficulty": 0,
+      "cpc": 2.54,
+      "competition": 0.54,
+      "intent": "informational",
+      "trend": [
+        50,
+        30,
+        40,
+        50,
+        70,
+        140,
+        140,
+        170,
+        210,
+        70,
+        30,
+        50
+      ]
+    },
+    {
+      "keyword": "perimenopause rage reddit",
+      "volume": 70,
+      "difficulty": 0,
+      "cpc": null,
+      "competition": 0.09,
+      "intent": "informational",
+      "trend": [
+        50,
+        70,
+        50,
+        90,
+        70,
+        90,
+        70,
+        70,
+        70,
+        50,
+        70,
+        40
+      ]
+    },
+    {
+      "keyword": "perimenopause rage stories",
+      "volume": 70,
+      "difficulty": 0,
+      "cpc": 3.16,
+      "competition": 0.19,
+      "intent": "informational",
+      "trend": [
+        70,
+        70,
+        50,
+        40,
+        50,
+        70,
+        50,
+        50,
+        70,
+        50,
+        110,
+        70
+      ]
+    },
+    {
+      "keyword": "what is perimenopause rage",
+      "volume": 70,
+      "difficulty": 5,
+      "cpc": 1.38,
+      "competition": 0.31,
+      "intent": "informational",
+      "trend": [
+        10,
+        10,
+        20,
+        30,
+        50,
+        90,
+        110,
+        70,
+        90,
+        70,
+        110,
+        50
+      ]
+    },
+    {
+      "keyword": "rage perimenopause",
+      "volume": 70,
+      "difficulty": 5,
+      "cpc": 2.2,
+      "competition": 0.51,
+      "intent": "informational",
+      "trend": [
+        40,
+        30,
+        40,
+        50,
+        50,
+        50,
+        90,
+        70,
+        140,
+        70,
+        90,
+        50
+      ]
+    },
+    {
+      "keyword": "perimenopause rage meme",
+      "volume": 50,
+      "difficulty": 2,
+      "cpc": null,
+      "competition": 0,
+      "intent": "informational",
+      "trend": [
+        50,
+        50,
+        50,
+        70,
+        70,
+        50,
+        50,
+        70,
+        70,
+        50,
+        70,
+        50
+      ]
+    },
+    {
+      "keyword": "rage in perimenopause",
+      "volume": 50,
+      "difficulty": 0,
+      "cpc": 4.55,
+      "competition": 0.52,
+      "intent": "informational",
+      "trend": [
+        30,
+        40,
+        30,
+        50,
+        40,
+        40,
+        50,
+        50,
+        70,
+        70,
+        90,
+        50
+      ]
+    },
+    {
+      "keyword": "perimenopause rage natural remedies",
+      "volume": 40,
+      "difficulty": 9,
+      "cpc": 1.59,
+      "competition": 1,
+      "intent": "informational",
+      "trend": [
+        20,
+        20,
+        10,
+        50,
+        50,
+        50,
+        40,
+        30,
+        30,
+        50,
+        50,
+        40
+      ]
+    },
+    {
+      "keyword": "how to deal with perimenopause rage",
+      "volume": 40,
+      "difficulty": 2,
+      "cpc": 1.38,
+      "competition": 0.64,
+      "intent": "informational",
+      "trend": [
+        30,
+        30,
+        30,
+        40,
+        30,
+        30,
+        50,
+        30,
+        40,
+        40,
+        40,
+        50
+      ]
+    },
+    {
+      "keyword": "rage during perimenopause",
+      "volume": 40,
+      "difficulty": 0,
+      "cpc": 0.94,
+      "competition": 0.49,
+      "intent": "informational",
+      "trend": [
+        30,
+        40,
+        40,
+        40,
+        50,
+        40,
+        30,
+        40,
+        50,
+        40,
+        70,
+        40
+      ]
+    }
+  ],
+  "total": 13
+}
