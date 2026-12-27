@@ -101,14 +101,24 @@ async function processOrder(orderId: string, stripeSessionId: string, addons: Ad
     );
 
     const protocolUrl = `${base()}/protocol/${accessToken}`;
-    await deliverProtocol(
-      protocolUrl,
-      order.email,
-      order.name,
-      addons.length && !notRecorded
-        ? { url: `${base()}/extras/${accessToken}`, names: addons.map((id) => ADDONS[id].name.toLowerCase()) }
-        : undefined
-    );
+    // Her Protocol is built and open on the confirmation page. If the email is refused, the
+    // order stays delivered and the reason is kept, so the link can be sent to her by hand.
+    try {
+      await deliverProtocol(
+        protocolUrl,
+        order.email,
+        order.name,
+        addons.length && !notRecorded
+          ? { url: `${base()}/extras/${accessToken}`, names: addons.map((id) => ADDONS[id].name.toLowerCase()) }
+          : undefined
+      );
+    } catch (err) {
+      console.error(`✗ Delivery email failed — order ${orderId}:`, err);
+      await supabase
+        .from("bloomia_protocol_orders")
+        .update({ error_message: `DELIVERY EMAIL NOT SENT: ${String(err)}` })
+        .eq("id", orderId);
+    }
 
     console.log(`✓ Protocol delivered — order ${orderId} — ${protocolUrl}`);
   } catch (err) {

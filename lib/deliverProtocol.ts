@@ -63,10 +63,12 @@ export async function deliverProtocol(
   name: string,
   extras?: DeliveredExtras
 ): Promise<void> {
-  await resend.emails.send({
+  // Resend reports a refused email in its answer; it does not throw
+  const { error } = await resend.emails.send({
     from: FROM_ADDRESS,
     to: email,
     subject: `${name}, your Bloomia Protocol is ready`,
     html: emailHtml(name, protocolUrl, extras),
   });
+  if (error) throw new Error(`delivery email not sent: ${error.message}`);
 }
