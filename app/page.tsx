@@ -130,7 +130,7 @@ const faq: [string, string][] = [
   ],
   [
     "What if I’m not happy with it?",
-    "If your Protocol doesn’t feel genuinely personalised and useful, email us within 7 days for a full refund. No questions asked. We’re confident enough in what we’ve built to stand behind it completely.",
+    "If your Protocol doesn’t feel genuinely personalised and useful, email us within 30 days for a full refund. No questions asked. We’re confident enough in what we’ve built to stand behind it completely.",
   ],
 ];
 
@@ -143,7 +143,7 @@ const includes = [
   "Supplement evidence guide: what’s worth it, what isn’t",
   "Doctor’s brief — print and take to your appointment",
   "Ready in minutes — on screen and in your inbox",
-  "7-day money-back guarantee",
+  "30-day money-back guarantee",
 ];
 
 const bars = [72, 88, 64, 56, 80, 44, 36, 28, 60, 48, 70, 32];
@@ -507,7 +507,7 @@ export default function HomePage() {
                   <Icon name="shield" /> Private &amp; confidential
                 </span>
                 <span>
-                  <Icon name="check" /> 7-day guarantee
+                  <Icon name="check" /> 30-day guarantee
                 </span>
               </div>
             </div>

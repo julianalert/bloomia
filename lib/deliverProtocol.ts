@@ -10,8 +10,11 @@ export interface DeliveredExtras {
   names: string[];
 }
 
+const escapeHtml = (text: string): string =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 function emailHtml(name: string, protocolUrl: string, extras?: DeliveredExtras): string {
-  const greeting = name ? `Hi ${name},` : "Hi there,";
+  const greeting = name ? `Hi ${escapeHtml(name)},` : "Hi there,";
   return `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" /></head>
@@ -67,8 +70,8 @@ export async function deliverProtocol(
   const { error } = await resend.emails.send({
     from: FROM_ADDRESS,
     to: email,
-    subject: `${name}, your Bloomia Protocol is ready`,
-    html: emailHtml(name, protocolUrl, extras),
+    subject: name ? `${name}, your Bloomia Protocol is ready` : "Your Bloomia Protocol is ready",
+    html: emailHtml(name ?? "", protocolUrl, extras),
   });
   if (error) throw new Error(`delivery email not sent: ${error.message}`);
 }

@@ -143,7 +143,12 @@ async function recordExtra(orderId: string, item: string) {
     const token = await tokenFor(orderId);
 
     if (isAddonId(item)) {
-      await updateExtras(orderId, (cur) => ({ ...cur, addons: Array.from(new Set([...(cur.addons ?? []), item])) }));
+      await updateExtras(orderId, (cur) => ({
+        ...cur,
+        addons: Array.from(new Set([...(cur.addons ?? []), item])),
+        // She gets a confirmation now: the next offer waits (lib/buyerSequence.ts)
+        last_buyer_email_at: new Date().toISOString(),
+      }));
       await sendBuyerEmail({
         to: order.email,
         name: order.name,
@@ -159,6 +164,7 @@ async function recordExtra(orderId: string, item: string) {
         // "rest" completes a starter; a full program is never downgraded
         program: item === "starter" && cur.program !== "full" ? "starter" : "full",
         program_started_at: cur.program_started_at ?? now,
+        last_buyer_email_at: now,
       }));
       await sendBuyerEmail({
         to: order.email,

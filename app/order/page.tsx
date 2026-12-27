@@ -19,7 +19,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Icon, Stamp } from "@/components/icons";
 import { FunnelHeader } from "@/components/site";
-import { ADDONS, ADDON_IDS, PROTOCOL, dollars, type AddonId } from "@/lib/offers";
+import { ADDONS, ADDON_IDS, PROTOCOL, dollars, isAddonId, type AddonId } from "@/lib/offers";
 import { SCREENS } from "@/lib/quiz";
 import { track } from "@/lib/track";
 import type { IntakeData } from "@/types/intake";
@@ -298,6 +298,8 @@ export default function OrderPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [addons, setAddons] = useState<AddonId[]>([]);
+  // She has already paid for this order (an old email link): nothing to buy here
+  const [paid, setPaid] = useState(false);
 
   const toggleAddon = (id: AddonId) =>
     setAddons((picked) => (picked.includes(id) ? picked.filter((a) => a !== id) : [...picked, id]));
@@ -316,7 +318,44 @@ export default function OrderPage() {
     // A discount code on the link is kept for the payment step, and for anything added after it
     const code = new URLSearchParams(window.location.search).get("code");
     if (code) sessionStorage.setItem("bloomia_code", code);
-    track("order_viewed", { order_id: sessionStorage.getItem("orderId") ?? linked, meta: { from_email: Boolean(linked) } });
+    // A link from a cart email re-ticks the add-ons she had chosen before she left the payment page
+    const ticked = (new URLSearchParams(window.location.search).get("addons") ?? "").split(",").filter(isAddonId);
+    if (ticked.length) setAddons(Array.from(new Set(ticked)));
+    track("order_viewed", { order_id: linked ?? sessionStorage.getItem("orderId"), meta: { from_email: Boolean(linked) } });
+
+    // Her link is her order, on any device: the page is filled in from the assessment saved
+    // on the server. Her phone has none of what her laptop kept, and may hold another one.
+    if (!linked) return;
+    const sameOrder = sessionStorage.getItem("orderId") === linked;
+    sessionStorage.setItem("orderId", linked);
+    let left = false;
+    fetch("/api/order-intake", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: linked }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((saved: { name?: string; data?: IntakeData; paid?: boolean } | null) => {
+        if (left || !saved) return;
+        if (saved.data && typeof saved.data === "object") {
+          setData(saved.data);
+          // Kept for the next pages, unless this browser already holds this same assessment
+          if (!sameOrder || !sessionStorage.getItem(SAVED_KEY)) {
+            sessionStorage.setItem(SAVED_KEY, JSON.stringify({ data: saved.data }));
+          }
+        }
+        if (saved.name) {
+          setName(saved.name);
+          sessionStorage.setItem("intakeName", saved.name);
+        }
+        if (saved.paid) setPaid(true);
+      })
+      .catch(() => {
+        /* offline or not found: the page stays general, and paying still works from the link */
+      });
+    return () => {
+      left = true;
+    };
   }, []);
 
   // Phones get a fixed pay bar; it steps aside while the main pay button is on screen
@@ -332,13 +371,11 @@ export default function OrderPage() {
   }, []);
 
   async function handleCheckout(source: "order_box" | "sticky_bar") {
-    if (loading) return;
+    if (loading || paid) return;
     setError(null);
-    let orderId: string | null = sessionStorage.getItem("orderId");
-    if (!orderId) {
-      const params = new URLSearchParams(window.location.search);
-      orderId = params.get("id");
-    }
+    // The order her link names comes before one this browser remembers
+    const orderId: string | null =
+      new URLSearchParams(window.location.search).get("id") ?? sessionStorage.getItem("orderId");
     if (!orderId) {
       setError("We couldn't find your assessment. Please start again.");
       return;
@@ -352,6 +389,11 @@ export default function OrderPage() {
         body: JSON.stringify({ orderId, addons, code: sessionStorage.getItem("bloomia_code") }),
       });
       const json = await res.json();
+      if (res.status === 409) {
+        setPaid(true);
+        setLoading(false);
+        return;
+      }
       if (!res.ok || !json.url) throw new Error(json.error || "checkout failed");
       window.location.href = json.url;
     } catch {
@@ -574,6 +616,12 @@ export default function OrderPage() {
                   <span className="order-total-value">{total}</span>
                 </div>
 
+                {paid && (
+                  <p className="notice" role="status">
+                    This order is already paid. The link to your Protocol is in your inbox, in the email “your Bloomia
+                    Protocol is ready”. Can’t find it? Write to hello@getbloomia.com.
+                  </p>
+                )}
                 {error && (
                   <p className="order-err notice" role="alert">
                     {error}
@@ -584,7 +632,7 @@ export default function OrderPage() {
                   type="button"
                   className={"main wide" + (loading ? " loading" : "")}
                   onClick={() => handleCheckout("order_box")}
-                  disabled={loading}
+                  disabled={loading || paid}
                 >
                   {loading ? (
                     <>
@@ -669,7 +717,7 @@ export default function OrderPage() {
           type="button"
           className="main"
           onClick={() => handleCheckout("sticky_bar")}
-          disabled={loading}
+          disabled={loading || paid}
           tabIndex={mainCtaVisible ? -1 : undefined}
         >
           {loading ? "Redirecting…" : error ? "Try again" : "Get my Protocol"} {!loading && <Icon name="arrow" />}

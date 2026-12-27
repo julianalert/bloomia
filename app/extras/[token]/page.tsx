@@ -19,7 +19,7 @@ export default async function ExtrasPage({
   searchParams,
 }: {
   params: { token: string };
-  searchParams: { added?: string };
+  searchParams: { added?: string; offer?: string };
 }) {
   const order = await orderByToken(params.token);
   if (!order) notFound();
@@ -38,6 +38,9 @@ export default async function ExtrasPage({
 
   const programOffer = !program ? PROGRAMS.full : program === "starter" ? PROGRAMS.rest : null;
   const nothingToAdd = partner && audio && !programOffer;
+  // The smaller way into the program is shown only from a link that asks for it (the
+  // "start with two weeks" email), as on the confirmation page: all eight weeks come first.
+  const starterOffer = !program && searchParams.offer === "starter" ? PROGRAMS.starter : null;
 
   return (
     <>
@@ -129,6 +132,21 @@ export default async function ExtrasPage({
                       </span>
                     </div>
                     <BuyButton token={token} item={programOffer.id} label={`Add for ${dollars(programOffer.cents)}`} />
+                  </li>
+                )}
+                {starterOffer && (
+                  <li>
+                    <div>
+                      <b>
+                        {starterOffer.name} <i>{dollars(starterOffer.cents)}</i>
+                      </b>
+                      <span>
+                        Sessions 1 and 2 and the sleep diary: why you wake, the one getting-up time that anchors
+                        everything, and the rules that make your bed a place for sleep again. Weeks 3 to 8 can be
+                        added later for {dollars(PROGRAMS.rest.cents)}.
+                      </span>
+                    </div>
+                    <BuyButton token={token} item={starterOffer.id} label={`Add for ${dollars(starterOffer.cents)}`} />
                   </li>
                 )}
                 {(["partner", "audio"] as const)

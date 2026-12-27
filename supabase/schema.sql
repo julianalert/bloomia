@@ -24,8 +24,9 @@ create table if not exists bloomia_protocol_orders (
   protocol_data jsonb,
   access_token text unique,            -- secret token for the hosted /protocol/<token> page
   error_message text,
-  -- Lead emails already sent: 101 welcome, 102 confession, 103 open door,
-  -- 104 offer, 105 reminder. 0 means the person unsubscribed.
+  -- Abandoned-cart emails already sent (lib/leadEmails.ts): 101 welcome, 112 day 1,
+  -- 113 day 3, 102 confession, 103 open door, 104 offer, 105 reminder, and 111 "did
+  -- something go wrong?" after she left the payment page. 0 means the person unsubscribed.
   abandoned_email_sent integer[] default '{}'
 );
 

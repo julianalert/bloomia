@@ -1,4 +1,5 @@
-// Unsubscribe from the lead email sequence.
+// Unsubscribe from Bloomia's marketing emails: the abandoned-cart sequence, and the offers
+// sent to buyers. Emails about something she paid for still reach her.
 //
 // GET  /api/unsubscribe?id=<order id>  → a small page with a confirm button
 //                                        (so a mail scanner that opens links
@@ -52,7 +53,7 @@ export async function GET(req: NextRequest) {
 
   return page(
     "Stop these emails?",
-    `<p>You won't get any more emails about your Bloomia assessment.</p>
+    `<p>You won't get any more reminders or offers from Bloomia. If you have bought something, emails about what you bought still reach you.</p>
      <form method="post" action="/api/unsubscribe?id=${id}"><button type="submit">Unsubscribe</button></form>`
   );
 }
@@ -84,5 +85,5 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  return page("You're unsubscribed", `<p>You won't hear from us about your assessment again.</p>`);
+  return page("You're unsubscribed", `<p>You won't get any more reminders or offers from us.</p>`);
 }

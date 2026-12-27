@@ -19,12 +19,17 @@ export async function POST(req: NextRequest) {
 
     const { data: order, error } = await supabase
       .from("bloomia_protocol_orders")
-      .select("email, name")
+      .select("email, name, status")
       .eq("id", orderId)
       .single();
 
     if (error || !order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
+    }
+    // An old email link, opened after she bought: a second checkout would charge her again
+    // and mark her delivered order as unpaid.
+    if (["paid", "delivered", "failed"].includes(order.status ?? "")) {
+      return NextResponse.json({ error: "Already paid" }, { status: 409 });
     }
 
     const session = await stripe.checkout.sessions.create({
