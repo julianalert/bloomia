@@ -23,7 +23,7 @@ export const SITE: SiteConfig = {
     linkSuppressions: "bloomia_link_suppressions",
   },
   setup: {
-    items: "run supabase/schema.sql in the Supabase SQL editor (its last block creates the agents' table; the file is safe to run again).",
+    items: "run supabase/agents.sql in the Supabase SQL editor: it creates the agents' table and is safe to run again (the same block ends supabase/schema.sql).",
     links: "Bloomia has no Link Builder yet: its tables are not in supabase/schema.sql.",
   },
   mail: {
