@@ -68,7 +68,7 @@ function topSymptoms(lead: Pick<Lead, "symptoms" | "severity" | "worst">, max: n
 
 // ─── Plain letter layout ──────────────────────────────────────────────────────
 // The preheader is the grey line shown after the subject.
-const TEXT =
+export const TEXT =
   "margin:0 0 16px;font-family:-apple-system,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.6;color:#371b2a;";
 const SMALL =
   "margin:0;font-family:-apple-system,'Segoe UI',Arial,sans-serif;font-size:12px;line-height:1.6;color:#735563;";
@@ -77,15 +77,21 @@ export function esc(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function p(html: string): string {
+export function p(html: string): string {
   return `<p style="${TEXT}">${html}</p>`;
 }
 
-function link(url: string, label: string): string {
+export function link(url: string, label: string): string {
   return `<a href="${url}" style="color:#a51947;">${label}</a>`;
 }
 
-function letter(preheader: string, body: string, unsubscribeUrl: string): string {
+/** `why` is the line that says why she is getting this email. */
+export function letter(
+  preheader: string,
+  body: string,
+  unsubscribeUrl: string,
+  why = "You're receiving this because you started a Protocol assessment."
+): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/></head>
@@ -95,7 +101,7 @@ function letter(preheader: string, body: string, unsubscribeUrl: string): string
     ${body}
     <p style="${SMALL}padding-top:20px;border-top:1px solid #eadbdc;">
       Bloomia provides evidence-informed lifestyle and wellness guidance. It is not a substitute for medical advice.<br/>
-      You're receiving this because you started a Protocol assessment. <a href="${unsubscribeUrl}" style="color:#735563;">Unsubscribe</a>
+      ${why} <a href="${unsubscribeUrl}" style="color:#735563;">Unsubscribe</a>
     </p>
   </div>
 </body>

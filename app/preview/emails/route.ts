@@ -3,6 +3,7 @@
 //   /preview/emails                          the list, and who gets what on which day
 //   /preview/emails?e=lead&id=101            one lead or cart email
 //   /preview/emails?e=buyer&who=audio&id=302 one buyer email, as that buyer would get it
+//   /preview/emails?e=letter&id=3            one weekly letter (&as=buyer for a buyer's P.S.)
 //
 // Nothing is sent and nothing is read from or written to the database: the buyers are made
 // up here, and the timelines come from running the same code the cron runs
@@ -13,6 +14,7 @@ import { buyerEmailHtml } from "@/lib/buyerEmail";
 import { buyerOffers, pickBuyerEmail, sessionEmail } from "@/lib/buyerSequence";
 import type { OrderExtras } from "@/lib/extras";
 import { CHECKOUT_EMAIL, CHECKOUT_EMAIL_DELAY_HOURS, SEQUENCE, WELCOME_DELAY_HOURS, type Lead } from "@/lib/leadEmails";
+import { ISSUES, letterDay, letterEmail } from "@/lib/newsletter";
 import type { AddonId } from "@/lib/offers";
 import { PROGRAM } from "@/lib/programContent";
 import type { IntakeData } from "@/types/intake";
@@ -145,6 +147,11 @@ function index(): string {
   ).join("");
   const cartRows = `<tr><td>${CHECKOUT_EMAIL_DELAY_HOURS}h after she left the payment page</td><td>${CHECKOUT_EMAIL.id}</td><td><a href="?e=lead&id=${CHECKOUT_EMAIL.id}">${esc(CHECKOUT_EMAIL.build(lead()).subject)}</a> · <a href="?e=lead&id=${CHECKOUT_EMAIL.id}&addons=partner,audio">with add-ons in her cart</a></td></tr>`;
 
+  const letterRows = ISSUES.map(
+    (issue) =>
+      `<tr><td>Day ${letterDay(issue)}</td><td>${issue.number}</td><td><a href="?e=letter&id=${issue.number}">${esc(issue.subject)}</a> · <a href="?e=letter&id=${issue.number}&as=buyer">as a buyer</a>${issue.psExtra ? ` · <a href="?e=letter&id=${issue.number}&as=owner">as a buyer who has the ${issue.psExtra.item === "program" ? "sleep program" : issue.psExtra.item === "partner" ? "partner page" : "audio pack"}</a>` : ""}</td></tr>`
+  ).join("");
+
   const buyers = BUYERS.map((buyer) => {
     const rows = timeline(buyer)
       .map(
@@ -172,6 +179,10 @@ function index(): string {
 <h3>Also, once, if she pressed pay and left the payment page</h3>
 <table>${cartRows}</table>
 
+<h2>The weekly letter</h2>
+<p>To everyone who gave her email, bought or not. Days count from the day she gave it. Only the P.S. changes with what she has.</p>
+<table>${letterRows}</table>
+
 <h2>After she buys</h2>
 <p>Days count from the delivery of her Protocol. Each list is what she gets if she buys nothing more: an offer stops the moment she owns the thing.</p>
 ${buyers}
@@ -192,6 +203,25 @@ export async function GET(req: NextRequest) {
     if (!step) return html("Unknown email", 404);
     const addons = (params.get("addons") ?? "").split(",").filter((a): a is AddonId => a === "partner" || a === "audio");
     return html(step.build(lead(addons, id === CHECKOUT_EMAIL.id)).html);
+  }
+
+  if (kind === "letter") {
+    const issue = ISSUES.find((i) => i.number === id);
+    if (!issue) return html("Unknown letter", 404);
+    const as = params.get("as");
+    return html(
+      letterEmail(issue, {
+        name: "Sarah",
+        unsubscribeUrl: `${BASE}/api/unsubscribe?id=…`,
+        ...(as
+          ? {
+              protocolUrl: `${BASE}/protocol/${TOKEN}`,
+              extrasUrl: `${BASE}/extras/${TOKEN}`,
+              owns: as === "owner" ? { program: true, partner: true, audio: true } : {},
+            }
+          : { orderUrl: `${BASE}/order?id=…` }),
+      }).html
+    );
   }
 
   if (kind === "buyer") {
