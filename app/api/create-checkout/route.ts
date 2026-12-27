@@ -6,7 +6,7 @@
 // what was actually paid for.
 
 import { NextRequest, NextResponse } from "next/server";
-import { stripe } from "@/lib/stripe";
+import { discountFor, stripe } from "@/lib/stripe";
 import { supabase } from "@/lib/supabase";
 import { ADDONS, PROTOCOL, isAddonId, type AddonId } from "@/lib/offers";
 
@@ -52,6 +52,7 @@ export async function POST(req: NextRequest) {
         })),
       ],
       mode: "payment",
+      discounts: await discountFor(body.code),
       customer_email: order.email ?? undefined,
       metadata: { order_id: orderId, kind: "protocol", addons: addons.join(",") },
       success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,

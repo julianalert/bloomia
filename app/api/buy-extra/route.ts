@@ -6,7 +6,7 @@
 // has it in its address) or by her private link's token (her extras page, our emails).
 
 import { NextRequest, NextResponse } from "next/server";
-import { stripe } from "@/lib/stripe";
+import { discountFor, stripe } from "@/lib/stripe";
 import { supabase } from "@/lib/supabase";
 import { readExtras } from "@/lib/extras";
 import { ADDONS, PROGRAMS, isAddonId, isProgramId } from "@/lib/offers";
@@ -69,6 +69,7 @@ export async function POST(req: NextRequest) {
         },
       ],
       mode: "payment",
+      discounts: await discountFor(body.code),
       customer_email: order.email ?? undefined,
       metadata: { order_id: order.id, kind: "extra", item },
       success_url: `${back}${join}added=${item}`,

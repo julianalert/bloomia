@@ -254,6 +254,9 @@ export default function OrderPage() {
 
     // A link from one of our emails carries the order id; the assessment keeps it in sessionStorage
     const linked = new URLSearchParams(window.location.search).get("id");
+    // A discount code on the link is kept for the payment step, and for anything added after it
+    const code = new URLSearchParams(window.location.search).get("code");
+    if (code) sessionStorage.setItem("bloomia_code", code);
     track("order_viewed", { order_id: sessionStorage.getItem("orderId") ?? linked, meta: { from_email: Boolean(linked) } });
   }, []);
 
@@ -287,7 +290,7 @@ export default function OrderPage() {
       const res = await fetch("/api/create-checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId, addons }),
+        body: JSON.stringify({ orderId, addons, code: sessionStorage.getItem("bloomia_code") }),
       });
       const json = await res.json();
       if (!res.ok || !json.url) throw new Error(json.error || "checkout failed");

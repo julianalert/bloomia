@@ -49,6 +49,9 @@ declare global {
 export function metaAllowed(): boolean {
   if (!/^(www\.)?getbloomia\.com$/.test(window.location.hostname)) return false;
   try {
+    // Our own test browsers: set bloomia_internal to "1" in the site's local storage and
+    // nothing done there (a test purchase included) is told to Meta.
+    if (window.localStorage.getItem("bloomia_internal") === "1") return false;
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     return Boolean(zone) && !CONSENT_ZONES.test(zone);
   } catch {

@@ -164,7 +164,7 @@ export default function SuccessPage() {
       const res = await fetch("/api/buy-extra", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId, item }),
+        body: JSON.stringify({ session_id: sessionId, item, code: sessionStorage.getItem("bloomia_code") }),
       });
       const body = await res.json();
       if (!res.ok || !body.url) throw new Error(body.error || "failed");

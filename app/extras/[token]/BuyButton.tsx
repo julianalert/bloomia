@@ -16,7 +16,7 @@ export function BuyButton({ token, item, label }: { token: string; item: string;
       const res = await fetch("/api/buy-extra", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ token, item }),
+        body: JSON.stringify({ token, item, code: sessionStorage.getItem("bloomia_code") }),
       });
       const body = await res.json();
       if (!res.ok || !body.url) throw new Error(body.error || "failed");
