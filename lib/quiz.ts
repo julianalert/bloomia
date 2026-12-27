@@ -21,6 +21,8 @@ export interface QuizScreen {
   key: keyof IntakeData;
   kind: "single" | "multi" | "number" | "text" | "email";
   title: string;
+  /** One sentence above the title. Only the first screen has one: many visitors land on it straight from an ad. */
+  intro?: string;
   sub?: string;
   options?: QuizOption[];
   /** Single-select whose options are the symptoms already picked */
@@ -58,6 +60,7 @@ export const SCREENS: QuizScreen[] = [
   {
     key: "symptoms",
     kind: "multi",
+    intro: "A few questions to see what may be behind not feeling like yourself, and what you can do about it.",
     title: "What hasn't felt like you lately?",
     sub: "Pick every one that fits.",
     options: SYMPTOMS,
@@ -70,23 +73,6 @@ export const SCREENS: QuizScreen[] = [
     showIf: (d) => (d.symptoms ?? []).length > 1,
   },
   {
-    // Asked as what her periods are doing, not as a stage: many women don't know their stage,
-    // and one who is 40 with regular periods would not pick "perimenopause" at all. Each answer
-    // maps to the stage it points to; "regular" names none.
-    key: "stage",
-    kind: "single",
-    title: "What are your periods doing?",
-    sub: "You don't need to know what stage you're in. This tells us.",
-    options: [
-      { v: "regular", l: "Regular, same as always", short: "Regular" },
-      { v: "peri_early", l: "Changing: heavier, lighter or off schedule", short: "Changing" },
-      { v: "peri_late", l: "Skipping months, or none for under a year", short: "Skipping months" },
-      { v: "menopause", l: "None for more than a year", short: "None for over a year" },
-      { v: "post", l: "None for more than 5 years", short: "None for over 5 years" },
-      { v: "unsure", l: "I can't tell (pill, IUD, hysterectomy)", short: "Can't tell" },
-    ],
-  },
-  {
     key: "duration",
     kind: "single",
     title: "How long has this been going on?",
@@ -95,6 +81,24 @@ export const SCREENS: QuizScreen[] = [
       { v: "6_12", l: "6 to 12 months" },
       { v: "1_3yr", l: "1 to 3 years" },
       { v: "3plus", l: "More than 3 years" },
+    ],
+  },
+  {
+    // Asked as what her periods are doing, not as a stage: many women don't know their stage,
+    // and one who is 40 with regular periods would not pick "perimenopause" at all. Each answer
+    // maps to the stage it points to; "regular" names none. It comes after "how long", which
+    // is about what she picked on the first screen; this one is a separate question.
+    key: "stage",
+    kind: "single",
+    title: "What about your periods?",
+    sub: "You don't need to know what stage you're in. This tells us.",
+    options: [
+      { v: "regular", l: "No change", short: "No change" },
+      { v: "peri_early", l: "Changing: heavier, lighter or off schedule", short: "Changing" },
+      { v: "peri_late", l: "Skipping months, or none for under a year", short: "Skipping months" },
+      { v: "menopause", l: "None for more than a year", short: "None for over a year" },
+      { v: "post", l: "None for more than 5 years", short: "None for over 5 years" },
+      { v: "unsure", l: "Can't tell (pill, IUD, hysterectomy)", short: "Can't tell" },
     ],
   },
   {

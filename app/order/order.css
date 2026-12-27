@@ -71,6 +71,19 @@
 .order .order-line .green{color:#35684e;font-weight:620}
 .order .order-box-body hr{margin:14px 0}
 
+/* Her result: what her answers can mean (dark), and three things worth knowing */
+.order .reading-card{padding:26px 28px;background:#42142a;border-color:#42142a;color:#fff5ed}
+.order .reading-card .eyebrow{color:#f1c9d2;margin-bottom:10px}
+.order .reading-card h2{font-size:1.55rem;letter-spacing:-.023em;line-height:1.15;color:#fff5ed}
+.order .reading-card p{margin-top:12px;color:#f3dde0}
+.order .reading-card .small{margin-top:14px;font-size:.88rem;color:#d9b5bf}
+.order .facts-list{list-style:none;counter-reset:fact;margin:0;padding:20px 28px 24px;display:grid;gap:14px}
+.order .facts-list li{counter-increment:fact;display:grid;grid-template-columns:34px 1fr;column-gap:14px}
+.order .facts-list li::before{content:counter(fact);grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fce6e8;color:var(--wine);font-weight:680;font-size:.92rem}
+.order .facts-list b{font-weight:640;line-height:1.35}
+.order .facts-list span{font-size:.95rem;color:var(--muted);line-height:1.5;margin-top:2px}
+.order .facts-notice{margin:0 28px 24px}
+
 /* Add-ons: optional, never ticked for her */
 .order .order-addons{border:0;margin:16px 0 0;padding:0;display:grid;gap:10px;min-width:0}
 .order .order-addons legend{padding:0;margin-bottom:10px;font-size:.72rem;font-weight:720;letter-spacing:.135em;text-transform:uppercase;color:var(--berry)}
@@ -130,9 +143,14 @@
   /* The left column's cards and the order box share one flow, so they can be ordered */
   .order .col-left{display:contents}
   .order .sec-hero{order:1}
-  .order .sec-inside{order:2}
-  .order .col-right{order:3;position:static}
-  .order .sec-summary{order:4}
+  .order .sec-reading{order:2}
+  .order .sec-inside{order:3}
+  .order .col-right{order:4;position:static}
+  .order .sec-facts{order:5}
+  .order .sec-summary{order:6}
+  .order .reading-card{padding:20px 18px}
+  .order .reading-card h2{font-size:1.32rem}
+  .order .facts-list{padding:16px 18px 18px}
 
   .order .order-hero{padding:8px 4px 2px}
   .order .order-hero h1{font-size:1.9rem}

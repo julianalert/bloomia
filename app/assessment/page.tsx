@@ -244,8 +244,8 @@ export default function AssessmentPage() {
     });
     sessionStorage.setItem("intakeName", full.name ?? "");
     sessionStorage.setItem("intakeEmail", full.email ?? "");
-    // The free check ends on her result; the price comes after it
-    router.push("/result");
+    // Her result is the top of the order page: one page, one click less
+    router.push("/order");
   }
 
   async function goNext() {
@@ -302,6 +302,7 @@ export default function AssessmentPage() {
       <main className="quiz-main">
         <div className="quiz-card" key={screen.key}>
           {index === 0 && <p className="quiz-kicker">Free check · about 2 minutes</p>}
+          {screen.intro && <p className="quiz-intro">{screen.intro}</p>}
           <h1 id={titleId}>{title}</h1>
           {screen.sub && <p className="quiz-sub">{screen.sub}</p>}
 

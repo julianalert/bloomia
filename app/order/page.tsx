@@ -233,6 +233,65 @@ function summaryRows(data: IntakeData, name: string): SummaryRow[] {
   return rows.filter((row) => row.value || row.tags?.length);
 }
 
+/**
+ * What her answers are consistent with, given her periods and age. Says "can" and "fits",
+ * never that she has it. Every sentence is written here and chosen by her answers: nothing
+ * is generated or scored, and none of it is a diagnosis. This was the free result page; it
+ * now opens the order page, so she reads it and can act on it without another click.
+ */
+function reading(data: IntakeData): { headline: string; body: string } {
+  const age = Number(data.age) || 0;
+  if (age && age < 35 && (data.stage === "regular" || data.stage === "unsure" || data.stage === "peri_early")) {
+    return {
+      headline: "This deserves a proper look.",
+      body: `At ${age}, perimenopause is less likely, though it does happen. What you describe is real either way, and several other things can cause it, so it is worth taking to a doctor instead of waiting it out.`,
+    };
+  }
+  switch (data.stage) {
+    case "regular":
+      return {
+        headline: "This can start while your periods are still regular.",
+        body: "What you describe fits the earliest hormone changes of perimenopause, which often begin years before periods change. It has other common causes too, so it is worth ruling those out as well.",
+      };
+    case "peri_early":
+      return {
+        headline: "This fits early perimenopause.",
+        body: "Periods that are changing, together with what you describe, fit the usual pattern of early perimenopause: hormone levels start to swing from one cycle to the next, and how you feel swings with them.",
+      };
+    case "peri_late":
+      return {
+        headline: "This fits late perimenopause.",
+        body: "Skipped periods, together with what you describe, fit the usual pattern of late perimenopause, the stretch before periods stop. For many women it is the hardest part.",
+      };
+    case "menopause":
+    case "post":
+      return {
+        headline: "This is common after periods stop.",
+        body: "What you describe is common in the years after the last period, and it does not always fade on its own. It is not something you have to put up with.",
+      };
+    default:
+      return {
+        headline: "This is common in the hormone changes of midlife.",
+        body: "Without a period pattern to go on, your stage cannot be read from the outside. What you describe is still common as hormones change, and a doctor can help place it.",
+      };
+  }
+}
+
+const FACTS: [string, string][] = [
+  [
+    "A blood test can’t settle it.",
+    "Hormone levels swing from day to day, so a single test cannot confirm or rule out perimenopause. Doctors mainly go by your symptoms and your periods.",
+  ],
+  [
+    "Other causes are worth ruling out.",
+    "A thyroid problem, low iron and depression can all feel like this, and each has its own treatment. A doctor can check for them.",
+  ],
+  [
+    "You do not have to wait it out.",
+    "Treatments exist, and so do changes to how you eat, sleep and move that are specific to this stage.",
+  ],
+];
+
 export default function OrderPage() {
   const [name, setName] = useState("");
   const [data, setData] = useState<IntakeData>({});
@@ -308,6 +367,8 @@ export default function OrderPage() {
   const duration = DURATION_PHRASES[data.duration ?? ""];
   const otherCount = (data.symptoms ?? []).filter((s) => s !== worst).length;
   const total = dollars(PROTOCOL.cents + addons.reduce((sum, id) => sum + ADDONS[id].cents, 0));
+  const picked = data.symptoms ?? [];
+  const read = picked.length ? reading(data) : null;
 
   return (
     <>
@@ -346,20 +407,21 @@ export default function OrderPage() {
             <div className="order-hero sec-hero">
               <div className="hero-tag">
                 <span className="hero-tag-dot" />
-                Almost there
+                {read ? "Your result" : "Almost there"}
               </div>
               {worst ? (
                 <>
                   <h1>
-                    {name ? `${name}, your` : "Your"} plan for {PROBLEMS[worst].phrase} is <em>one step away.</em>
+                    {name ? `${name}, you` : "You"} are <em>not imagining it.</em>
                   </h1>
                   <p>
-                    You told us what disrupts your life the most: {PROBLEMS[worst].phrase}
-                    {duration ? `, ${duration}` : ""}. Many women at this stage say they no longer feel like
-                    themselves. You are not imagining it, and you are not overreacting. It is where your Protocol starts
+                    You told us what is hardest to live with: {PROBLEMS[worst].phrase}
+                    {duration ? `, ${duration}` : ""}
                     {otherCount > 0
-                      ? `, before it turns to the ${otherCount === 1 ? "other thing" : `${otherCount} other things`} you’re dealing with.`
-                      : "."}
+                      ? `, along with ${otherCount === 1 ? "one other change" : `${otherCount} other changes`} that ${otherCount === 1 ? "hasn’t" : "haven’t"} felt like you`
+                      : ""}
+                    . Many women at this stage say they no longer feel like themselves, and you are not overreacting.
+                    Here is what your answers can mean, and the plan built around them.
                   </p>
                 </>
               ) : (
@@ -369,9 +431,21 @@ export default function OrderPage() {
               )}
             </div>
 
+            {read && (
+              <section className="panel sec-reading reading-card">
+                <div className="eyebrow">What your answers can mean</div>
+                <h2>{read.headline}</h2>
+                <p>{read.body}</p>
+                <p className="small">
+                  This is a check of your own answers, not a test and not a diagnosis. Only a clinician can give you
+                  one.
+                </p>
+              </section>
+            )}
+
             <section className="panel card sec-inside">
               <header className="card-head">
-                <h2>What&apos;s inside your Protocol</h2>
+                <h2>{read ? "The plan built around your answers" : "What’s inside your Protocol"}</h2>
               </header>
               <ol className="inside-list">
                 {inside.map((item, i) => (
@@ -385,6 +459,28 @@ export default function OrderPage() {
                 ))}
               </ol>
             </section>
+
+            {read && (
+              <section className="panel card sec-facts">
+                <header className="card-head">
+                  <h2>Three things worth knowing</h2>
+                </header>
+                <ol className="facts-list">
+                  {FACTS.map(([title, text]) => (
+                    <li key={title}>
+                      <b>{title}</b>
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ol>
+                {picked.includes("palpitations") && (
+                  <p className="notice facts-notice">
+                    You picked a racing or pounding heart. Mention it to a doctor, and treat chest pain, breathlessness
+                    or fainting as urgent.
+                  </p>
+                )}
+              </section>
+            )}
 
             {summary.length > 0 && (
               <section className="panel card sec-summary">
