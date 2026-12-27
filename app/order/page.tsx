@@ -319,7 +319,7 @@ export default function OrderPage() {
 
           <div className="page-footer reveal">
             Bloomia provides evidence-informed lifestyle and wellness guidance. It is not a substitute for medical
-            advice. <a href="#">Privacy policy</a> · <a href="#">Terms</a>
+            advice. <a href="/privacy">Privacy policy</a> · <a href="#">Terms</a>
           </div>
         </div>
       </main>

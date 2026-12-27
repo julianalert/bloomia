@@ -1,7 +1,11 @@
 // Funnel tracking, browser side. Every event goes to two places:
 //   1. /api/track → the bloomia_funnel_events table in Supabase (the reporting source)
 //   2. Simple Analytics, as a named event (the script is in app/layout.tsx)
+// Two of them are also told to Meta, by name only (lib/meta-pixel.ts): the assessment
+// completed and the pay button pressed.
 // Tracking never blocks or breaks the page: every failure is swallowed.
+
+import { trackMetaCheckout, trackMetaLead } from "./meta-pixel";
 
 const SESSION_KEY = "bloomia_session";
 const ATTRIBUTION_KEY = "bloomia_attribution";
@@ -172,6 +176,9 @@ export function track(event: TrackEvent, props: TrackProps = {}): void {
       }
       window.sa_event?.(saName(event, props));
     }
+
+    if (event === "quiz_completed") trackMetaLead();
+    if (event === "checkout_started") trackMetaCheckout();
   } catch {
     /* tracking must never break the page */
   }

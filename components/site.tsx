@@ -117,7 +117,9 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="underfoot">
-          <span>© 2026 Bloomia</span>
+          <span>
+            © 2026 Bloomia · <a href="/privacy">Privacy policy</a>
+          </span>
           <span>
             Bloomia provides evidence-informed lifestyle and wellness guidance. It does not constitute medical advice
             and is not a substitute for consultation with a qualified healthcare provider.

@@ -1,0 +1,9 @@
+/* Privacy policy: one column of plain text on the funnel pages' background */
+.legal .prose{width:min(780px,100%);margin:0 auto;padding:clamp(26px,4.4vw,56px)}
+.legal h1{font-size:clamp(2.2rem,3.4vw,3rem);line-height:1.08}
+.legal h2{font-size:1.55rem;letter-spacing:-.023em;line-height:1.15;margin-top:38px}
+.legal .prose>p{margin-top:14px}
+.legal .prose>p.muted{margin-top:10px;font-size:.92rem;color:var(--muted)}
+.legal ul{margin-top:14px;padding-left:1.15em;display:grid;gap:10px;color:#594450;line-height:1.62}
+.legal strong{color:var(--ink);font-weight:620}
+.legal a{color:var(--berry)}
