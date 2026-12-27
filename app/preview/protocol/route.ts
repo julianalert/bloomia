@@ -12,7 +12,7 @@ export async function GET() {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  const html = renderProtocolPage(sampleIntake, sampleProtocol);
+  const html = renderProtocolPage(sampleIntake, sampleProtocol, { id: "00000000-sample", issued: new Date() });
   return new Response(html, {
     status: 200,
     headers: { "content-type": "text/html; charset=utf-8" },

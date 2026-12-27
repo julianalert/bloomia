@@ -16,7 +16,6 @@ export function Logo() {
 const links: [string, string][] = [
   ["/#how", "How it works"],
   ["/#inside", "What’s inside"],
-  ["/#stories", "Stories"],
   ["/#faq", "FAQs"],
 ];
 

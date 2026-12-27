@@ -9,7 +9,10 @@ import type { IntakeData } from "@/types/intake";
 
 export interface QuizOption {
   v: string;
+  /** What she reads in the assessment: her words, not a clinical term */
   l: string;
+  /** The short name used where her answers are listed back (order page). Defaults to `l`. */
+  short?: string;
   /** Multi-select only: picking it clears the others, and the others clear it */
   exclusive?: boolean;
 }
@@ -31,55 +34,62 @@ export interface QuizScreen {
   showIf?: (data: IntakeData) => boolean;
 }
 
+// Worded as she would say them, and how she feels comes before what a clinic would list:
+// women describe this stage first as not feeling like themselves (research/perimenopause-audience-study.md).
+// The values are unchanged, so everything that reads stored answers still works.
 export const SYMPTOMS: QuizOption[] = [
-  { v: "hot_flashes", l: "Hot flashes" },
-  { v: "night_sweats", l: "Night sweats" },
-  { v: "sleep", l: "Waking at 3am" },
-  { v: "fatigue", l: "Exhaustion" },
-  { v: "weight", l: "Belly weight" },
-  { v: "brain_fog", l: "Brain fog" },
-  { v: "anxiety", l: "Anxiety" },
-  { v: "mood", l: "Irritability" },
-  { v: "low_mood", l: "Low mood" },
-  { v: "joint_pain", l: "Aching joints" },
-  { v: "libido", l: "Low libido" },
-  { v: "vaginal", l: "Vaginal dryness" },
-  { v: "palpitations", l: "Palpitations" },
-  { v: "skin_hair", l: "Skin or hair changes" },
+  { v: "mood", l: "I snap at people I love", short: "Irritability" },
+  { v: "anxiety", l: "I feel anxious for no reason", short: "Anxiety" },
+  { v: "brain_fog", l: "I lose words and forget things", short: "Brain fog" },
+  { v: "low_mood", l: "I feel flat or low", short: "Low mood" },
+  { v: "fatigue", l: "I'm exhausted all the time", short: "Exhaustion" },
+  { v: "sleep", l: "I wake at 3am and can't get back to sleep", short: "Waking at 3am" },
+  { v: "night_sweats", l: "I wake up drenched in sweat", short: "Night sweats" },
+  { v: "hot_flashes", l: "I get sudden waves of heat", short: "Hot flashes" },
+  { v: "weight", l: "My belly has changed, whatever I do", short: "Belly weight" },
+  { v: "palpitations", l: "My heart races or pounds", short: "Palpitations" },
+  { v: "joint_pain", l: "My joints ache", short: "Aching joints" },
+  { v: "libido", l: "I've lost interest in sex", short: "Low libido" },
+  { v: "vaginal", l: "I have vaginal dryness or discomfort", short: "Vaginal dryness" },
+  { v: "skin_hair", l: "My skin or hair is changing", short: "Skin or hair changes" },
 ];
 
 export const SCREENS: QuizScreen[] = [
   {
     key: "symptoms",
     kind: "multi",
-    title: "What are you dealing with right now?",
-    sub: "Pick all that apply.",
+    title: "What hasn't felt like you lately?",
+    sub: "Pick every one that fits.",
     options: SYMPTOMS,
-    twoCol: true,
   },
   {
     key: "worst_symptom",
     kind: "single",
-    title: "Which one disrupts your life the most?",
+    title: "Which one is hardest to live with?",
     fromSymptoms: true,
     showIf: (d) => (d.symptoms ?? []).length > 1,
   },
   {
+    // Asked as what her periods are doing, not as a stage: many women don't know their stage,
+    // and one who is 40 with regular periods would not pick "perimenopause" at all. Each answer
+    // maps to the stage it points to; "regular" names none.
     key: "stage",
     kind: "single",
-    title: "Where are you in your menopause journey?",
+    title: "What are your periods doing?",
+    sub: "You don't need to know what stage you're in. This tells us.",
     options: [
-      { v: "peri_early", l: "Early perimenopause" },
-      { v: "peri_late", l: "Late perimenopause" },
-      { v: "menopause", l: "Menopause" },
-      { v: "post", l: "Postmenopause" },
-      { v: "unsure", l: "I'm not sure" },
+      { v: "regular", l: "Regular, same as always", short: "Regular" },
+      { v: "peri_early", l: "Changing: heavier, lighter or off schedule", short: "Changing" },
+      { v: "peri_late", l: "Skipping months, or none for under a year", short: "Skipping months" },
+      { v: "menopause", l: "None for more than a year", short: "None for over a year" },
+      { v: "post", l: "None for more than 5 years", short: "None for over 5 years" },
+      { v: "unsure", l: "I can't tell (pill, IUD, hysterectomy)", short: "Can't tell" },
     ],
   },
   {
     key: "duration",
     kind: "single",
-    title: "How long have you had symptoms?",
+    title: "How long has this been going on?",
     options: [
       { v: "lt6mo", l: "Less than 6 months" },
       { v: "6_12", l: "6 to 12 months" },

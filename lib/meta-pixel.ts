@@ -16,7 +16,8 @@ export const ORDER_PATH = "/order";
 export const SUCCESS_PATH = "/success";
 
 /** Pages whose visit is told to Meta. A buyer's Protocol (/protocol/…) never is. */
-const SEEN_PATHS = new Set(["/", "/assessment", ORDER_PATH]);
+// A buyer's private pages (/extras, /program, /protocol) are never in this list.
+const SEEN_PATHS = new Set(["/", "/assessment", "/result", ORDER_PATH]);
 
 /** The last paid order told to Meta, so a reload does not count it twice. */
 const REPORTED_KEY = "bloomia_meta_purchase";

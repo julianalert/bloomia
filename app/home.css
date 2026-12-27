@@ -34,6 +34,7 @@
 .bloom-home .stats>div:first-child{border-left:0}
 .bloom-home .stats b{display:block;font:430 clamp(2.5rem,3.9vw,3.7rem)/1 var(--serif);letter-spacing:-.05em;color:var(--berry)}
 .bloom-home .stats span{display:block;margin-top:10px;font-size:.78rem;text-transform:uppercase;letter-spacing:.115em;font-weight:650;color:var(--muted);line-height:1.45}
+.bloom-home .stats .stats-source{grid-column:1/-1;margin-top:22px;text-align:center;font-size:.78rem;line-height:1.5;color:var(--muted)}
 
 /* The problem */
 .bloom-home .problem{grid-template-columns:1.18fr .82fr;gap:9%}
@@ -115,13 +116,6 @@
 .bloom-home .steps li p{line-height:1.55;margin-top:7px}
 
 /* Stories */
-.bloom-home .voices{padding:clamp(76px,7vw,112px) 0}
-.bloom-home .voices h2{margin:18px 0 0}
-.bloom-home .voice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
-.bloom-home .voices blockquote{display:flex;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:18px;background:#fff;font:440 1.3rem/1.44 var(--serif);letter-spacing:-.012em;overflow-wrap:anywhere}
-.bloom-home .voices blockquote p{font:inherit;color:inherit;letter-spacing:inherit}
-.bloom-home .voices cite{display:block;font:500 .9rem/1.5 DM,sans-serif;letter-spacing:0;color:var(--muted);margin-top:auto;padding-top:20px}
-.bloom-home .voices cite strong{display:block;font-weight:650}
 
 /* FAQ */
 .bloom-home .faq{display:grid;grid-template-columns:2fr 3fr;gap:8%;align-items:start}
@@ -163,7 +157,6 @@
 }
 @media(min-width:741px) and (max-width:989px){
   .bloom-home .inside-grid{grid-template-columns:1fr 1fr}
-  .bloom-home .voice-grid{grid-template-columns:1fr}
   .bloom-home .steps li{gap:15px}
   .bloom-home .steps li>span{font-size:2rem}
   .bloom-home .hero .marginbloom{width:26%;bottom:-12%}
@@ -212,7 +205,7 @@
   .bloom-home .stats b{font-size:2.5rem;min-width:2.2em}
   .bloom-home .stats span{margin:0}
   .bloom-home .problem{grid-template-columns:1fr;gap:44px}
-  .bloom-home .problem h2,.bloom-home .lead h2,.bloom-home .sample h2,.bloom-home .faq h2,.bloom-home .voices h2,.bloom-home .pricing h2{font-size:clamp(2.2rem,8vw,2.7rem)}
+  .bloom-home .problem h2,.bloom-home .lead h2,.bloom-home .sample h2,.bloom-home .faq h2,.bloom-home .pricing h2{font-size:clamp(2.2rem,8vw,2.7rem)}
   .bloom-home .interests h2{font-size:clamp(2.45rem,8vw,3rem);text-wrap:balance;margin-bottom:26px}
   .bloom-home .notepage{width:min(94%,440px);margin:0 auto;padding:26px 24px 28px;transform:rotate(1.5deg)}
   .bloom-home .notepage:before{height:22px}
@@ -230,9 +223,6 @@
   .bloom-home .steps li:last-child{padding-bottom:0}
   .bloom-home .steps li h3{font-size:1.6rem}
   .bloom-home .steps li>span{font-size:2.1rem}
-  .bloom-home .voices{padding:52px 0}
-  .bloom-home .voice-grid{grid-template-columns:1fr;gap:12px;margin-top:24px}
-  .bloom-home .voices blockquote{padding:22px;font-size:1.2rem}
   .bloom-home .faq{grid-template-columns:1fr;gap:20px}
   .bloom-home .faq h2{margin-bottom:10px}
   .bloom-home summary{font-size:1.04rem;padding:17px 0}

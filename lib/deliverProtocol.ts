@@ -4,7 +4,13 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const FROM_ADDRESS = "Bloomia <hello@getbloomia.com>";
 
-function emailHtml(name: string, protocolUrl: string): string {
+/** What she added to her order at checkout, and the page that holds it */
+export interface DeliveredExtras {
+  url: string;
+  names: string[];
+}
+
+function emailHtml(name: string, protocolUrl: string, extras?: DeliveredExtras): string {
   const greeting = name ? `Hi ${name},` : "Hi there,";
   return `<!DOCTYPE html>
 <html lang="en">
@@ -20,13 +26,20 @@ function emailHtml(name: string, protocolUrl: string): string {
           <p style="margin:0 0 16px; font-family:'DM Sans',-apple-system,'Segoe UI',Arial,sans-serif; font-size:16px; color:#371b2a;">${greeting}</p>
           <h1 style="margin:0 0 16px; font-family:Newsreader,Georgia,'Times New Roman',serif; font-size:30px; font-weight:400; line-height:1.15; letter-spacing:-0.025em; color:#371b2a;">Your personalized Menopause Protocol is ready.</h1>
           <p style="margin:0 0 28px; font-family:'DM Sans',-apple-system,'Segoe UI',Arial,sans-serif; font-size:15px; line-height:1.7; color:#594450;">
-            We've built your 20+ page protocol from your assessment — what's happening in your body, your nutrition and sleep plans, a movement strategy, a prioritized supplement stack, and a doctor's brief. It's all waiting for you online, ready to read, print, or take to your next appointment.
+            We've built your 20+ page protocol from your assessment — what's happening in your body, your nutrition and sleep plans, a movement strategy, a supplement evidence guide, and a doctor's brief. It's all waiting for you online, ready to read, print, or take to your next appointment.
           </p>
           <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px;">
             <tr><td style="border-radius:80px; background:#a51947;">
               <a href="${protocolUrl}" style="display:inline-block; padding:16px 40px; font-family:'DM Sans',-apple-system,'Segoe UI',Arial,sans-serif; font-size:15px; font-weight:600; color:#ffffff; text-decoration:none; border-radius:80px;">View your Protocol →</a>
             </td></tr>
           </table>
+${
+            extras?.names.length
+              ? `<p style="margin:0 0 28px; font-family:'DM Sans',-apple-system,'Segoe UI',Arial,sans-serif; font-size:15px; line-height:1.7; color:#594450;">
+            You also added ${extras.names.join(" and ")}. <a href="${extras.url}" style="color:#a51947; font-weight:600;">Open your extras →</a>
+          </p>`
+              : ""
+          }
           <p style="margin:0 0 8px; font-family:'DM Sans',-apple-system,'Segoe UI',Arial,sans-serif; font-size:13px; line-height:1.6; color:#735563;">
             Or paste this link into your browser:
           </p>
@@ -47,12 +60,13 @@ function emailHtml(name: string, protocolUrl: string): string {
 export async function deliverProtocol(
   protocolUrl: string,
   email: string,
-  name: string
+  name: string,
+  extras?: DeliveredExtras
 ): Promise<void> {
   await resend.emails.send({
     from: FROM_ADDRESS,
     to: email,
     subject: `${name}, your Bloomia Protocol is ready`,
-    html: emailHtml(name, protocolUrl),
+    html: emailHtml(name, protocolUrl, extras),
   });
 }

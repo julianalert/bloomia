@@ -30,9 +30,14 @@ export type TrackEvent =
   | "step_completed"
   | "step_back"
   | "quiz_completed"
+  | "result_viewed"
   | "order_viewed"
   | "checkout_started"
-  | "success_viewed";
+  | "success_viewed"
+  // The sleep program offered after payment: meta.offer is "full" or "starter"
+  | "upsell_viewed"
+  | "upsell_accepted"
+  | "upsell_declined";
 
 interface TrackProps {
   step?: number;

@@ -20,6 +20,10 @@ const EVENTS = new Set([
   "order_viewed",
   "checkout_started",
   "success_viewed",
+  "result_viewed",
+  "upsell_viewed",
+  "upsell_accepted",
+  "upsell_declined",
 ]);
 
 const short = (value: unknown, max = 200): string | null =>

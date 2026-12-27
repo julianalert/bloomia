@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
   // Fetch the full order
   const { data: order, error } = await supabase
     .from("bloomia_protocol_orders")
-    .select("intake_data, email, name, status")
+    .select("intake_data, email, name, status, access_token")
     .eq("id", orderId)
     .single();
 
@@ -72,7 +72,8 @@ export async function POST(req: NextRequest) {
 
     const protocol = await generateProtocol(order.intake_data as IntakeData);
 
-    const accessToken = randomBytes(24).toString("base64url");
+    // Her private link is kept if she already has one: her extras and program pages use it too
+    const accessToken = order.access_token ?? randomBytes(24).toString("base64url");
 
     await supabase
       .from("bloomia_protocol_orders")

@@ -7,7 +7,9 @@ export interface IntakeData {
   symptoms?: string[];
   // A symptom key (e.g. "night_sweats"); free text on older orders
   worst_symptom?: string;
-  stage?: "peri_early" | "peri_late" | "menopause" | "post" | "unsure";
+  // From what her periods are doing (lib/quiz.ts). "regular" = still regular, so no stage is
+  // established; on orders before 2026-12-27 she picked the stage herself and "regular" did not exist.
+  stage?: "regular" | "peri_early" | "peri_late" | "menopause" | "post" | "unsure";
 
   // Step 2 — Severity & health context
   // keys match SYMPTOMS[].v from the assessment form

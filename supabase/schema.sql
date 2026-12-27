@@ -29,6 +29,12 @@ create table if not exists bloomia_protocol_orders (
   abandoned_email_sent integer[] default '{}'
 );
 
+-- Everything an order holds beyond the Protocol: add-ons bought at checkout, the sleep
+-- program and its diary, the buyer emails already sent (lib/extras.ts describes the shape).
+-- Added 2026-12-27. Until this line has been run, the site sells and delivers the Protocol
+-- as before, but add-ons, the sleep program and the buyer emails cannot be recorded.
+alter table bloomia_protocol_orders add column if not exists extras jsonb not null default '{}'::jsonb;
+
 -- Auto-update updated_at on every change
 create or replace function bloomia_touch_updated_at()
 returns trigger
@@ -113,8 +119,11 @@ grant execute on function bloomia_merge_intake_data(uuid, jsonb, integer) to ser
 -- step_completed the screen answered      chosen option(s); never typed text
 -- step_back      the screen left          –
 -- quiz_completed –                        –   (meta: symptom_count, goal_count, stage)
+-- result_viewed  –                        –   (meta: symptom_count, feeling_count)
 -- order_viewed   –                        –   (meta: from_email)
--- checkout_started, success_viewed
+-- checkout_started                            (meta: source, addons)
+-- success_viewed
+-- upsell_viewed, upsell_accepted, upsell_declined   (meta: offer = full | starter)
 --
 -- session_id is one browser. order_id links to bloomia_protocol_orders once
 -- the first answer has been saved, so paid orders can be traced to a source.
@@ -152,23 +161,25 @@ stages as (
       when 'quiz_opened' then 0
       when 'step_completed' then step
       when 'quiz_completed' then 100
-      when 'order_viewed' then 101
-      when 'checkout_started' then 102
+      when 'result_viewed' then 101
+      when 'order_viewed' then 102
+      when 'checkout_started' then 103
     end as position,
     case event
       when 'quiz_opened' then 'Quiz opened'
       when 'step_completed' then 'Step ' || step || ': ' || step_key
       when 'quiz_completed' then 'Quiz completed (email given)'
+      when 'result_viewed' then 'Result viewed'
       when 'order_viewed' then 'Order page viewed'
       when 'checkout_started' then 'Checkout started'
     end as stage,
     count(distinct session_id) as visitors
   from recent
-  where event in ('quiz_opened', 'step_completed', 'quiz_completed', 'order_viewed', 'checkout_started')
+  where event in ('quiz_opened', 'step_completed', 'quiz_completed', 'result_viewed', 'order_viewed', 'checkout_started')
   group by 1, 2
   union all
   -- Paid comes from the orders table, which Stripe's webhook updates
-  select 103, 'Paid', count(distinct e.session_id)
+  select 104, 'Paid', count(distinct e.session_id)
   from recent e
   join bloomia_protocol_orders o on o.id = e.order_id
   where o.status in ('paid', 'delivered')

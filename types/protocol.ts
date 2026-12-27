@@ -47,7 +47,11 @@ export interface ProtocolData {
       tag: string;
     }>;
   };
-  supplements: {
+  /**
+   * No longer generated or shown. Orders made before the supplement guide became fixed text
+   * (templates/protocol.html) still carry a model-written stack with doses in their stored data.
+   */
+  supplements?: {
     headline: string;
     safety_note: string;
     stack: Array<{

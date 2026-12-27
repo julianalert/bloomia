@@ -1,0 +1,174 @@
+/* The 8-Week Sleep Program: the program home and its sessions. One readable column of
+   white panels on the funnel's soft gradient, built for a phone first. */
+
+.navnote .prog-mark{display:inline-flex;align-items:center;gap:7px}
+
+.flow.program{padding-top:34px}
+.program .prog-wrap{width:min(720px,100%);margin:0 auto;display:grid;gap:20px}
+.program h1{font-size:clamp(2rem,4.4vw,2.7rem);line-height:1.08}
+.program h2{font-size:1.55rem;letter-spacing:-.023em;line-height:1.15}
+.program h3{font-size:1.2rem;letter-spacing:-.015em;line-height:1.2}
+.program .prog-panel>.eyebrow{margin-bottom:10px}
+.program .prog-panel hr{margin:26px 0 22px}
+.program .prog-lead{margin-top:8px}
+.program .notice{margin:16px 0 0}
+.program a:not(.main):not(.ghost):not(.session-card):not(.prog-back){color:var(--wine)}
+.program a:not(.main):not(.ghost):not(.session-card):not(.prog-back):hover{color:var(--berry)}
+.program .prog-textlink{font-size:.9rem;font-weight:590;color:var(--wine);text-decoration:underline;text-underline-offset:4px;padding:6px 0;min-height:32px}
+.program .prog-textlink:hover{color:var(--berry)}
+
+/* Where she is */
+.program .prog-hero{padding:6px 4px 2px}
+.program .prog-hero h1{margin-top:12px}
+.program .prog-week{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.program .prog-week span{font-size:.9rem;font-weight:620;padding:6px 15px;border-radius:100px;background:#fce6e8;color:var(--wine)}
+.program .prog-week .quiet{background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:540}
+
+/* Fields, shared by the diary and the getting-up time */
+.program .prog-field{display:grid;gap:8px}
+.program .prog-field>span:first-child{font-weight:570;line-height:1.4}
+.program .prog-input{display:block;width:100%;min-height:54px;background:#fff;border:1px solid #d9c5cb;border-radius:14px;padding:13px 16px;font-size:1.15rem;line-height:1.3;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .18s,box-shadow .18s}
+.program .prog-input:focus{border-color:var(--berry);box-shadow:0 0 0 3px #a5194721}
+.program .prog-input:focus-visible{outline:3px solid #884789;outline-offset:2px}
+.program input[type=time].prog-input{text-align:left}
+.program input[type=time].prog-input::-webkit-date-and-time-value{text-align:left}
+.program .prog-unit{position:relative;display:block}
+.program .prog-unit .prog-input{padding-right:92px}
+.program .prog-unit small{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:.92rem;color:var(--muted);pointer-events:none}
+.program input[type=number].prog-input{-moz-appearance:textfield}
+.program input[type=number].prog-input::-webkit-outer-spin-button,
+.program input[type=number].prog-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* The safety questions */
+.program .screen-form{display:grid;gap:14px;margin-top:22px}
+.program .screen-q{margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--white);min-width:0}
+.program .screen-q legend{float:left;width:100%;padding:0;display:flex;gap:12px;font-weight:570;line-height:1.45}
+.program .screen-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fce6e8;color:var(--wine);font-size:.8rem;font-weight:700;margin-top:1px}
+.program .screen-choices{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:14px}
+.program .screen-choice{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid #d5bdc3;border-radius:100px;background:#fff;font-weight:600;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.program .screen-choice input{position:absolute;opacity:0;width:1px;height:1px}
+.program .screen-choice:hover{border-color:var(--berry)}
+.program .screen-choice.on{border-color:var(--berry);background:#fce6e8;color:var(--berry)}
+.program .screen-choice:focus-within{outline:3px solid #884789;outline-offset:2px}
+.program .screen-meanwhile{margin-top:16px;text-align:center}
+.program .prog-calm{background:#f4f0fb;border-color:#e2d9f3;box-shadow:none}
+.program .prog-calm p+p{margin-top:12px}
+.program .prog-calm .eyebrow{color:#62438a}
+
+/* Today */
+.program .prog-loading{padding:18px 0 6px}
+.program .diary-form{margin-top:20px}
+.program .diary-grid{display:grid;gap:18px}
+.program .diary-hint{margin-top:14px}
+.program .rise-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.program .rise-actions .main{flex:1 1 220px}
+.program .diary-done{display:flex;align-items:flex-start;gap:16px;margin-top:6px}
+.program .diary-done p{margin-top:6px}
+.program .diary-done .stamp{width:44px;height:44px}
+.program .diary-done .stamp svg{width:21px;height:21px}
+
+.program .plan-title{margin-bottom:12px}
+.program .plan-note{margin-top:14px}
+.program .plan{display:grid;gap:0}
+.program .plan-item{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.program .plan-item:first-child{padding-top:4px}
+.program .plan-item:last-child{border-bottom:0;padding-bottom:0}
+.program .plan-item .stamp{width:44px;height:44px;margin-top:2px}
+.program .plan-item .stamp svg{width:21px;height:21px}
+.program .plan-body{flex:1;min-width:0}
+.program .plan-label{font-size:.74rem;font-weight:720;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.program .plan-value{font:460 1.6rem/1.2 var(--serif);letter-spacing:-.03em;margin:4px 0 4px}
+.program .plan-body p{margin-top:4px}
+.program .plan-routine{margin:8px 0 0;padding:0 0 0 20px;display:grid;gap:6px;color:#594450}
+.program .rise-form{margin-top:4px}
+
+/* Her last seven nights */
+.program .nights-key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px}
+.program .nights-key .key{width:12px;height:12px;border-radius:4px;display:inline-block}
+.program .nights-key .key.asleep{background:#6b4f9a}
+.program .nights-key .key.inbed{background:#ded3f1;margin-left:10px}
+.program .nights-key-note{flex-basis:100%}
+.program .nights{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
+.program .nights li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start}
+.program .night-day{font-size:.86rem;font-weight:650;color:var(--muted);line-height:14px;padding-top:0}
+.program .night-bar{height:14px;border-radius:100px;background:#f6f0f2;overflow:hidden}
+.program .night-bar>span{display:block;height:100%;border-radius:100px;background:#ded3f1;overflow:hidden}
+.program .night-bar i{display:block;height:100%;border-radius:100px;background:#6b4f9a}
+.program .night-text{font-size:.9rem;color:#594450;margin-top:6px;line-height:1.4}
+.program .night-text b{font-weight:650;color:var(--ink)}
+.program .nights .empty .night-text{color:#a48f98}
+.program .nights-reading{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.program .nights-first{margin-top:10px}
+
+/* The sessions */
+.program .prog-sessions{margin-top:10px}
+.program .prog-sessions>h2{padding:0 4px}
+.program .session-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.program .session-card{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;text-decoration:none;color:inherit}
+.program a.session-card.open:hover{border-color:var(--berry);transform:translateY(-1px)}
+.program .session-num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--berry);color:#fff;font:460 1.35rem/1 var(--serif)}
+.program .session-num svg{width:18px;height:18px}
+.program .session-card.locked{background:#fffaf7;box-shadow:none}
+.program .session-card.locked .session-num{background:#f3e7e9;color:#8d7480}
+.program .session-card.locked .session-title{color:#6f5863}
+.program .session-body{display:grid;gap:4px;min-width:0}
+.program .session-meta{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.program .session-title{font:460 1.3rem/1.2 var(--serif);letter-spacing:-.023em}
+.program .session-status{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 7px;font-size:.92rem;color:var(--muted);margin-top:4px;line-height:1.45}
+.program .session-status svg{width:15px;height:15px;flex:none}
+.program .session-card.open .session-status,.program .session-card.buy .session-status{color:var(--wine);font-weight:590}
+.program a.session-card.buy:hover{border-color:#d5bdc3}
+.program .prog-foot{font-size:.86rem;line-height:1.6;color:var(--muted);text-align:center;max-width:600px;margin:14px auto 0}
+
+/* A page with one way forward (locked session, no program) */
+.program .prog-signpost{text-align:center;display:grid;justify-items:center;gap:16px;padding-top:40px;padding-bottom:40px}
+.program .prog-signpost h1{font-size:clamp(1.7rem,4vw,2.2rem)}
+.program .prog-signpost-text{display:grid;gap:10px;max-width:480px}
+
+/* One session */
+.program .prog-back{display:inline-flex;align-items:center;gap:8px;width:fit-content;min-height:40px;font-size:.93rem;font-weight:590;color:var(--wine);text-decoration:none}
+.program .prog-back:hover{color:var(--berry)}
+.program .prog-back svg{width:16px;height:16px}
+.program .prog-back.end{margin:0 auto}
+.program .session{padding:38px 40px 34px}
+.program .session-head h1{margin:12px 0 16px}
+.program .session-intro{font-size:1.1rem;line-height:1.6}
+.program .session-intro+.session-intro{margin-top:12px}
+.program .session-section{margin-top:34px}
+.program .session-section h2,.program .session-practice h2{margin-bottom:12px}
+.program .session-section p+p{margin-top:12px}
+.program .session-section p,.program .session-steps,.program .practice-list{font-size:1.03rem}
+.program .session-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.program .session-steps li{display:flex;align-items:flex-start;gap:14px;color:#594450;line-height:1.55}
+.program .step-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fce6e8;color:var(--wine);font-size:.84rem;font-weight:700}
+.program .session-practice{margin-top:38px;padding:24px 24px 22px;border-radius:18px;background:var(--soft)}
+.program .session-practice .eyebrow{margin-bottom:8px}
+.program .practice-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.program .practice-list li{display:flex;align-items:flex-start;gap:13px;color:#4f3a45;line-height:1.5}
+.program .practice-box{flex:none;width:20px;height:20px;margin-top:3px;border:1.5px solid #c9a9b3;border-radius:6px;background:#fff}
+.program .session-screen-note{margin-top:26px}
+.program .session .safety{margin-top:30px}
+.program .session-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.program .session-nav .main{padding:15px 26px}
+.program .session-next-note{display:inline-flex;align-items:center;gap:8px;font-size:.93rem;color:var(--muted)}
+.program .session-next-note svg{width:15px;height:15px;flex:none}
+
+@media(max-width:740px){
+  .flow.program{padding:18px 14px 48px}
+  .program .prog-wrap{gap:14px}
+  .program h2{font-size:1.38rem}
+  .program .prog-hero{padding:6px 4px 0}
+  .program .screen-q{padding:14px 14px}
+  .program .plan-value{font-size:1.42rem}
+  .program .plan-item{gap:13px}
+  .program .session-card{padding:16px 16px;gap:13px}
+  .program .session-num{width:38px;height:38px;font-size:1.2rem}
+  .program .session-title{font-size:1.18rem}
+  .program .session{padding:24px 20px 24px}
+  .program .session-intro{font-size:1.04rem}
+  .program .session-section{margin-top:28px}
+  .program .session-practice{margin:30px -6px 0;padding:20px 18px}
+  .program .session-nav .main,.program .session-nav .ghost{flex:1 1 100%;justify-content:center;width:auto}
+  .program .session-nav>span:empty{display:none}
+  .program .rise-actions .ghost{flex:1 1 auto;justify-content:center}
+}

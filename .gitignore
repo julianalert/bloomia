@@ -26,3 +26,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Cached voice takes for the audio pack (rebuilt by audio/make_audio.py)
+audio/takes/

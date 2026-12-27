@@ -1,30 +1,33 @@
 /* eslint-disable @next/next/no-img-element */
-import { Icon, Stamp, Stars } from "@/components/icons";
+import { Icon, Stamp } from "@/components/icons";
 import { Bloom, Drawing } from "@/components/illustrations";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import "./home.css";
 
+// Each figure is from a published source, named under the row (checked 2026-12-27):
+// the first two are shares of posts and of clinic notes, not of women.
 const stats: [string, string][] = [
-  ["1B+", "Women in menopause globally"],
-  ["53%", "Don’t have the tools to manage it"],
-  ["42%", "Spend 1+ year finding the right care"],
+  ["77%", "Of top posts in a menopause forum are about how women feel"],
+  ["26%", "Of doctors’ menopause notes mention it"],
+  ["42%", "Of US women aged 40–44 aren’t sure what stage they’re in"],
 ];
 
+// How she feels first, then what a clinic would list
 const symptoms: [string, boolean][] = [
-  ["Hot flashes", true],
-  ["Night sweats", true],
-  ["Waking at 3am", true],
-  ["Belly weight that won’t shift", false],
-  ["Brain fog at work", true],
-  ["Irritability you can’t explain", false],
+  ["Not feeling like yourself", true],
+  ["Irritability you can’t explain", true],
   ["Anxiety out of nowhere", true],
-  ["Not feeling like yourself", false],
-  ["Aching joints", false],
-  ["Exhausted by noon", false],
-  ["Forgetting words mid-sentence", false],
+  ["Forgetting words mid-sentence", true],
   ["Low mood for no reason", false],
-  ["Lost interest in intimacy", false],
+  ["Brain fog at work", false],
+  ["Exhausted by noon", false],
+  ["Waking at 3am", true],
   ["Palpitations that frighten you", false],
+  ["Lost interest in intimacy", false],
+  ["Night sweats", false],
+  ["Hot flashes", false],
+  ["Belly weight that won’t shift", false],
+  ["Aching joints", false],
 ];
 
 const costs: { scene: number; title: string; text: string }[] = [
@@ -77,9 +80,9 @@ const inside: { icon: string; title: string; text: string; tag: string }[] = [
   },
   {
     icon: "supplements",
-    title: "Supplement Stack",
-    text: "Evidence-based supplements prioritised for your specific symptoms, with dosing and timing guidance.",
-    tag: "Prioritised",
+    title: "Supplement Evidence Guide",
+    text: "What the research supports for menopause symptoms, what it doesn’t, and what to check with your pharmacist first.",
+    tag: "Evidence-graded",
   },
   {
     icon: "brief",
@@ -91,16 +94,16 @@ const inside: { icon: string; title: string; text: string; tag: string }[] = [
 
 const steps: [string, string][] = [
   [
-    "Answer 6 short steps",
-    "Tell us about your symptoms, sleep, nutrition, lifestyle, and goals. Takes 8–10 minutes. No medical jargon, no pressure.",
+    "Answer a short assessment",
+    "Tell us about your symptoms, sleep, nutrition, lifestyle, and goals. Takes about 2 minutes. No medical jargon, no pressure.",
   ],
   [
-    "Your Protocol is generated",
-    "Our AI analyses your full intake and builds your Protocol — cross-referencing your symptoms, health context, and goals to produce a coherent plan.",
+    "Your Protocol is built",
+    "Your answers shape your Protocol — your symptoms, health context, and goals brought together into one coherent plan.",
   ],
   [
-    "Delivered to your inbox",
-    "Your personalised PDF arrives within 24 hours. Print it, save it, take it to your doctor. It’s yours.",
+    "Ready in minutes",
+    "Your Protocol opens on screen as soon as it’s built — usually within a few minutes of payment — and the link lands in your inbox. Print it, save it, take it to your doctor. It’s yours.",
   ],
 ];
 
@@ -110,8 +113,12 @@ const faq: [string, string][] = [
     "No — and we’re upfront about that. Bloomia provides evidence-based lifestyle and wellness guidance grounded in published research. It is not a diagnosis or prescription. The Doctor’s Brief section is specifically designed to help you have a better conversation with your healthcare provider.",
   ],
   [
+    "Is my Protocol written by AI?",
+    "Partly, and we’d rather say so. The passages that speak to your own situation are drafted by an AI model from your assessment answers, inside a structure and safety rules we wrote. No doctor reviews it before it reaches you — which is why it is lifestyle guidance, not medical advice, and why it comes with a brief to take to your own doctor. The supplement guide is not written by AI: it is the same for every woman and contains no doses.",
+  ],
+  [
     "I’m already on HRT — is this still useful?",
-    "Absolutely. HRT addresses hormonal symptoms — but it doesn’t tell you how to eat, move, sleep, and supplement in a way that works with your hormonal environment. Many women on HRT still struggle with weight, sleep, and energy. Your Protocol is calibrated around your HRT status.",
+    "Absolutely. HRT addresses hormonal symptoms — but it doesn’t tell you how to eat, move, and sleep in a way that works with your hormonal environment. Many women on HRT still struggle with weight, sleep, and energy. Your Protocol is calibrated around your HRT status.",
   ],
   [
     "What happens to my answers?",
@@ -133,9 +140,9 @@ const includes = [
   "Nutrition plan mapped to your symptoms",
   "Sleep rescue protocol for your disruption type",
   "Movement strategy for your hormonal stage",
-  "Evidence-based supplement stack with dosing",
+  "Supplement evidence guide: what’s worth it, what isn’t",
   "Doctor’s brief — print and take to your appointment",
-  "Delivered to your inbox within 24 hours",
+  "Ready in minutes — on screen and in your inbox",
   "7-day money-back guarantee",
 ];
 
@@ -163,28 +170,29 @@ export default function HomePage() {
             <div className="herocopy">
               <div className="eyebrow">
                 <img alt="" src="/favicon.svg" width="23" height="23" />
-                Personalized Menopause Management Protocol
+                It’s not just you
               </div>
               <h1>
-                You’re not falling apart.
+                You don’t feel like
                 <br />
-                You’re just missing
+                yourself anymore.
                 <br />
                 <em>
-                  your specific{" "}
+                  There’s a{" "}
                   <span className="flourish">
-                    plan.
+                    reason.
                     <Flourish />
                   </span>
                 </em>
               </h1>
               <p>
-                A 20+ page Protocol built entirely around <strong>your symptoms, your body, your life</strong> —
-                delivered to your inbox in 24 hours.
+                The short fuse. The fog. The 3am wake-ups. <strong>It may be perimenopause</strong>, which can begin
+                years before your periods stop, and many women are never told. Get a plan built around what you’re
+                living with, ready in minutes.
               </p>
               <div className="actions">
                 <a className="main" href="/assessment">
-                  Build my Protocol <Icon name="arrow" />
+                  Take the free check <Icon name="arrow" />
                 </a>
                 <a className="subaction" href="#inside">
                   See what’s inside
@@ -192,7 +200,7 @@ export default function HomePage() {
               </div>
               <div className="trust">
                 <Icon name="lock" />
-                $27 <span>·</span> One-time <span>·</span> No subscription
+                Free <span>·</span> 2 minutes <span>·</span> Your plan is $27 if you want it
               </div>
             </div>
             <a href="#inside" className="floating tint-0" aria-label="See what’s inside your Protocol">
@@ -212,26 +220,31 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="frame stats" aria-label="Menopause in numbers">
+        <section className="frame stats" aria-label="What women say, in numbers">
           {stats.map(([value, label]) => (
             <div key={value}>
               <b>{value}</b>
               <span>{label}</span>
             </div>
           ))}
+          <p className="stats-source">
+            Sources: JAMA Network Open, 2026 (577 forum posts and 646 clinic notes); The Menopause Society, 2026
+            (7,600 US women aged 35 and over).
+          </p>
         </section>
 
         <section className="section frame two problem">
           <div>
             <div className="eyebrow">The problem</div>
             <h2>
-              You wake up at 3am — again. Drenched. <em>Exhausted. Invisible.</em>
+              Somewhere along the way, <em>you stopped feeling like you.</em>
             </h2>
             <p>
-              You can’t remember the last time you slept through the night. The belly weight won’t move no matter what
-              you do. You snap at people you love and don’t recognise yourself. And somewhere underneath it all is the
-              creeping feeling that nobody — not your doctor, not the internet, not the supplements you’ve tried — is
-              actually addressing <i>your</i> situation.
+              You snap at the people you love, then lie awake hating that you did. You lose a word mid-sentence and
+              quietly wonder what is happening to your mind. Things that never scared you now do. And when you ask,
+              you’re told it’s stress, or your age, or that your tests are normal. You are not weak, and you are not
+              imagining it. These can be early signs of perimenopause, and they can arrive long before the first hot
+              flash. What nobody has given you is a plan for <i>your</i> situation.
             </p>
             <div className="chips cloud">
               {symptoms.map(([label, intense]) => (
@@ -389,7 +402,7 @@ export default function HomePage() {
                 <Icon name="check" />A movement strategy calibrated to your activity level and hormonal state
               </li>
               <li>
-                <Icon name="check" />A supplement stack with dosing, timing, and priority — no guesswork
+                <Icon name="check" />A supplement evidence guide: what’s worth discussing, and what isn’t
               </li>
               <li>
                 <Icon name="check" />A doctor’s brief you can print and take to your next appointment
@@ -426,7 +439,7 @@ export default function HomePage() {
             <div>
               <div className="eyebrow">How it works</div>
               <h2>
-                From your answers to your plan — <em>in 24 hours</em>
+                From your answers to your plan — <em>in minutes</em>
               </h2>
               <a className="main" href="/assessment">
                 Start my assessment <Icon name="arrow" />
@@ -443,46 +456,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section className="frame voices" id="stories">
-          <div className="eyebrow">What women are saying</div>
-          <h2>
-            Finally — <em>something made for me</em>
-          </h2>
-          <div className="voice-grid">
-            <blockquote>
-              <Stars />
-              <p>
-              “I’ve read every menopause book. None of them told me what to actually do about <i>my</i> 3am wake-ups.
-              This Protocol did. I’ve slept through the night four times this week for the first time in two years.”
-              </p>
-              <cite>
-                <strong>Claire, 52</strong>Late perimenopause · UK
-              </cite>
-            </blockquote>
-            <blockquote>
-              <Stars />
-              <p>
-              “The Doctor’s Brief section alone was worth it. I went to my appointment with actual questions and left
-              with a referral to a menopause specialist. Two years of being dismissed — and one printed page changed
-              that.”
-              </p>
-              <cite>
-                <strong>Marie, 48</strong>Early perimenopause · France
-              </cite>
-            </blockquote>
-            <blockquote>
-              <Stars />
-              <p>
-              “I’ve spent hundreds on supplements that did nothing. The Protocol told me exactly which three to take,
-              when, and why — based on my specific symptoms. I finally understand what my body actually needs.”
-              </p>
-              <cite>
-                <strong>Susan, 55</strong>Postmenopause · US
-              </cite>
-            </blockquote>
           </div>
         </section>
 
@@ -563,7 +536,7 @@ export default function HomePage() {
           <h2>
             You’ve been managing this long enough. <em>It’s time for a plan.</em>
           </h2>
-          <p>10 minutes to answer. 24 hours to receive. A Protocol built entirely around you — finally.</p>
+          <p>Two minutes to answer. Ready in minutes. A Protocol built entirely around you — finally.</p>
           <a className="main" href="/assessment">
             Build my Protocol — $27 <Icon name="arrow" />
           </a>

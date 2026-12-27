@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { renderProtocolPage } from "@/lib/renderProtocol";
+import { readExtras } from "@/lib/extras";
 import { IntakeData } from "@/types/intake";
 import { ProtocolData } from "@/types/protocol";
 
@@ -40,7 +41,7 @@ export async function GET(_req: NextRequest, { params }: { params: { token: stri
 
   const { data: order, error } = await supabase
     .from("bloomia_protocol_orders")
-    .select("intake_data, protocol_data, status")
+    .select("id, updated_at, intake_data, protocol_data, status")
     .eq("access_token", token)
     .single();
 
@@ -61,11 +62,19 @@ export async function GET(_req: NextRequest, { params }: { params: { token: stri
   }
 
   try {
+    const extras = await readExtras(order.id);
     const html = renderProtocolPage(
       order.intake_data as IntakeData,
-      order.protocol_data as ProtocolData
+      order.protocol_data as ProtocolData,
+      // The cover carries the day it was delivered; updated_at moves whenever the order changes
+      { id: order.id, issued: extras.delivered_at ?? order.updated_at }
     );
-    return htmlResponse(html);
+    // A way from the Protocol to the rest of what she has (her add-ons, the sleep program)
+    const more = `<div class="bloomia-more" style="max-width:900px;margin:0 auto;padding:26px 20px 44px;text-align:center;font-family:-apple-system,'Segoe UI',Arial,sans-serif;font-size:15px;color:#735563;">
+  More for you: <a href="/extras/${token}" style="color:#a51947;font-weight:600;">your extras and add-ons →</a>
+</div>
+<style>@media print{.bloomia-more{display:none}}</style>`;
+    return htmlResponse(html.replace("</body>", `${more}\n</body>`));
   } catch (err) {
     console.error("protocol render error:", err);
     return notice(

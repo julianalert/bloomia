@@ -38,8 +38,8 @@ const BECAUSE_BLOCKS: Record<string, string> = {
   night_sweats: `Because you reported <strong>night sweats</strong>, your Protocol includes a targeted sleep temperature protocol — specific actions for the 90 minutes before bed that directly reduce the cortisol-estrogen cascade responsible for overnight waking.`,
   sleep: `Because you mentioned <strong>waking at 3am</strong>, you get a dedicated Sleep Rescue Plan built for that exact pattern — not generic sleep hygiene, but a step-by-step protocol for the specific type of fragmentation that happens in perimenopause.`,
   weight: `Because <strong>belly weight that won't shift</strong> is on your list, your Protocol explains exactly why calorie restriction and extra cardio make it worse right now — and gives you the resistance-training and eating-window strategy that actually works for your stage.`,
-  brain_fog: `Because you flagged <strong>brain fog at work</strong>, your Protocol includes a cognitive support stack — specific nutrients and daily habits with the strongest research backing for estrogen-related cognitive changes.`,
-  anxiety: `Because you mentioned <strong>anxiety out of nowhere</strong>, your Protocol addresses the physiological cause — declining estrogen destabilising serotonin and GABA — with both supplement and lifestyle interventions that address the root, not the symptom.`,
+  brain_fog: `Because you flagged <strong>brain fog at work</strong>, your Protocol covers the daily habits with the strongest research backing for estrogen-related cognitive changes — sleep, movement and nutrition first.`,
+  anxiety: `Because you mentioned <strong>anxiety out of nowhere</strong>, your Protocol addresses the physiological cause — declining estrogen destabilising serotonin and GABA — with lifestyle interventions that address the root, not the symptom.`,
   fatigue: `Because <strong>exhaustion by noon</strong> is a pattern for you, your Protocol includes an energy protocol built around your hormonal rhythm — including the single dietary change that most consistently restores afternoon energy within 10–14 days.`,
 };
 

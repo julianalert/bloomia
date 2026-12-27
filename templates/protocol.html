@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sophie's Personalized Menopause Management Protocol</title>
+<title><!--BEGIN:title-->Sophie's Personalized Menopause Management Protocol<!--END:title--></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -612,6 +612,9 @@
 </style>
 </head>
 <body>
+<!-- Everything between a BEGIN and its END marker is sample content ("Sophie"), kept so this file
+     can be opened on its own. lib/renderProtocol.ts replaces each marked part with the buyer's
+     own plan. The supplement guide is the one page that is the same for everyone. -->
 
 <div class="print-bar no-print">
   <button class="btn-print" onclick="window.print()">
@@ -627,19 +630,20 @@
     <div class="cover-top">
       <div class="doc-logo">Bloomia</div>
       <div class="doc-id">
-        REF: BL-2026-00847<br>
+        <!--BEGIN:document_id-->REF: BL-2026-00847<br>
         ISSUED: 11 JUNE 2026<br>
-        VERSION 1.0
+        VERSION 1.0<!--END:document_id-->
       </div>
     </div>
 
     <div class="cover-body">
       <p class="cover-label">Personalized Menopause Management Protocol</p>
       <h1>Your Menopause<br><em>Protocol</em></h1>
-      <p class="cover-name">Prepared for Sophie, 49</p>
+      <p class="cover-name"><!--BEGIN:cover_name-->Prepared for Sophie, 49<!--END:cover_name--></p>
 
       <p class="fp-title">Your Symptom Fingerprint</p>
       <div class="fingerprint">
+        <!--BEGIN:fingerprint-->
         <div class="fp-bar-wrap">
           <div class="fp-bar" style="height:72px; background: rgba(228,150,128,0.85);"></div>
           <div class="fp-label">Hot flashes</div>
@@ -672,18 +676,22 @@
           <div class="fp-bar" style="height:28px; background: rgba(207,188,240,0.5);"></div>
           <div class="fp-label">Joint pain</div>
         </div>
+        <!--END:fingerprint-->
       </div>
 
       <div class="cover-meta">
+        <!--BEGIN:cover_meta-->
         <div class="cover-meta-item"><span class="val">Late Peri</span><span class="key">Stage</span></div>
         <div class="cover-meta-item"><span class="val">2 yr</span><span class="key">Duration</span></div>
         <div class="cover-meta-item"><span class="val">4</span><span class="key">Focus areas</span></div>
         <div class="cover-meta-item"><span class="val">6 wk</span><span class="key">Protocol span</span></div>
+        <!--END:cover_meta-->
       </div>
     </div>
   </div>
 
   <!-- ══ PAGE 1: WHAT'S HAPPENING ══ -->
+  <!--BEGIN:whats_happening-->
   <div class="page">
     <div class="sec-header">
       <div class="sec-icon rose">🧬</div>
@@ -741,13 +749,15 @@
       <div class="toc-item"><span class="toc-num">01</span><span class="toc-text">Nutrition Protocol</span></div>
       <div class="toc-item"><span class="toc-num">02</span><span class="toc-text">Sleep Rescue Plan</span></div>
       <div class="toc-item"><span class="toc-num">03</span><span class="toc-text">Movement Strategy</span></div>
-      <div class="toc-item"><span class="toc-num">04</span><span class="toc-text">Supplement Stack</span></div>
+      <div class="toc-item"><span class="toc-num">04</span><span class="toc-text">Supplement Evidence Guide</span></div>
       <div class="toc-item"><span class="toc-num">05</span><span class="toc-text">Daily Symptom Rhythm</span></div>
       <div class="toc-item"><span class="toc-num">06</span><span class="toc-text">Your Doctor's Brief</span></div>
     </div>
   </div>
+  <!--END:whats_happening-->
 
   <!-- ══ PAGE 2: NUTRITION ══ -->
+  <!--BEGIN:nutrition-->
   <div class="page">
     <div class="sec-header">
       <div class="sec-icon amber">🥗</div>
@@ -768,7 +778,7 @@
     <div class="nutrient-grid">
       <div class="nutrient-card">
         <h5>Phytoestrogens</h5>
-        <p class="why">Weakly mimic estrogen — can reduce hot flash frequency by 20–40%</p>
+        <p class="why">Weakly mimic estrogen — some trials show a modest drop in hot flashes, others none</p>
         <div class="food-tags">
           <span class="food-tag">Edamame</span>
           <span class="food-tag">Tofu</span>
@@ -840,8 +850,10 @@
 
     <p class="body-text"><strong>Foods to reduce (not eliminate):</strong> Alcohol is the single most common hot flash trigger — even one glass of wine raises core body temperature for 3–4 hours. Spicy foods, caffeine after 1pm, and refined sugar all activate the same hypothalamic sensitivity. Reducing these by 50% is more sustainable and nearly as effective as elimination.</p>
   </div>
+  <!--END:nutrition-->
 
   <!-- ══ PAGE 3: SLEEP ══ -->
+  <!--BEGIN:sleep-->
   <div class="page">
     <div class="sec-header">
       <div class="sec-icon plum">🌙</div>
@@ -892,8 +904,10 @@
       </div>
     </div>
   </div>
+  <!--END:sleep-->
 
   <!-- ══ PAGE 4: MOVEMENT ══ -->
+  <!--BEGIN:movement-->
   <div class="page">
     <div class="sec-header">
       <div class="sec-icon sage">🏃‍♀️</div>
@@ -936,90 +950,104 @@
       </div>
     </div>
   </div>
+  <!--END:movement-->
 
   <!-- ══ PAGE 5: SUPPLEMENTS ══ -->
+  <!-- The same for every woman, and written by hand: no part of this page comes from the
+       model, and it names no doses. Only the "For you" note changes, from her own answers
+       (lib/renderProtocol.ts). -->
   <div class="page">
     <div class="sec-header">
       <div class="sec-icon rose">💊</div>
       <div class="sec-meta">
         <p class="sec-eyebrow">Protocol 04 · Supplements</p>
-        <h2>Your Supplement Stack</h2>
-        <p>Evidence-based, ordered by priority for your specific symptom profile</p>
+        <h2>Supplement Evidence Guide</h2>
+        <p>What the research supports, what it doesn't, and what to check first</p>
       </div>
     </div>
 
     <div class="callout rose">
-      <p class="callout-label">Important note</p>
-      <p>These are non-hormonal supplements with strong research backing for the symptoms you reported. They are not a substitute for medical care. Always consult your doctor before starting, especially given your list. Your Doctor's Brief (page 6) includes specific questions to ask about all of these.</p>
+      <p class="callout-label">How to read this</p>
+      <p>This is not a list of things to take. It is what published research says about the supplements most often sold to women in menopause, so you can stop paying for the ones that don't hold up. The Menopause Society's 2023 position statement does not recommend supplements or herbal remedies for hot flashes. There are <strong>no doses here, on purpose</strong>: whether a supplement suits you, and how much, depends on your medicines and your history. That is a question for your doctor or pharmacist.</p>
+    </div>
+
+    <div class="callout plum">
+      <p class="callout-label">For you</p>
+      <p><!--BEGIN:supplement_note-->We did not ask which medicines you take, so read the "Check first if" column before you buy anything, and show this page to your pharmacist.<!--END:supplement_note--></p>
     </div>
 
     <table class="supp-table">
       <thead>
         <tr>
-          <th>Supplement</th>
-          <th>Dose</th>
-          <th>Primary benefit</th>
-          <th>Timing</th>
-          <th>Priority</th>
+          <th style="width:24%">Supplement</th>
+          <th>What the evidence says</th>
+          <th style="width:32%">Check first if</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Magnesium Glycinate</td>
-          <td>300–400mg</td>
-          <td>Sleep depth, anxiety, muscle tension, hot flash reduction</td>
-          <td>1–2h before bed</td>
-          <td><span class="priority-badge p-high">High</span></td>
+          <td>Vitamin D<br /><span class="priority-badge p-low">Worth discussing</span></td>
+          <td>Needed for bone health, and many adults run low, especially in winter. The benefit is clearest when your level is actually low, so a blood test comes first (it is on your Doctor's Brief).</td>
+          <td>You have kidney disease, a history of kidney stones or high calcium.</td>
         </tr>
         <tr>
-          <td>Vitamin D3 + K2</td>
-          <td>2,000–4,000 IU D3 + 100mcg K2</td>
-          <td>Bone density, mood, immune function, sleep regulation</td>
-          <td>With breakfast (fat)</td>
-          <td><span class="priority-badge p-high">High</span></td>
+          <td>Calcium<br /><span class="priority-badge p-low">Worth discussing</span></td>
+          <td>Matters for bone as estrogen falls. Food is the preferred source; a supplement only makes sense if your diet falls short.</td>
+          <td>You have had kidney stones, or take thyroid medication, osteoporosis tablets or certain antibiotics. Calcium blocks their absorption and has to be taken hours apart.</td>
         </tr>
         <tr>
-          <td>Omega-3 (EPA/DHA)</td>
-          <td>1,000–2,000mg EPA+DHA</td>
-          <td>Inflammation, brain fog, joint pain, mood stabilisation</td>
-          <td>With main meal</td>
-          <td><span class="priority-badge p-high">High</span></td>
+          <td>Creatine<br /><span class="priority-badge p-low">Worth discussing</span></td>
+          <td>Alongside strength training, trials that include postmenopausal women show small extra gains in muscle and strength. Without the training it does very little.</td>
+          <td>You have kidney disease.</td>
         </tr>
         <tr>
-          <td>Ashwagandha (KSM-66)</td>
-          <td>600mg</td>
-          <td>Cortisol reduction, anxiety, energy, sleep onset</td>
-          <td>Morning or evening</td>
-          <td><span class="priority-badge p-mod">Medium</span></td>
+          <td>Magnesium<br /><span class="priority-badge p-mod">Limited evidence</span></td>
+          <td>Popular for sleep, but the trials are small and their results inconsistent. Low risk for most people; it can upset the stomach.</td>
+          <td>You have kidney disease, or take thyroid medication, osteoporosis tablets or certain antibiotics (it interferes with absorption).</td>
         </tr>
         <tr>
-          <td>Black Cohosh</td>
-          <td>20–40mg</td>
-          <td>Hot flash frequency and intensity reduction</td>
-          <td>With food, consistently</td>
-          <td><span class="priority-badge p-mod">Medium</span></td>
+          <td>Omega-3 (fish oil)<br /><span class="priority-badge p-mod">Limited evidence</span></td>
+          <td>A randomised trial in menopausal women found no effect on hot flashes, sleep or mood. Eating oily fish remains a good habit for general health.</td>
+          <td>You take blood thinners.</td>
         </tr>
         <tr>
-          <td>L-Theanine</td>
-          <td>200mg</td>
-          <td>Calm alertness during day; sleep quality at night</td>
-          <td>Morning or bedtime</td>
-          <td><span class="priority-badge p-low">Supportive</span></td>
+          <td>Melatonin<br /><span class="priority-badge p-mod">Limited evidence</span></td>
+          <td>May help a little with falling asleep; research in menopausal women specifically is thin. It is prescription-only in some countries, including the UK.</td>
+          <td>You take sedating medication or blood thinners.</td>
         </tr>
         <tr>
-          <td>Probiotics (multi-strain)</td>
-          <td>10–50 billion CFU</td>
-          <td>Gut-hormone axis, estrogen metabolism, mood</td>
-          <td>Morning, before food</td>
-          <td><span class="priority-badge p-low">Supportive</span></td>
+          <td>Soy isoflavones, red clover<br /><span class="priority-badge p-mod">Mixed evidence</span></td>
+          <td>Some trials show a small drop in hot flashes and others show none. The Menopause Society does not recommend them for hot flashes.</td>
+          <td>You have had breast cancer or another hormone-sensitive condition, or take tamoxifen or an aromatase inhibitor. Ask your oncology team first.</td>
+        </tr>
+        <tr>
+          <td>Ashwagandha<br /><span class="priority-badge p-mod">Limited evidence</span></td>
+          <td>Very little menopause-specific research. There are case reports of liver injury, and it can change thyroid hormone levels.</td>
+          <td>You have a thyroid condition or liver disease, or take sedating medication.</td>
+        </tr>
+        <tr>
+          <td>Black cohosh<br /><span class="priority-badge p-high">Not recommended</span></td>
+          <td>Reviews of the trials find no consistent benefit over placebo for hot flashes, and there are rare reports of liver injury.</td>
+          <td>You have liver disease or have had breast cancer.</td>
+        </tr>
+        <tr>
+          <td>Evening primrose oil, vitamin E<br /><span class="priority-badge p-high">Not recommended</span></td>
+          <td>Trials show little or no benefit beyond placebo for hot flashes.</td>
+          <td>You take blood thinners (vitamin E).</td>
+        </tr>
+        <tr>
+          <td>St John's wort<br /><span class="priority-badge p-high">Avoid without advice</span></td>
+          <td>It changes how the body handles many medicines, which is the reason to be careful with it, whatever it does for mood.</td>
+          <td>You take any prescription medicine, especially antidepressants, tamoxifen, blood thinners or hormonal contraception.</td>
         </tr>
       </tbody>
     </table>
 
-    <p class="body-text" style="font-size:12px; color: var(--text-muted);">Start with the High priority items only for the first 3–4 weeks. Add Medium priority at week 4. Supportive items at week 6+. This allows you to identify what's working and avoids supplement fatigue.</p>
+    <p class="body-text" style="font-size:12px; color: var(--text-muted);">For hot flashes, the non-hormonal approaches with the best evidence are not supplements: cognitive behavioural therapy, clinical hypnosis, and prescription options your doctor can discuss with you. Protein, fibre and calcium from food are covered in your Nutrition Protocol.</p>
   </div>
 
   <!-- ══ PAGE 6: DAILY RHYTHM ══ -->
+  <!--BEGIN:daily_rhythm-->
   <div class="page">
     <div class="sec-header">
       <div class="sec-icon amber">🕐</div>
@@ -1035,7 +1063,7 @@
         <span class="rhythm-time">06:30</span>
         <div class="rhythm-content">
           <p class="rhythm-title">Wake + Light exposure</p>
-          <p class="rhythm-desc">Same time daily. Natural light within 30 minutes — even cloudy outdoor light is 10× stronger than indoor lighting for circadian signalling. Take your Vitamin D3 at breakfast.</p>
+          <p class="rhythm-desc">Same time daily. Natural light within 30 minutes — even cloudy outdoor light is 10× stronger than indoor lighting for circadian signalling.</p>
         </div>
       </div>
       <div class="rhythm-item">
@@ -1056,7 +1084,7 @@
         <span class="rhythm-time">12:30</span>
         <div class="rhythm-content">
           <p class="rhythm-title">Lunch — include phytoestrogens</p>
-          <p class="rhythm-desc">3–4 portions of phytoestrogen foods across the day. Lunch is ideal: lentil soup, tofu stir-fry, edamame salad. Eat your Omega-3 supplement with this meal.</p>
+          <p class="rhythm-desc">3–4 portions of phytoestrogen foods across the day. Lunch is ideal: lentil soup, tofu stir-fry, edamame salad.</p>
         </div>
       </div>
       <div class="rhythm-item">
@@ -1076,8 +1104,8 @@
       <div class="rhythm-item">
         <span class="rhythm-time">20:00</span>
         <div class="rhythm-content">
-          <p class="rhythm-title">Magnesium glycinate + L-Theanine</p>
-          <p class="rhythm-desc">Take 1–2 hours before sleep. If you choose to drink alcohol, limit to 1 glass maximum — and expect worse sleep that night.</p>
+          <p class="rhythm-title">Last food and drink of the day</p>
+          <p class="rhythm-desc">Finish eating 2–3 hours before bed. If you choose to drink alcohol, limit to 1 glass maximum — and expect worse sleep that night.</p>
         </div>
       </div>
       <div class="rhythm-item">
@@ -1096,8 +1124,10 @@
       </div>
     </div>
   </div>
+  <!--END:daily_rhythm-->
 
   <!-- ══ PAGE 7: DOCTOR'S BRIEF ══ -->
+  <!--BEGIN:doctors_brief-->
   <div class="page">
     <div class="sec-header">
       <div class="sec-icon plum">🩺</div>
@@ -1158,6 +1188,7 @@
       <p>You are allowed to ask for a referral to a <strong>menopause specialist</strong> (not just your GP). In many countries, dedicated menopause clinics exist — a specialist visit is often the fastest path to the right treatment. You don't have to accept "this is just menopause" as the end of the conversation.</p>
     </div>
   </div>
+  <!--END:doctors_brief-->
 
   <!-- ══ FOOTER ══ -->
   <div class="doc-footer">

@@ -75,14 +75,6 @@ export const sampleProtocol: ProtocolData = {
       { priority: "PRIORITY 02", title: "Zone 2 walking × 4–5/week", body: "Lowers cortisol and improves insulin sensitivity without triggering a stress response.", tag: "Morning" },
     ],
   },
-  supplements: {
-    headline: "Your supplement stack",
-    safety_note: "Non-hormonal supplements with research backing for your reported symptoms. Confirm with your doctor before starting.",
-    stack: [
-      { name: "Magnesium Glycinate", dose: "300–400mg", benefit: "Sleep depth, anxiety, night sweats", timing: "1–2h before bed", priority: "high" },
-      { name: "Vitamin D3 + K2", dose: "2,000–4,000 IU", benefit: "Bone density, mood, sleep regulation", timing: "With breakfast", priority: "high" },
-    ],
-  },
   daily_rhythm: {
     headline: "Your symptom-optimised day",
     intro: "Timing matters because your cortisol and blood sugar swings are what amplify your symptoms.",

@@ -1,13 +1,21 @@
-// Called when user clicks "Complete my order" on /order.
+// Called when she clicks the pay button on /order.
 // By this point the full intake is already in Supabase.
+//
+// The Protocol is always on the order; `addons` are the optional extras she ticked
+// (lib/offers.ts). They travel in the Stripe session's metadata, and the webhook records
+// what was actually paid for.
 
 import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { supabase } from "@/lib/supabase";
+import { ADDONS, PROTOCOL, isAddonId, type AddonId } from "@/lib/offers";
 
 export async function POST(req: NextRequest) {
   try {
-    const { orderId } = await req.json();
+    const body = await req.json();
+    const orderId = body.orderId;
+    const picked: unknown[] = Array.isArray(body.addons) ? body.addons : [];
+    const addons = Array.from(new Set(picked.filter(isAddonId))) as AddonId[];
 
     const { data: order, error } = await supabase
       .from("bloomia_protocol_orders")
@@ -26,18 +34,26 @@ export async function POST(req: NextRequest) {
           price_data: {
             currency: "usd",
             product_data: {
-              name: "Personalized Menopause Management Protocol",
+              name: PROTOCOL.name,
               description:
-                "Your 20+ page personalized protocol — delivered to your inbox within 24 hours.",
+                "Your 20+ page personalized protocol — ready in minutes, on screen and in your inbox.",
             },
-            unit_amount: 2700,
+            unit_amount: PROTOCOL.cents,
           },
           quantity: 1,
         },
+        ...addons.map((id) => ({
+          price_data: {
+            currency: "usd",
+            product_data: { name: ADDONS[id].name, description: ADDONS[id].pitch },
+            unit_amount: ADDONS[id].cents,
+          },
+          quantity: 1,
+        })),
       ],
       mode: "payment",
       customer_email: order.email ?? undefined,
-      metadata: { order_id: orderId },
+      metadata: { order_id: orderId, kind: "protocol", addons: addons.join(",") },
       success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/order?id=${orderId}`,
     });

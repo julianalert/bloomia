@@ -244,7 +244,8 @@ export default function AssessmentPage() {
     });
     sessionStorage.setItem("intakeName", full.name ?? "");
     sessionStorage.setItem("intakeEmail", full.email ?? "");
-    router.push("/order");
+    // The free check ends on her result; the price comes after it
+    router.push("/result");
   }
 
   async function goNext() {
@@ -300,7 +301,7 @@ export default function AssessmentPage() {
 
       <main className="quiz-main">
         <div className="quiz-card" key={screen.key}>
-          {index === 0 && <p className="quiz-kicker">Takes about 2 minutes</p>}
+          {index === 0 && <p className="quiz-kicker">Free check · about 2 minutes</p>}
           <h1 id={titleId}>{title}</h1>
           {screen.sub && <p className="quiz-sub">{screen.sub}</p>}
 
@@ -399,7 +400,7 @@ export default function AssessmentPage() {
           )}
           {showContinue && (
             <button className="main" type="button" onClick={goNext} disabled={saving}>
-              {saving ? "Saving…" : screen.kind === "email" ? "See my Protocol" : "Continue"}
+              {saving ? "Saving…" : screen.kind === "email" ? "See my result" : "Continue"}
               {!saving && <Icon name="arrow" />}
             </button>
           )}

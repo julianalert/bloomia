@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Bloomia — Your Personalized Menopause Management Protocol",
   description:
-    "A $27 AI-generated, deeply personalized menopause management protocol delivered to your inbox.",
+    "A $27 personalized menopause management protocol, built from your answers and ready in minutes.",
   icons: { icon: "/favicon.svg" },
 };
 
@@ -17,7 +17,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link rel="preload" href="/type/body.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/type/editorial.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <script async src="https://scripts.simpleanalyticscdn.com/latest.js" />
+        {/* A buyer's private pages carry her link's token in the address: never counted */}
+        <script
+          async
+          data-ignore-pages="/extras/*,/program/*,/protocol/*"
+          src="https://scripts.simpleanalyticscdn.com/latest.js"
+        />
       </head>
       <body>
         <AttributionCapture />

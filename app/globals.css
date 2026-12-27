@@ -108,8 +108,6 @@ img,svg{max-width:100%}
 .chip.on{border-color:var(--berry);color:var(--berry);background:#fce6e8}
 .price{font-size:1.8rem}
 .notice{padding:12px 17px;border-radius:12px;background:#f8e5e7;color:#7e2944;font-size:.91rem}
-.stars{display:flex;gap:3px;color:#e49680;margin-bottom:14px}
-.stars svg{width:17px;height:17px;flex:none}
 hr{margin:24px 0;border:0;border-bottom:1px solid var(--line)}
 .short{text-align:center;padding:88px 0}
 .short>img{display:block;margin:0 auto 19px}

@@ -1,77 +1,276 @@
 "use client";
 
+// Review and pay. The page's structure follows the order page of PawCraft (goodpup/app/order),
+// which is known to convert: a progress strip, a short hero, what is inside the Protocol read
+// from her own answers, a summary of those answers, and the order box. On a phone it is one
+// column in selling order (what she gets, then the price), with a pay bar fixed to the bottom.
+//
+// The page starts from her problem, in the words she picked in the assessment, before it says
+// anything about the product: the symptom that disrupts her most leads the hero, the list and
+// the summary. Every personalised line describes something the Protocol really adapts to
+// (lib/buildProtocolPrompt.ts, lib/renderProtocol.ts) and none promises a result, so the page
+// says nothing she does not get. PawCraft's testimonial and clips have no counterpart here yet.
+//
+// The two add-ons (lib/offers.ts) sit inside the order box, just above the total, so she sees
+// them before the pay button on a phone too. Nothing is ticked for her.
+
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useState } from "react";
-import { Icon, Stamp, Stars } from "@/components/icons";
-import { Bloom } from "@/components/illustrations";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Icon, Stamp } from "@/components/icons";
 import { FunnelHeader } from "@/components/site";
+import { ADDONS, ADDON_IDS, PROTOCOL, dollars, type AddonId } from "@/lib/offers";
+import { SCREENS } from "@/lib/quiz";
 import { track } from "@/lib/track";
+import type { IntakeData } from "@/types/intake";
 import "./order.css";
 
-const inside: { icon: string; title: string; desc: string; badge: string }[] = [
-  {
-    icon: "body",
-    title: "What’s happening in your body",
-    desc: "Your hormonal mechanisms — explained clearly for your stage",
-    badge: "Personalised",
-  },
-  { icon: "nutrition", title: "Nutrition Protocol", desc: "Calibrated to your diet & symptom triggers", badge: "6-week plan" },
-  {
-    icon: "sleep",
-    title: "Sleep Rescue Plan",
-    desc: "Built for your specific wake pattern — not generic insomnia",
-    badge: "Priority focus",
-  },
-  {
-    icon: "movement",
-    title: "Movement Strategy",
-    desc: "Why your current routine may be working against you — and what to do instead",
-    badge: "Adapted",
-  },
-  {
-    icon: "supplements",
-    title: "Supplement Stack",
-    desc: "Evidence-based, prioritised for your symptoms with dosing & timing",
-    badge: "Prioritised",
-  },
-  {
-    icon: "brief",
-    title: "Your Doctor’s Brief",
-    desc: "Print it. Take it to your appointment. Know exactly what to ask for.",
-    badge: "Print-ready",
-  },
-];
+/** Where the assessment keeps her answers (app/assessment/page.tsx) */
+const SAVED_KEY = "bloomia_quiz";
 
-const includes = [
-  "20+ page personalised Protocol PDF",
-  "Nutrition plan for your symptom triggers",
-  "Sleep rescue protocol for your pattern",
-  "Movement strategy for your stage",
-  "Prioritised supplement stack with dosing",
-  "Doctor’s brief — print & take to your GP",
-  "Delivered to your inbox within 24 hours",
-];
+const LIST_PRICE = "$97";
+const DISCOUNT = "−$70";
+
+/** "a", "a and b", "a, b and c" */
+function joinList(items: string[]): string {
+  if (items.length <= 1) return items[0] ?? "";
+  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+}
+
+/** The label the assessment showed for an answer */
+function labelOf(key: keyof IntakeData, value: string | undefined): string {
+  if (!value) return "";
+  const screen = SCREENS.find((s) => s.key === (key === "worst_symptom" ? "symptoms" : key));
+  const option = screen?.options?.find((o) => o.v === value);
+  return option?.short ?? option?.l ?? "";
+}
+
+const labelsOf = (key: keyof IntakeData, values: string[] | undefined): string[] =>
+  (values ?? []).map((v) => labelOf(key, v)).filter(Boolean);
+
+// ── Her problem, in her terms ──
+// For each symptom: how it reads after "your plan for", and the question she is asking herself.
+
+const PROBLEMS: Record<string, { phrase: string; why: string }> = {
+  hot_flashes: { phrase: "the hot flashes", why: "Why the hot flashes keep coming" },
+  night_sweats: { phrase: "the night sweats", why: "Why you wake up drenched" },
+  sleep: { phrase: "the 3am wake-ups", why: "Why you wake at 3am" },
+  fatigue: { phrase: "the exhaustion", why: "Why you are so exhausted" },
+  weight: { phrase: "the belly weight", why: "Why the belly weight won’t shift" },
+  brain_fog: { phrase: "the brain fog", why: "Why your mind feels foggy" },
+  anxiety: { phrase: "the anxiety", why: "Why the anxiety came out of nowhere" },
+  mood: { phrase: "the irritability", why: "Why you snap when you don’t mean to" },
+  low_mood: { phrase: "the low mood", why: "Why your mood has dropped" },
+  joint_pain: { phrase: "the aching joints", why: "Why your joints ache" },
+  libido: { phrase: "the low libido", why: "Why your desire has changed" },
+  vaginal: { phrase: "the vaginal dryness", why: "Why sex and comfort have changed" },
+  palpitations: { phrase: "the palpitations", why: "Why your heart races" },
+  skin_hair: { phrase: "the skin and hair changes", why: "Why your skin and hair are changing" },
+};
+
+/** The section of the Protocol that speaks most directly to a symptom */
+const SECTION_FOR: Record<string, string> = {
+  sleep: "sleep",
+  night_sweats: "sleep",
+  fatigue: "sleep",
+  weight: "nutrition",
+  joint_pain: "movement",
+};
+
+const STAGE_PHRASES: Record<string, string> = {
+  peri_early: "early perimenopause",
+  peri_late: "late perimenopause",
+  menopause: "menopause",
+  post: "postmenopause",
+};
+
+const DURATION_PHRASES: Record<string, string> = {
+  lt6mo: "for the past few months",
+  "6_12": "for the best part of a year",
+  "1_3yr": "for more than a year",
+  "3plus": "for more than three years",
+};
+
+const DIET_PHRASES: Record<string, string> = {
+  omni: "the way you already eat",
+  med: "a Mediterranean way of eating",
+  pesc: "a pescatarian diet",
+  veg: "a vegetarian diet",
+  vegan: "a vegan diet",
+  lowcarb: "a low-carb way of eating",
+};
+
+const WAKE_PHRASES: Record<string, string> = {
+  "1–2 times": "once or twice a night",
+  "3–4 times": "three or four times a night",
+  "More than 4": "more than four times a night",
+};
+
+const ACTIVITY_PHRASES: Record<string, string> = {
+  sed: "mostly sitting",
+  light: "occasional walks",
+  mod: "exercise two or three times a week",
+  active: "exercise four or five times a week",
+  very: "exercise every day",
+};
+
+const CONDITION_PHRASES: Record<string, string> = {
+  breast_cancer: "your history of breast cancer",
+  thyroid: "your thyroid condition",
+  cardio: "cardiovascular disease",
+  diabetes: "diabetes or insulin resistance",
+  osteo: "osteoporosis",
+};
+
+/** The symptom she said disrupts her most, or her only one. */
+function worstOf(data: IntakeData): string | undefined {
+  const symptoms = data.symptoms ?? [];
+  const worst = data.worst_symptom ?? (symptoms.length === 1 ? symptoms[0] : undefined);
+  return worst && PROBLEMS[worst] ? worst : undefined;
+}
+
+interface InsideItem {
+  id: string;
+  icon: string;
+  title: string;
+  body: string;
+}
+
+/**
+ * The six sections of the Protocol, each described from her answers where she gave one. The
+ * explanation of her worst symptom comes first, then the section that deals with it.
+ */
+function insideItems(data: IntakeData): InsideItem[] {
+  const worst = worstOf(data);
+  // Her worst symptom first, then the others in the order she picked them
+  const symptoms = [...(worst ? [worst] : []), ...(data.symptoms ?? []).filter((s) => s !== worst)]
+    .map((s) => PROBLEMS[s]?.phrase.replace(/^the /, ""))
+    .filter(Boolean);
+  const shownSymptoms = symptoms.length > 3 ? [...symptoms.slice(0, 3), "other symptoms"] : symptoms;
+  const stage = STAGE_PHRASES[data.stage ?? ""];
+  const diet = DIET_PHRASES[data.diet ?? ""];
+  const wake = WAKE_PHRASES[data.wake_freq ?? ""];
+  const activity = ACTIVITY_PHRASES[data.activity ?? ""];
+  const conditions = data.conditions ?? [];
+  const onHrt = data.hrt === "prescribed" || data.hrt === "bioidentical";
+  const noted = [
+    ...conditions.map((c) => CONDITION_PHRASES[c]).filter(Boolean),
+    ...(onHrt ? ["hormone therapy"] : []),
+  ];
+
+  const why: InsideItem = {
+    id: "why",
+    icon: "body",
+    title: worst ? PROBLEMS[worst].why : "What’s happening in your body",
+    body: shownSymptoms.length
+      ? `What is behind your ${joinList(shownSymptoms)}${stage ? ` in ${stage}` : ""}${symptoms.length > 1 ? ", and why they show up together" : ""}. In plain language.`
+      : "Your hormonal mechanisms, explained clearly for your stage.",
+  };
+
+  const sections: InsideItem[] = [
+    {
+      id: "sleep",
+      icon: "sleep",
+      title: wake ? `A sleep plan for waking ${wake}` : "A plan to protect your sleep",
+      body: "Four steps built for hormonal sleep disruption, not generic sleep advice, in the order to take them up.",
+    },
+    {
+      id: "nutrition",
+      icon: "nutrition",
+      title: "Eating for your symptoms, not another diet",
+      body: diet
+        ? `Six food groups chosen for what you’re dealing with, built around ${diet}, and the one change most likely to help.`
+        : "Six food groups chosen for what you’re dealing with, and the one change most likely to help.",
+    },
+    {
+      id: "movement",
+      icon: "movement",
+      title: "Movement that starts where you are",
+      body: activity
+        ? `Four priorities that start from your week as it is now: ${activity}.`
+        : "Four priorities for exercising with your hormones, not against them.",
+    },
+    {
+      id: "supplements",
+      icon: "supplements",
+      title: "The truth about supplements",
+      body: `What the research supports, what it doesn’t, and what to check first${noted.length ? `, with a note for you on ${joinList(noted)}` : ""}. No doses, nothing to buy.`,
+    },
+    {
+      id: "brief",
+      icon: "brief",
+      title: "A brief so your doctor hears you",
+      body: `Your symptoms summarized, tests worth requesting and questions to ask${conditions.includes("breast_cancer") ? " about non-hormonal options" : ", including about HRT"}. Print it and take it to your appointment.`,
+    },
+  ];
+
+  const first = worst ? SECTION_FOR[worst] : undefined;
+  return [why, ...sections.filter((s) => s.id === first), ...sections.filter((s) => s.id !== first)];
+}
+
+interface SummaryRow {
+  key: string;
+  value?: string;
+  tags?: string[];
+}
+
+/** What she told us, as the assessment worded it. Empty when her answers are not on this device. */
+function summaryRows(data: IntakeData, name: string): SummaryRow[] {
+  const worst = worstOf(data);
+  const others = (data.symptoms ?? []).filter((s) => s !== worst);
+  const rows: SummaryRow[] = [
+    { key: "Disrupts you most", value: labelOf("worst_symptom", worst) },
+    { key: worst ? "Also dealing with" : "Dealing with", tags: labelsOf("symptoms", others) },
+    { key: "For how long", value: labelOf("duration", data.duration) },
+    { key: "Your periods", value: labelOf("stage", data.stage) },
+    { key: "Night waking", value: labelOf("wake_freq", data.wake_freq) },
+    { key: "Hormone therapy", value: labelOf("hrt", data.hrt) },
+    { key: "Diet", value: labelOf("diet", data.diet) },
+    { key: "Activity", value: labelOf("activity", data.activity) },
+    { key: "What you want most", tags: labelsOf("goals", data.goals) },
+    { key: "Prepared for", value: [name, data.age ? String(data.age) : ""].filter(Boolean).join(", ") },
+  ];
+  return rows.filter((row) => row.value || row.tags?.length);
+}
 
 export default function OrderPage() {
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [data, setData] = useState<IntakeData>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [addons, setAddons] = useState<AddonId[]>([]);
+
+  const toggleAddon = (id: AddonId) =>
+    setAddons((picked) => (picked.includes(id) ? picked.filter((a) => a !== id) : [...picked, id]));
 
   useEffect(() => {
-    setName(sessionStorage.getItem("intakeName") || "");
-    setEmail(sessionStorage.getItem("intakeEmail") || "");
+    setName((sessionStorage.getItem("intakeName") || "").trim());
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SAVED_KEY) || "null");
+      if (saved?.data && typeof saved.data === "object") setData(saved.data as IntakeData);
+    } catch {
+      /* no answers on this device (a link from an email): the page stays general */
+    }
 
     // A link from one of our emails carries the order id; the assessment keeps it in sessionStorage
     const linked = new URLSearchParams(window.location.search).get("id");
     track("order_viewed", { order_id: sessionStorage.getItem("orderId") ?? linked, meta: { from_email: Boolean(linked) } });
-
-    document.querySelectorAll(".reveal").forEach((el, i) => {
-      setTimeout(() => el.classList.add("visible"), 100 + i * 80);
-    });
   }, []);
 
-  async function handleCheckout() {
+  // Phones get a fixed pay bar; it steps aside while the main pay button is on screen
+  const mainCta = useRef<HTMLButtonElement>(null);
+  const [mainCtaVisible, setMainCtaVisible] = useState(false);
+
+  useEffect(() => {
+    const el = mainCta.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setMainCtaVisible(entry.isIntersecting), { threshold: 0.6 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  async function handleCheckout(source: "order_box" | "sticky_bar") {
+    if (loading) return;
     setError(null);
     let orderId: string | null = sessionStorage.getItem("orderId");
     if (!orderId) {
@@ -83,12 +282,12 @@ export default function OrderPage() {
       return;
     }
     setLoading(true);
-    track("checkout_started", { order_id: orderId });
+    track("checkout_started", { order_id: orderId, meta: { source, addons: addons.join(",") || "none" } });
     try {
       const res = await fetch("/api/create-checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId }),
+        body: JSON.stringify({ orderId, addons }),
       });
       const json = await res.json();
       if (!res.ok || !json.url) throw new Error(json.error || "checkout failed");
@@ -99,211 +298,233 @@ export default function OrderPage() {
     }
   }
 
-  const heading = name ? `One last step, ${name}.` : "One last step.";
-  const deliveryEmail = email || "your inbox";
-  const summaryName = name ? `${name}’s` : "Your";
+  const worst = worstOf(data);
+  const inside = insideItems(data);
+  const summary = summaryRows(data, name);
+  const planName = name ? `${name}’s Menopause Protocol` : "Your Menopause Protocol";
+  const duration = DURATION_PHRASES[data.duration ?? ""];
+  const otherCount = (data.symptoms ?? []).filter((s) => s !== worst).length;
+  const total = dollars(PROTOCOL.cents + addons.reduce((sum, id) => sum + ADDONS[id].cents, 0));
 
   return (
     <>
       <FunnelHeader>
-        <span className="ok">
-          <Icon name="check" strokeWidth={2.4} /> Assessment complete
+        <span className="secure">
+          <Icon name="lock" /> Secure checkout
         </span>
-        <span className="sep">·</span>
-        <span className="extra">Step 2 of 2</span>
       </FunnelHeader>
 
+      {/* PROGRESS STRIP */}
+      <div className="order-progress">
+        <ol>
+          <li className="done">
+            <span className="dot">
+              <Icon name="check" strokeWidth={2.6} />
+            </span>
+            About you
+          </li>
+          <li className="line done" aria-hidden="true" />
+          <li className="active" aria-current="step">
+            <span className="dot">2</span>
+            Review &amp; pay
+          </li>
+          <li className="line" aria-hidden="true" />
+          <li>
+            <span className="dot">3</span>
+            Get your Protocol
+          </li>
+        </ol>
+      </div>
+
       <main className="flow order">
-        <div className="frame">
-          <div className="order-head">
-            <div className="completion-badge reveal">
-              <div className="badge-dot" />
-              <span className="badge-text">Your Protocol is ready to generate</span>
+        <div className="order-wrap">
+          {/* LEFT */}
+          <div className="col-left">
+            <div className="order-hero sec-hero">
+              <div className="hero-tag">
+                <span className="hero-tag-dot" />
+                Almost there
+              </div>
+              {worst ? (
+                <>
+                  <h1>
+                    {name ? `${name}, your` : "Your"} plan for {PROBLEMS[worst].phrase} is <em>one step away.</em>
+                  </h1>
+                  <p>
+                    You told us what disrupts your life the most: {PROBLEMS[worst].phrase}
+                    {duration ? `, ${duration}` : ""}. Many women at this stage say they no longer feel like
+                    themselves. You are not imagining it, and you are not overreacting. It is where your Protocol starts
+                    {otherCount > 0
+                      ? `, before it turns to the ${otherCount === 1 ? "other thing" : `${otherCount} other things`} you’re dealing with.`
+                      : "."}
+                  </p>
+                </>
+              ) : (
+                <h1>
+                  {name ? `${name}, your` : "Your"} Protocol is <em>one step away.</em>
+                </h1>
+              )}
             </div>
-            <div className="reveal">
-              <h1>
-                {heading}
-                <br />
-                Then it&apos;s <em>all yours.</em>
-              </h1>
-              <p>
-                You&apos;ve answered everything we need. Your personalised Protocol is queued and will be generated the
-                moment your order is confirmed.
-              </p>
-            </div>
+
+            <section className="panel card sec-inside">
+              <header className="card-head">
+                <h2>What&apos;s inside your Protocol</h2>
+              </header>
+              <ol className="inside-list">
+                {inside.map((item, i) => (
+                  <li key={item.id}>
+                    <Stamp name={item.icon} tone={i} />
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {summary.length > 0 && (
+              <section className="panel card sec-summary">
+                <header className="card-head">
+                  <h2>What you told us</h2>
+                  <Link href="/assessment" className="card-edit">
+                    Edit answers
+                  </Link>
+                </header>
+                <dl className="summary-list">
+                  {summary.map((row) => (
+                    <div key={row.key} className="summary-row">
+                      <dt>{row.key}</dt>
+                      <dd>
+                        {row.tags ? (
+                          <span className="summary-tags">
+                            {row.tags.map((tag) => (
+                              <span key={tag}>{tag}</span>
+                            ))}
+                          </span>
+                        ) : (
+                          row.value
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
           </div>
 
-          <div className="workgrid">
-            <div className="col-left">
-              <div className="samplebg tint-3 reveal">
-                <Bloom />
-                <div className="paper summary">
-                  <div className="paperhead">
-                    <span className="brand tiny">
-                      <img alt="" src="/favicon.svg" />
-                      bloomia
-                    </span>
-                    BL-2026-00847
-                  </div>
-                  <h3>
-                    {summaryName} Menopause <em>Protocol</em>
-                  </h3>
-                  <div className="summary-sub">Generated from your personal assessment</div>
-                  <div className="label">Your symptom fingerprint</div>
-                  <div className="fp-bars-row">
-                    {[80, 100, 88, 60, 52, 70, 44, 36, 64, 28, 48, 32].map((h, i) => (
-                      <div className="fp-b" key={i} style={{ height: `${h}%` }} />
-                    ))}
-                  </div>
-                  <div className="label">Your Protocol will focus on</div>
-                  <div className="focus-tags">
-                    <span className="focus-tag">Hot flashes &amp; night sweats</span>
-                    <span className="focus-tag">Sleep disruption</span>
-                    <span className="focus-tag">Belly weight</span>
-                    <span className="focus-tag sage-tag">Anxiety</span>
-                    <span className="focus-tag sage-tag">Fatigue</span>
-                  </div>
-                </div>
-              </div>
+          {/* RIGHT — ORDER BOX */}
+          <div className="col-right">
+            <section className="order-box" aria-label="Your order">
+              <header className="order-box-head">
+                <img alt="" src="/favicon.svg" width={84} height={84} />
+                <div className="order-box-title">Your order</div>
+                <div className="order-plan-name">{planName}</div>
+              </header>
 
-              <div className="panel inside reveal">
-                <div className="inside-head">
-                  <h3>What&apos;s inside your Protocol</h3>
-                  <span className="inside-count">20+ pages</span>
+              <div className="order-box-body">
+                <div className="order-line">
+                  <span>Personalized Menopause Protocol</span>
+                  <span>{LIST_PRICE}.00</span>
                 </div>
-                <div>
-                  {inside.map((row, i) => (
-                    <div className="inside-row" key={row.title}>
-                      <Stamp name={row.icon} tone={i} />
-                      <div>
-                        <div className="inside-row-title">{row.title}</div>
-                        <div className="inside-row-desc">{row.desc}</div>
+                <div className="order-line">
+                  <span>Launch discount</span>
+                  <span className="green">{DISCOUNT}.00</span>
+                </div>
+
+                {addons.map((id) => (
+                  <div className="order-line" key={id}>
+                    <span>{ADDONS[id].name}</span>
+                    <span>{dollars(ADDONS[id].cents)}.00</span>
+                  </div>
+                ))}
+
+                <fieldset className="order-addons">
+                  <legend>Add to your order</legend>
+                  {ADDON_IDS.map((id) => {
+                    const addon = ADDONS[id];
+                    const on = addons.includes(id);
+                    return (
+                      <div key={id} className={"order-addon" + (on ? " on" : "")}>
+                        <label>
+                          <input type="checkbox" checked={on} onChange={() => toggleAddon(id)} disabled={loading} />
+                          <span className="addon-text">
+                            <span className="addon-name">
+                              {addon.name} <b>+{dollars(addon.cents)}</b>
+                            </span>
+                            <span className="addon-pitch">{addon.pitch}</span>
+                          </span>
+                        </label>
+                        <details>
+                          <summary>See what&apos;s inside</summary>
+                          <ul>
+                            {addon.inside.map((line) => (
+                              <li key={line}>{line}</li>
+                            ))}
+                          </ul>
+                        </details>
                       </div>
-                      <span className="inside-row-badge">{row.badge}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                    );
+                  })}
+                </fieldset>
 
-              <div className="panel delivery reveal">
-                <h3>What happens next</h3>
-                <div>
-                  <div className="delivery-step">
-                    <div className="ds-dot now">
-                      <Icon name="check" strokeWidth={2.4} />
-                    </div>
-                    <div>
-                      <div className="ds-time highlight">Right now</div>
-                      <div className="ds-title">Assessment complete</div>
-                      <div className="ds-desc">Your answers are saved and ready for generation.</div>
-                    </div>
-                  </div>
-                  <div className="delivery-step">
-                    <div className="ds-dot next">2</div>
-                    <div>
-                      <div className="ds-time">After payment</div>
-                      <div className="ds-title">Protocol generation begins</div>
-                      <div className="ds-desc">
-                        Your answers are processed and your personalised document is built. Usually takes a few minutes.
-                      </div>
-                    </div>
-                  </div>
-                  <div className="delivery-step">
-                    <div className="ds-dot future">3</div>
-                    <div>
-                      <div className="ds-time">Within 24 hours</div>
-                      <div className="ds-title">Delivered to your inbox</div>
-                      <div className="ds-desc">
-                        Your Protocol arrives as a PDF at {deliveryEmail}. Print it, save it, read it at your own pace.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <blockquote className="mini-testi reveal">
-                <Stars />
-                <p>
-                  &quot;I almost didn&apos;t go through with it. I&apos;m so glad I did — it was the first time anything
-                  felt written for me, not for some average version of a menopausal woman.&quot;
-                </p>
-                <cite>
-                  <strong>Claire, 52</strong> · Late perimenopause · UK
-                </cite>
-              </blockquote>
-            </div>
-
-            <div className="col-right">
-              <div className="panel offer reveal">
-                <div className="eyebrow">Your Menopause Management Protocol</div>
-                <div className="order-price-row">
-                  <span className="order-amount">
-                    <sup>$</sup>27
-                  </span>
-                  <span className="order-was">$97</span>
-                </div>
-                <div className="order-price-note">One-time payment · No subscription</div>
-                <div className="order-launch-badge">
-                  <span className="order-launch-dot" />
-                  Launch price — ends soon
-                </div>
-                <ul className="checklist">
-                  {includes.map((t) => (
-                    <li key={t}>
-                      <Icon name="check" />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
                 <hr />
-                <p className="compare">
-                  A session with a menopause specialist costs <strong>$200–$400</strong>. A functional nutritionist,
-                  another <strong>$150–$300</strong>. Your Protocol covers both — for $27.
-                </p>
+
+                <div className="order-total">
+                  <span>Total today</span>
+                  <span className="order-total-value">{total}</span>
+                </div>
+
                 {error && (
                   <p className="order-err notice" role="alert">
                     {error}
                   </p>
                 )}
-                <button className={"main wide" + (loading ? " loading" : "")} onClick={handleCheckout} disabled={loading}>
+                <button
+                  ref={mainCta}
+                  type="button"
+                  className={"main wide" + (loading ? " loading" : "")}
+                  onClick={() => handleCheckout("order_box")}
+                  disabled={loading}
+                >
                   {loading ? (
                     <>
-                      <span className="spin" style={{ display: "inline-flex" }}>
+                      <span className="spin">
                         <Icon name="spinner" strokeWidth={2.4} />
                       </span>
-                      Redirecting to Stripe…
+                      Redirecting to secure payment…
                     </>
                   ) : (
                     <>
-                      <Icon name="card" />
-                      Complete my order — $27
+                      Get my Protocol <Icon name="arrow" />
                     </>
                   )}
                 </button>
-                <div className="card-logos">
-                  <span className="card-logo visa">Visa</span>
-                  <span className="card-logo mc">MC</span>
-                  <span className="card-logo amex">Amex</span>
-                </div>
-                <div className="trust-signals">
-                  <div className="trust-sig">
+
+                <ul className="order-micro">
+                  <li>
                     <Icon name="lock" />
                     Secured by Stripe · SSL encrypted
-                  </div>
-                  <div className="trust-sig">
-                    <Icon name="mail" />
-                    Sent instantly to your inbox
-                  </div>
-                  <div className="trust-sig">
+                  </li>
+                  <li>
+                    <Icon name="clock" />
+                    Ready in minutes, on screen and by email
+                  </li>
+                  <li>
                     <Icon name="ban" />
                     No subscription — ever
-                  </div>
-                  <div className="trust-sig">
+                  </li>
+                  <li>
                     <Icon name="shield" />
                     Your data is private &amp; never shared
-                  </div>
+                  </li>
+                </ul>
+
+                <div className="urgency-bar">
+                  <span className="urgency-dot" />
+                  <span>Launch price — ends soon. Normally {LIST_PRICE}.</span>
                 </div>
-                <hr />
+
                 <div className="order-guarantee">
                   <Icon name="refund" />
                   <div>
@@ -314,15 +535,47 @@ export default function OrderPage() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <div className="page-footer reveal">
-            Bloomia provides evidence-informed lifestyle and wellness guidance. It is not a substitute for medical
-            advice. <a href="/privacy">Privacy policy</a> · <a href="#">Terms</a>
+              <footer className="order-box-foot">
+                <span>
+                  <Icon name="card" /> Visa / Mastercard / Amex
+                </span>
+                <span>
+                  <Icon name="lock" /> SSL secure
+                </span>
+                <span>
+                  <Icon name="clock" /> Ready in minutes
+                </span>
+              </footer>
+            </section>
           </div>
         </div>
+
+        <div className="page-footer">
+          Bloomia provides evidence-informed lifestyle and wellness guidance. It is not a substitute for medical advice.{" "}
+          <a href="/privacy">Privacy policy</a> · <a href="#">Terms</a>
+        </div>
       </main>
+
+      {/* MOBILE PAY BAR — hidden on desktop, and while the main pay button is in view */}
+      <div className={"order-sticky" + (mainCtaVisible ? " hidden" : "")} aria-hidden={mainCtaVisible}>
+        <div>
+          <div className="sticky-price">
+            <span className="sticky-new">{total}</span>
+            <span className="sticky-old">{LIST_PRICE}</span>
+          </div>
+          <div className="sticky-sub">One-time payment</div>
+        </div>
+        <button
+          type="button"
+          className="main"
+          onClick={() => handleCheckout("sticky_bar")}
+          disabled={loading}
+          tabIndex={mainCtaVisible ? -1 : undefined}
+        >
+          {loading ? "Redirecting…" : error ? "Try again" : "Get my Protocol"} {!loading && <Icon name="arrow" />}
+        </button>
+      </div>
     </>
   );
 }

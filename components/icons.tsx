@@ -89,18 +89,6 @@ export function Icon({ name, size, strokeWidth = 1.8 }: { name: string; size?: n
   );
 }
 
-export function Stars() {
-  return (
-    <div className="stars" aria-label="5 out of 5 stars">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-          <path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z" />
-        </svg>
-      ))}
-    </div>
-  );
-}
-
 /** Round, softly coloured icon badge. `tone` picks one of six colourways. */
 export function Stamp({ name, tone = 0, size = 24 }: { name: string; tone?: number; size?: number }) {
   return (
