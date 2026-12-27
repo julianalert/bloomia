@@ -13,8 +13,9 @@
     "volume": 5400,
     "kd": 0,
     "brief": "The tiredness that sleep does not fix. What is known about why it happens in perimenopause (broken sleep, night sweats, heavy periods and low iron, mood), what else causes the same tiredness and is worth a blood test (thyroid, anemia, sleep apnea, depression), and what a woman can change this week. Say plainly which signs mean she should see a doctor soon, and which mean today.",
-    "status": "planned",
-    "format": "symptom"
+    "status": "published",
+    "format": "symptom",
+    "publishedOn": "2026-12-27"
   },
   {
     "order": 2,
