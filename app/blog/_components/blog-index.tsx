@@ -104,7 +104,7 @@ export function BlogIndex({ page, category }: { page: number; category?: BlogCat
               here, the free check is a good place to start: about 2 minutes, built around what you are living with.
             </p>
             <a href={ASSESSMENT_PATH} className="main">
-              Take the free check <Icon name="arrow" />
+              Find my starting point <Icon name="arrow" />
             </a>
           </div>
         )}

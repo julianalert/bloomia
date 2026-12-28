@@ -58,8 +58,8 @@ export function SiteHeader() {
         <nav aria-label="Main">{items}</nav>
         <div className="navright">
           <a className="access" href="/assessment">
-            <span className="full">Get my Protocol — $27</span>
-            <span className="brief">Get my Protocol</span>
+            <span className="full">Find my starting point</span>
+            <span className="brief">Start here</span>
           </a>
           <button
             className="burger"
@@ -100,7 +100,7 @@ export function SiteFooter() {
         <div className="footrow">
           <div>
             <Logo />
-            <p>Your personalized menopause management protocol, built around your symptoms, your body, your life.</p>
+            <p>Your personalized 6-week plan for perimenopause and menopause, built around your symptoms, your body, your life.</p>
           </div>
           <div>
             <b>Explore</b>
@@ -112,7 +112,7 @@ export function SiteFooter() {
           </div>
           <div>
             <b>Get started</b>
-            <a href="/assessment">Start my assessment</a>
+            <a href="/assessment">Find my starting point</a>
             <a href="/#pricing">Pricing</a>
           </div>
         </div>

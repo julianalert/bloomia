@@ -50,14 +50,14 @@ const SYMPTOM_LABELS: Record<string, string> = {
 // Each says what the Protocol really contains for that symptom (the sections listed on the
 // order page) and promises no result and no timeline.
 const BECAUSE_BLOCKS: Record<string, string> = {
-  sleep: `Because you told us about <strong>waking at 3am</strong>, your Protocol explains why it happens at this stage, and gives you a four-step sleep plan built for hormonal sleep disruption, not generic sleep advice.`,
-  night_sweats: `Because you told us about <strong>night sweats</strong>, your Protocol explains what is behind them, and gives you a four-step sleep plan built for nights like yours.`,
-  hot_flashes: `Because you told us about <strong>hot flashes</strong>, your Protocol starts with what is behind them at your stage, in plain language, and shows which parts of your plan matter most for them.`,
-  weight: `Because you told us about <strong>belly weight that won't shift</strong>, your Protocol explains why it happens now, and builds your eating and movement plans around it instead of handing you another diet.`,
-  brain_fog: `Because you told us about <strong>brain fog</strong>, your Protocol explains what may be behind it at this stage, and starts with the habits that have the most research behind them: sleep, movement and food.`,
-  anxiety: `Because you told us about <strong>anxiety that came out of nowhere</strong>, your Protocol explains how it can be tied to this stage, and what to raise with your doctor so that you are heard.`,
-  fatigue: `Because you told us about <strong>exhaustion</strong>, your Protocol looks at your sleep first, then at how you eat and move, in the order most likely to help.`,
-  mood: `Because you told us you <strong>snap at people you love</strong>, your Protocol explains why your fuse can shorten at this stage, in plain language, before it asks anything of you.`,
+  sleep: `Because you told us about <strong>waking at 3am</strong>, your plan explains why it happens at this stage, and gives you four sleep steps built for hormonal sleep disruption, not generic sleep advice.`,
+  night_sweats: `Because you told us about <strong>night sweats</strong>, your plan explains what is behind them, and gives you four sleep steps built for nights like yours.`,
+  hot_flashes: `Because you told us about <strong>hot flashes</strong>, your plan starts with what is behind them at your stage, in plain language, and shows which steps matter most for them.`,
+  weight: `Because you told us about <strong>belly weight that won't shift</strong>, your plan explains why it happens now, and builds how you eat and move around it instead of handing you another diet.`,
+  brain_fog: `Because you told us about <strong>brain fog</strong>, your plan explains what may be behind it at this stage, and starts with the habits that have the most research behind them: sleep, movement and food.`,
+  anxiety: `Because you told us about <strong>anxiety that came out of nowhere</strong>, your plan explains how it can be tied to this stage, and what to raise with your doctor so that you are heard.`,
+  fatigue: `Because you told us about <strong>exhaustion</strong>, your plan looks at your sleep first, then at how you eat and move, in the order most likely to help.`,
+  mood: `Because you told us you <strong>snap at people you love</strong>, your plan explains why your fuse can shorten at this stage, in plain language, before it asks anything of you.`,
 };
 
 /** Her symptoms, the one she called hardest first, then the most severe (older assessments rated them). */
@@ -90,7 +90,7 @@ export function letter(
   preheader: string,
   body: string,
   unsubscribeUrl: string,
-  why = "You're receiving this because you started a Protocol assessment."
+  why = "You're receiving this because you started a Bloomia assessment."
 ): string {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -138,7 +138,7 @@ export interface Lead {
   cartAddons?: AddonId[];
 }
 
-const backLabel = (lead: Lead) => (lead.reachedCheckout ? "Finish my order" : "Get my Protocol");
+const backLabel = (lead: Lead) => (lead.reachedCheckout ? "Finish my order" : "Get my plan");
 
 export interface LeadEmail {
   subject: string;
@@ -156,8 +156,8 @@ function welcomeEmail(lead: Lead): LeadEmail {
   const told = labels.length
     ? `${p("You told us about:")}
     <p style="${TEXT}">${labels.map((l) => `→ ${l}`).join("<br/>")}</p>
-    ${p(`That is what your Protocol gets built from. It is generated once you complete the order: ${PRICE}, one payment, no subscription.`)}`
-    : p(`Your Protocol gets built from those answers. It is generated once you complete the order: ${PRICE}, one payment, no subscription.`);
+    ${p(`That is what your plan gets built from. It is generated once you complete the order: ${PRICE}, one payment, no subscription.`)}`
+    : p(`Your plan gets built from those answers. It is generated once you complete the order: ${PRICE}, one payment, no subscription.`);
 
   return {
     subject: "Your answers are saved, and who I am",
@@ -166,7 +166,7 @@ function welcomeEmail(lead: Lead): LeadEmail {
       `
     ${p(`Hey ${lead.name},`)}
     ${p(`Your assessment is saved. Here's the link back to it:<br/>${link(lead.url, "Pick up where I stopped")}`)}
-    ${p(`I'm ${SENDER}, from Bloomia. We build menopause plans around one woman's symptoms at a time, instead of handing everyone the same list of tips.`)}
+    ${p(`I'm ${SENDER}, from Bloomia. We build perimenopause and menopause plans around one woman's symptoms at a time, instead of handing everyone the same list of tips.`)}
     ${told}
     ${p("Over the next two weeks I'll send you a few short emails. You can leave any time with the link at the bottom.")}
     ${p(`Talk soon,<br/>${SENDER}`)}
@@ -216,17 +216,17 @@ function offerEmail(lead: Lead): LeadEmail {
   const told = labels.length ? ` When you filled in your assessment, you told us about ${spoken(labels)}.` : "";
 
   return {
-    subject: "A menopause plan built from your answers",
+    subject: "A plan built from your answers",
     html: letter(
       `${PRICE}, one payment. Here is what's inside.`,
       `
     ${p(`Hey ${lead.name},`)}
     ${p(`You've been getting my emails for about ten days.${told}`)}
-    ${p("That's why I want to show you your Protocol. It is a 20+ page plan built from your answers, so you know what to do about your symptoms and in what order, instead of guessing.")}
+    ${p("That's why I want to show you your plan. It is built from your answers, so you know exactly where to start tomorrow morning: one priority, a manageable first week, and the complete six-week plan when you're ready.")}
     ${because}
     ${p("It also includes a doctor's brief you can print and take to your next appointment.")}
     ${p(`${PRICE}. One payment, no subscription. If it doesn't feel written for you, email me within 30 days for a full refund.`)}
-    ${p(`→ ${link(lead.url, "Get my Protocol")}`)}
+    ${p(`→ ${link(lead.url, "Get my plan")}`)}
     ${p("Not sure if it fits? Just reply and ask me.")}
     ${p(SENDER)}
     ${p("P.S. Your answers are still saved, so there is nothing to fill in again.")}
@@ -244,8 +244,8 @@ function reminderEmail(lead: Lead): LeadEmail {
       "Your answers are still saved.",
       `
     ${p(`Hey ${lead.name},`)}
-    ${p("Quick reminder: your assessment is still saved, and your Protocol is one step away.")}
-    ${p(`Here's the link again: ${link(lead.url, "Get my Protocol")}`)}
+    ${p("Quick reminder: your assessment is still saved, and your plan is one step away.")}
+    ${p(`Here's the link again: ${link(lead.url, "Get my plan")}`)}
     ${p("Any questions? Just reply to this email.")}
     ${p(SENDER)}
     ${p("P.S. This is the last email I'll send about it.")}
@@ -277,7 +277,7 @@ function checkoutHelpEmail(lead: Lead): LeadEmail {
       "Your answers and your order are saved.",
       `
     ${p(`Hey ${lead.name},`)}
-    ${p(`I'm ${SENDER}, from Bloomia. You got as far as the payment page for your Protocol, and then it stopped.${extras ? ` You had added ${extras} too.` : ""}`)}
+    ${p(`I'm ${SENDER}, from Bloomia. You got as far as the payment page for your plan, and then it stopped.${extras ? ` You had added ${extras} too.` : ""}`)}
     ${p(`If the page played up, or the card didn't go through, here is the way back. Everything is saved${extras ? ", what you added included" : ""}, and it takes about a minute:<br/>→ ${link(lead.url, "Finish my order")}`)}
     ${p("And if it wasn't the page, if you just weren't sure, that's fine too. Reply and tell me what held you back. One line is enough. I read every reply.")}
     ${p(SENDER)}
@@ -298,12 +298,12 @@ function understoodEmail(lead: Lead): LeadEmail {
   return {
     subject: "Not feeling like yourself",
     html: letter(
-      "What your Protocol does with what you told us.",
+      "What your plan does with what you told us.",
       `
     ${p(`Hey ${lead.name},`)}
     ${p(told)}
     ${p("A lot of women at this stage describe it the same way. Not as a list of symptoms, but as one sentence: \"I don't feel like myself anymore.\" And then, more quietly: \"and I don't know what to do about it.\"")}
-    ${p("That second sentence is what your Protocol is for. It takes what you told us and puts it in order: what may be behind it at your stage, what to do first, and what can wait.")}
+    ${p("That second sentence is what your plan is for. It takes what you told us and puts it in order: what may be behind it at your stage, what to do first, and what can wait.")}
     ${p("It ends with a doctor's brief, so you don't have to find the words in a ten-minute appointment.")}
     ${p(`It is written for one woman, from her answers. Yours are still saved:<br/>→ ${link(lead.url, backLabel(lead))}`)}
     ${p(SENDER)}
@@ -324,7 +324,7 @@ function wholeDealEmail(lead: Lead): LeadEmail {
     ${p(`Hey ${lead.name},`)}
     ${p(`I don't know what stopped you. Maybe the timing. Maybe ${PRICE} for something you can't see yet. Maybe you have tried things before that were written for everyone, and so for no one.`)}
     ${p("So here is the whole deal:")}
-    <p style="${TEXT}">→ A 20+ page plan built from your own answers, ready a few minutes after you order<br/>→ ${PRICE}, once. No subscription<br/>→ A full refund within 30 days if it doesn't feel written for you</p>
+    <p style="${TEXT}">→ One priority, a manageable first week, and a complete six-week plan when you're ready. Built from your own answers, a few minutes after you order<br/>→ ${PRICE}, once. No subscription<br/>→ A full refund within 30 days if it doesn't feel written for you</p>
     ${p(`→ ${link(lead.url, backLabel(lead))}`)}
     ${p("If now isn't the time, that's all right. Your answers stay saved and the link keeps working.")}
     ${p(SENDER)}

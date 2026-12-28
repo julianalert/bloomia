@@ -63,11 +63,11 @@ export default async function ExtrasPage({
             <ul className="extras-list">
               <li>
                 <div>
-                  <b>Your Protocol</b>
-                  <span>{order.hasProtocol ? "Your personalized plan, and your Doctor’s Brief." : "Being built. It will be ready in a few minutes."}</span>
+                  <b>Your plan</b>
+                  <span>{order.hasProtocol ? "Your 6-week plan, and your Doctor’s Brief." : "Being built. It will be ready in a few minutes."}</span>
                 </div>
                 {order.hasProtocol && (
-                  <a className="ghost" href={`/protocol/${token}`}>
+                  <a className="ghost" href={`/plan/${token}`}>
                     Open <Icon name="arrow" />
                   </a>
                 )}

@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
     : {};
 
   if (order.status === "delivered" && order.access_token) {
-    return answer({ state: "ready", url: `/protocol/${order.access_token}`, ...owned });
+    return answer({ state: "ready", url: `/plan/${order.access_token}`, ...owned });
   }
   if (order.status === "failed") return answer({ state: "failed", ...owned });
   // pending (Stripe has not told us yet) or paid (being written)

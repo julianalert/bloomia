@@ -75,8 +75,8 @@ export const ISSUES: Issue[] = [
       "<strong>One thing for this week:</strong> write down the three changes that bother you most, and roughly when each one started. Two minutes, on your phone. You will use that list more than once: with your doctor, with the person you live with, and for yourself on the days you think you are imagining it.",
       "Next week: why your tests can come back “normal” when you feel anything but.",
     ],
-    ps: "Your answers are still saved. Your Protocol turns them into a plan: what may be behind this, and what to do first.",
-    psBuyer: "The first section of your Protocol explains what may be behind each thing you told us about. It is worth a second read on a hard day.",
+    ps: "Your answers are still saved. Your plan puts them in order: what may be behind this, and what to do first.",
+    psBuyer: "The first section of your plan explains what may be behind each thing you told us about. It is worth a second read on a hard day.",
   },
   {
     number: 2,
@@ -92,8 +92,8 @@ export const ISSUES: Issue[] = [
       "<strong>One thing for this week:</strong> start noting the first day of each period, and anything different about it: heavier, lighter, closer together, skipped. A changing cycle is something a doctor can actually use.",
       "<strong>One sentence to keep:</strong> “My tests are normal and I still don't feel like myself. Could this be perimenopause?” It is a fair question, and you are allowed to ask it.",
     ],
-    ps: "Your Protocol ends with a doctor's brief built from your answers, with the tests worth asking about. Your answers are still saved.",
-    psBuyer: "The Doctor's Brief at the end of your Protocol lists the tests worth asking about. Print it before your next appointment.",
+    ps: "Your plan ends with a doctor's brief built from your answers, with the tests worth asking about. Your answers are still saved.",
+    psBuyer: "The Doctor's Brief at the end of your plan lists the tests worth asking about. Print it before your next appointment.",
   },
   {
     number: 3,
@@ -116,8 +116,8 @@ export const ISSUES: Issue[] = [
       "Getting out of bed will feel like giving up on the night. It is the opposite. Lying there awake is what teaches your brain that bed is the place where the worrying happens.",
       "One more thing. If you snore loudly, wake up gasping, or this has gone on for months, tell your doctor. That deserves a proper look.",
     ],
-    ps: "Your Protocol has a four-step sleep plan built around how often you told us you wake. Your answers are still saved.",
-    psBuyer: "The sleep plan in your Protocol puts these steps in the order to take them up.",
+    ps: "Your plan has four sleep steps built around how often you told us you wake. Your answers are still saved.",
+    psBuyer: "The sleep section of your plan puts these steps in the order to take them up.",
     psExtra: {
       item: "program",
       text: "The 8-Week Sleep Program is the full method behind this letter, taken one week at a time.",
@@ -145,8 +145,8 @@ export const ISSUES: Issue[] = [
       "And look at your sleep before you judge your character. A broken night makes every one of these harder.",
       "If the anger frightens you, or it comes with feeling low most days, say it to a doctor in exactly those words. That is not overreacting. That is information they need.",
     ],
-    ps: "Your Protocol starts with why this is happening, in plain language, before it asks anything of you. Your answers are still saved.",
-    psBuyer: "Your Protocol is here whenever you want to go back to it.",
+    ps: "Your plan starts with why this is happening, in plain language, before it asks anything of you. Your answers are still saved.",
+    psBuyer: "Your plan is here whenever you want to go back to it.",
     psExtra: {
       item: "partner",
       text: "If explaining all this to the person you live with feels like one job too many, we can write it for you: one page, addressed to them, from your answers.",
@@ -174,8 +174,8 @@ export const ISSUES: Issue[] = [
       },
       "You are not the only woman in that meeting doing this. You are just the only one who knows about yours.",
     ],
-    ps: "Your Protocol explains what may be behind the fog at your stage, and which habits have the most research behind them. Your answers are still saved.",
-    psBuyer: "Your Protocol is here whenever you want to go back to it.",
+    ps: "Your plan explains what may be behind the fog at your stage, and which habits have the most research behind them. Your answers are still saved.",
+    psBuyer: "Your plan is here whenever you want to go back to it.",
   },
   {
     number: 6,
@@ -198,8 +198,8 @@ export const ISSUES: Issue[] = [
       "And if you get nowhere, you are allowed to see someone else. The Menopause Society keeps a public directory of certified practitioners on menopause.org.",
       "Being prepared is not being difficult. It is the only way ten minutes is enough.",
     ],
-    ps: "Your Protocol ends with exactly this sheet, written from your answers: your symptoms summarized, tests worth asking about, and questions to ask. Your answers are still saved.",
-    psBuyer: "The Doctor's Brief at the end of your Protocol is this sheet, already written from your answers. Print it and take it with you.",
+    ps: "Your plan ends with exactly this sheet, written from your answers: your symptoms summarized, tests worth asking about, and questions to ask. Your answers are still saved.",
+    psBuyer: "The Doctor's Brief at the end of your plan is this sheet, already written from your answers. Print it and take it with you.",
   },
   {
     number: 7,
@@ -222,8 +222,8 @@ export const ISSUES: Issue[] = [
       },
       "You have not turned into a nervous person. Your alarm has got more sensitive, and that is something you can work with.",
     ],
-    ps: "Your Protocol explains how this can be tied to your stage, and what to raise with your doctor so that you are heard. Your answers are still saved.",
-    psBuyer: "Your Protocol is here whenever you want to go back to it.",
+    ps: "Your plan explains how this can be tied to your stage, and what to raise with your doctor so that you are heard. Your answers are still saved.",
+    psBuyer: "Your plan is here whenever you want to go back to it.",
     psExtra: {
       item: "audio",
       text: "If the nights are when it is loudest, there are two short audios made for that: a calm voice and slow breathing, nothing to learn.",
@@ -253,8 +253,8 @@ export const ISSUES: Issue[] = [
       "She is not turning into someone else. She is going through something that has a name, and it goes better with someone on her side.",
       "<strong>And back to you:</strong> that's all. You don't have to explain every part of this yourself.",
     ],
-    ps: "Your Protocol is the plan for your side of this, built from your answers. They are still saved.",
-    psBuyer: "Your Protocol is here whenever you want to go back to it.",
+    ps: "Your plan covers your side of this, built from your answers. They are still saved.",
+    psBuyer: "Your plan is here whenever you want to go back to it.",
     psExtra: {
       item: "partner",
       text: "There is a version of this letter written from your own answers: one page, addressed to them, to print or send.",
@@ -281,8 +281,8 @@ export const ISSUES: Issue[] = [
       "Where to be careful: most supplements sold for hot flashes have not held up well in good studies. More on that in a few weeks.",
       "You are not being dramatic about being hot. Seven years is a long time to be told to open a window.",
     ],
-    ps: "Your Protocol shows which parts of your plan matter most for the heat, and what to ask your doctor. Your answers are still saved.",
-    psBuyer: "Your Protocol is here whenever you want to go back to it.",
+    ps: "Your plan shows which steps matter most for the heat, and what to ask your doctor. Your answers are still saved.",
+    psBuyer: "Your plan is here whenever you want to go back to it.",
   },
   {
     number: 10,
@@ -307,8 +307,8 @@ export const ISSUES: Issue[] = [
       },
       "I am not telling you to take it, or not to. I am telling you that you are owed a real conversation about it, and now you know what to ask.",
     ],
-    ps: "Your Protocol ends with a doctor's brief written from your answers, with the questions to ask about your options. Your answers are still saved.",
-    psBuyer: "The Doctor's Brief at the end of your Protocol has the questions to ask about your options, written from what you told us.",
+    ps: "Your plan ends with a doctor's brief written from your answers, with the questions to ask about your options. Your answers are still saved.",
+    psBuyer: "The Doctor's Brief at the end of your plan has the questions to ask about your options, written from what you told us.",
   },
   {
     number: 11,
@@ -332,8 +332,8 @@ export const ISSUES: Issue[] = [
       "If your weight is changing fast and you can't explain it, mention it to your doctor.",
       "You did not let yourself go. Your body changed the rules, and you are allowed to learn the new ones without hating the old you or the new one.",
     ],
-    ps: "Your Protocol builds your eating and movement plans around the way you already eat and the week you already have. Your answers are still saved.",
-    psBuyer: "The nutrition and movement sections of your Protocol are built around the way you already eat and move.",
+    ps: "Your plan builds how you eat and move around the way you already eat and the week you already have. Your answers are still saved.",
+    psBuyer: "The nutrition and movement sections of your plan are built around the way you already eat and move.",
   },
   {
     number: 12,
@@ -358,8 +358,8 @@ export const ISSUES: Issue[] = [
       "What is more often worth a conversation with your doctor: whether your vitamin D or your iron is actually low. Those can be tested, and treated properly if they are.",
       "You are not gullible for having tried. You were looking for help in the only place that was offering any.",
     ],
-    ps: "Your Protocol has a supplement guide: what the research supports, what it doesn't, and what to check first. No doses, and nothing to buy. Your answers are still saved.",
-    psBuyer: "The supplement guide in your Protocol says what the research supports, what it doesn't, and what to check first.",
+    ps: "Your plan has a supplement guide: what the research supports, what it doesn't, and what to check first. No doses, and nothing to buy. Your answers are still saved.",
+    psBuyer: "The supplement guide in your plan says what the research supports, what it doesn't, and what to check first.",
   },
   {
     number: 13,
@@ -384,8 +384,8 @@ export const ISSUES: Issue[] = [
       "And for you: the guilt is information, not a verdict. It means your standards haven't moved. Your capacity has, for now.",
       "If you are shouting most days, or you feel you can't stop, that is worth help. Say it to your doctor in those words.",
     ],
-    ps: "Your Protocol starts with why your patience runs out faster at this stage, and builds the plan from there. Your answers are still saved.",
-    psBuyer: "Your Protocol is here whenever you want to go back to it.",
+    ps: "Your plan starts with why your patience runs out faster at this stage, and builds from there. Your answers are still saved.",
+    psBuyer: "Your plan is here whenever you want to go back to it.",
   },
   {
     number: 14,
@@ -407,8 +407,8 @@ export const ISSUES: Issue[] = [
       "You are not being replaced. You are in the hard middle of a change that has a beginning and an end.",
       "Reply and tell me how you are doing. I read every reply.",
     ],
-    ps: "Your answers are still saved, and your Protocol is still the plan built from them.",
-    psBuyer: "Your Protocol is here whenever you want to go back to it.",
+    ps: "Your answers are still saved, and your plan is still one step away.",
+    psBuyer: "Your plan is here whenever you want to go back to it.",
   },
 ];
 
@@ -433,9 +433,9 @@ function postscript(issue: Issue, reader: Reader): string {
     if (extra && reader.extrasUrl && !reader.owns?.[extra.item]) {
       return p(`P.S. ${extra.text} ${link(reader.extrasUrl, extra.label)}`);
     }
-    return p(`P.S. ${issue.psBuyer} ${link(reader.protocolUrl, "Open my Protocol")}`);
+    return p(`P.S. ${issue.psBuyer} ${link(reader.protocolUrl, "Open my plan")}`);
   }
-  if (reader.orderUrl) return p(`P.S. ${issue.ps} ${link(reader.orderUrl, "Get my Protocol")}`);
+  if (reader.orderUrl) return p(`P.S. ${issue.ps} ${link(reader.orderUrl, "Get my plan")}`);
   return "";
 }
 

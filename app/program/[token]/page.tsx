@@ -30,7 +30,7 @@ import { Today } from "./Today";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Your sleep program — Bloomia",
+  title: "Your sleep program | Bloomia",
   robots: { index: false, follow: false },
 };
 

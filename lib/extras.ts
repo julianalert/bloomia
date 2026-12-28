@@ -111,7 +111,7 @@ export interface BuyerOrder {
   extras: OrderExtras;
 }
 
-/** The order behind a buyer's private link (/protocol/<token> and the pages next to it). */
+/** The order behind a buyer's private link (/plan/<token> and the pages next to it). */
 export async function orderByToken(token: string): Promise<BuyerOrder | null> {
   if (!/^[A-Za-z0-9_-]{16,}$/.test(token)) return null;
   if (sampleAllowed && token === SAMPLE_TOKEN) {

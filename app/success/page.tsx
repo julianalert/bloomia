@@ -39,18 +39,18 @@ const WAKE_PHRASES: Record<string, string> = {
 
 const next: Record<View, string[]> = {
   building: [
-    "Your Protocol is being built from your assessment right now.",
-    "It opens on this page as soon as it’s ready — usually within a few minutes.",
+    "Your plan is being built from your assessment right now.",
+    "It opens on this page as soon as it’s ready, usually within a few minutes.",
     "The link is also sent to your email, so you can come back to it any time.",
   ],
   ready: [
-    "Open your Protocol with the button above.",
+    "Open your plan with the button above.",
     "The same link is in your inbox, so you can come back to it any time.",
     "Print it, or save it as a PDF, and take the Doctor’s Brief to your next appointment.",
   ],
   late: [
     "Your payment went through and your order is safe.",
-    "Your Protocol is taking longer than usual to build. You don’t need to wait on this page.",
+    "Your plan is taking longer than usual to build. You don’t need to wait on this page.",
     "The link will arrive by email as soon as it’s ready.",
   ],
 };
@@ -205,12 +205,12 @@ export default function SuccessPage() {
             {view === "ready" ? (
               <>
                 <h1>
-                  Your Protocol is <em>ready.</em>
+                  Your plan is <em>ready.</em>
                 </h1>
-                <p>Thank you — it has been built from your assessment and is waiting for you.</p>
+                <p>Thank you. It has been built from your assessment and is waiting for you.</p>
                 {protocolUrl && (
                   <a className="main open" href={protocolUrl}>
-                    Open my Protocol <Icon name="arrow" />
+                    Open my plan <Icon name="arrow" />
                   </a>
                 )}
               </>
@@ -219,24 +219,24 @@ export default function SuccessPage() {
                 <h1>
                   Payment confirmed.
                   <br />
-                  Your Protocol is <em>on its way.</em>
+                  Your plan is <em>on its way.</em>
                 </h1>
-                <p>Thank you — your order is in. We&apos;ll email you the link as soon as your Protocol is ready.</p>
+                <p>Thank you. Your order is in. We&apos;ll email you the link as soon as your plan is ready.</p>
               </>
             ) : (
               <>
                 <h1>
                   Payment confirmed.
                   <br />
-                  Your Protocol is <em>being built.</em>
+                  Your plan is <em>being built.</em>
                 </h1>
                 <p>
-                  Thank you — your order is in. Keep this page open: your personalised Menopause Management Protocol
+                  Thank you. Your order is in. Keep this page open: your personalized 6-week plan
                   will open here in a few minutes.
                 </p>
                 <p className="building">
                   <span className="pulse" aria-hidden="true" />
-                  Building your Protocol…
+                  Building your plan…
                 </p>
               </>
             )}
@@ -266,7 +266,7 @@ export default function SuccessPage() {
 
           {offer !== "none" && !hasProgram && (
             <section className="offer-card" aria-label="An optional extra">
-              <div className="eyebrow">{offer === "full" ? "While your Protocol is being built" : "Or start smaller"}</div>
+              <div className="eyebrow">{offer === "full" ? "While your plan is being built" : "Or start smaller"}</div>
               {offer === "full" ? (
                 <>
                   <h2>
@@ -281,7 +281,7 @@ export default function SuccessPage() {
                     )}
                   </h2>
                   <p>
-                    <strong>{PROGRAMS.full.name}.</strong> Your Protocol gives you four steps for sleep. This is the
+                    <strong>{PROGRAMS.full.name}.</strong> Your plan gives you four steps for sleep. This is the
                     full method behind them: CBT-I, the approach sleep guidelines recommend first for insomnia, taken
                     one week at a time.
                   </p>
@@ -314,7 +314,7 @@ export default function SuccessPage() {
                   "Opening secure payment…"
                 ) : (
                   <>
-                    {offer === "full" ? "Add the sleep program" : "Add the first two weeks"} —{" "}
+                    {offer === "full" ? "Add the sleep program" : "Add the first two weeks"} ·{" "}
                     {dollars(PROGRAMS[offer].cents)} <Icon name="arrow" />
                   </>
                 )}
@@ -323,7 +323,7 @@ export default function SuccessPage() {
                 One payment, no subscription. You confirm on our secure payment page; nothing is charged from here.
               </p>
               <button className="offer-no" type="button" onClick={decline} disabled={starting}>
-                No thanks{offer === "full" ? ", just my Protocol" : ""}
+                No thanks{offer === "full" ? ", just my plan" : ""}
               </button>
             </section>
           )}
@@ -341,7 +341,7 @@ export default function SuccessPage() {
           </div>
 
           <p className="muted">
-            Can&apos;t find the email? Check your spam folder. If your Protocol hasn&apos;t arrived within the hour,
+            Can&apos;t find the email? Check your spam folder. If your plan hasn&apos;t arrived within the hour,
             write to <a href={`mailto:${CONTACT}`}>{CONTACT}</a> and we&apos;ll sort it out right away.
           </p>
 

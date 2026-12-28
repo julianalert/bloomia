@@ -5,9 +5,9 @@ import { MetaPixel } from "@/components/meta-pixel";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bloomia — Your Personalized Menopause Management Protocol",
+  title: "Bloomia | Your Personalized 6-Week Plan for Perimenopause",
   description:
-    "A $27 personalized menopause management protocol, built from your answers and ready in minutes.",
+    "Get a personalized 6-week plan to help you navigate perimenopause and menopause, one priority at a time.",
   icons: { icon: "/favicon.svg" },
 };
 
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* A buyer's private pages carry her link's token in the address: never counted */}
         <script
           async
-          data-ignore-pages="/extras/*,/program/*,/protocol/*"
+          data-ignore-pages="/extras/*,/program/*,/plan/*,/protocol/*"
           src="https://scripts.simpleanalyticscdn.com/latest.js"
         />
       </head>

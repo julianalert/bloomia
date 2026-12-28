@@ -167,7 +167,7 @@ export function buyerOffers(extras: OrderExtras, intake: IntakeData, base: strin
       };
 
   // The sleep program, all eight weeks
-  const method = `The 8-Week Sleep Program is the full method behind the sleep steps in your Protocol: six sessions, a two-minute diary each morning, and a sleep schedule worked out from your own nights. It follows CBT-I, the approach sleep guidelines recommend first for insomnia. ${dollars(PROGRAMS.full.cents)}, one payment.`;
+  const method = `The 8-Week Sleep Program is the full method behind the sleep steps in your plan: six sessions, a two-minute diary each morning, and a sleep schedule worked out from your own nights. It follows CBT-I, the approach sleep guidelines recommend first for insomnia. ${dollars(PROGRAMS.full.cents)}, one payment.`;
   const fullProgram: Offer["draft"] = owns("audio")
     ? {
         subject: "If the nights are still the hardest part",
@@ -183,8 +183,8 @@ export function buyerOffers(extras: OrderExtras, intake: IntakeData, base: strin
         heading: "When sleep goes, everything else gets harder.",
         paragraphs: [
           nights.wake
-            ? `You told us you wake ${nights.wake}. Your Protocol gives you four steps for that. If you have tried them and 3am still finds you, it is not a lack of effort: broken sleep at this stage usually needs more than tips.`
-            : "Your Protocol gives you four steps for sleep. If you have tried them and 3am still finds you, it is not a lack of effort: broken sleep at this stage usually needs more than tips.",
+            ? `You told us you wake ${nights.wake}. Your plan gives you four steps for that. If you have tried them and 3am still finds you, it is not a lack of effort: broken sleep at this stage usually needs more than tips.`
+            : "Your plan gives you four steps for sleep. If you have tried them and 3am still finds you, it is not a lack of effort: broken sleep at this stage usually needs more than tips.",
           method,
         ],
         button: { label: "See the sleep program", url },

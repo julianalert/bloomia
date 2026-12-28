@@ -21,6 +21,8 @@ export interface QuizScreen {
   key: keyof IntakeData;
   kind: "single" | "multi" | "number" | "text" | "email";
   title: string;
+  /** A short line above the title */
+  kicker?: string;
   /** One sentence above the title. Only the first screen has one: many visitors land on it straight from an ad. */
   intro?: string;
   sub?: string;
@@ -60,7 +62,8 @@ export const SCREENS: QuizScreen[] = [
   {
     key: "symptoms",
     kind: "multi",
-    intro: "A few questions to see what may be behind not feeling like yourself, and what you can do about it.",
+    kicker: "Feel like yourself again · about 2 minutes",
+    intro: "Start here. Your answers show what comes first.",
     title: "What hasn't felt like you lately?",
     sub: "Pick every one that fits.",
     options: SYMPTOMS,
@@ -68,7 +71,10 @@ export const SCREENS: QuizScreen[] = [
   {
     key: "worst_symptom",
     kind: "single",
+    // Her answer is the priority her plan is built from (lib/buildProtocolPrompt.ts)
+    kicker: "Choose your one priority",
     title: "Which one is hardest to live with?",
+    sub: "This is where your plan starts. Everything else comes after.",
     fromSymptoms: true,
     showIf: (d) => (d.symptoms ?? []).length > 1,
   },
@@ -193,13 +199,13 @@ export const SCREENS: QuizScreen[] = [
     key: "name",
     kind: "text",
     title: "What's your first name?",
-    sub: "It goes on the cover of your Protocol.",
+    sub: "It goes on the cover of your plan.",
     placeholder: "Sophie",
   },
   {
     key: "email",
     kind: "email",
-    title: "Where should we send your Protocol?",
+    title: "Where should we send your plan?",
     placeholder: "you@email.com",
   },
 ];
@@ -212,6 +218,12 @@ export const FINAL_STEP = SCREENS.length;
 /** The screens this visitor goes through, given the answers so far */
 export const screensFor = (data: IntakeData): QuizScreen[] =>
   SCREENS.filter((s) => !s.showIf || s.showIf(data));
+
+/** Her priority in two or three words, once she has chosen it (or picked a single symptom) */
+export const priorityLabel = (data: IntakeData): string | undefined => {
+  const option = SYMPTOMS.find((s) => s.v === withDerived(data).worst_symptom);
+  return option && (option.short ?? option.l);
+};
 
 export const symptomLabel = (v: string): string => SYMPTOMS.find((s) => s.v === v)?.l ?? v;
 

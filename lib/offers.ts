@@ -6,9 +6,11 @@
 // add-ons at checkout → the sleep program offered right after payment → a shorter
 // version if she declines.
 
+// Customers read "your plan" everywhere. "Protocol" is only its name inside the code, the
+// database, Stripe's metadata and the first links sent to buyers (next.config.mjs).
 export const PROTOCOL = {
   id: "protocol",
-  name: "Personalized Menopause Management Protocol",
+  name: "Personalized 6-Week Plan",
   cents: 2700,
 } as const;
 

@@ -695,7 +695,7 @@ export function scrub(note: string | null | undefined): string | null {
   if (!note) return null;
   return note
     .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[address]")
-    .replace(/\/(protocol|extras|program)\/[A-Za-z0-9_-]{8,}/g, "/$1/[private link]")
+    .replace(/\/(plan|protocol|extras|program)\/[A-Za-z0-9_-]{8,}/g, "/$1/[private link]")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 220);

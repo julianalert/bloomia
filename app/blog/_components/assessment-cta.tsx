@@ -21,7 +21,7 @@ export function AssessmentCta() {
         want one.
       </p>
       <a className="main" href={ASSESSMENT_PATH}>
-        Take the free check <Icon name="arrow" />
+        Find my starting point <Icon name="arrow" />
       </a>
       <p className="blog-cta-note">Not a diagnosis, and not a substitute for your doctor.</p>
     </aside>

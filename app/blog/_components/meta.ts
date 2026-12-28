@@ -13,7 +13,7 @@ export const SHARE_IMAGE = { url: `${SITE_URL}/bloomia.webp`, width: 1536, heigh
 /** Metadata for a list page of the blog: title, canonical address, sharing tags and the link to the feed. */
 export function listMetadata(args: { title: string; description: string; path: string; index?: boolean }): Metadata {
   const url = `${SITE_URL}${args.path}`;
-  const shared = `${args.title} — ${SITE_NAME}`;
+  const shared = `${args.title} | ${SITE_NAME}`;
   return {
     title: shared,
     description: args.description,

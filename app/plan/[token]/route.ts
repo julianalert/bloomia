@@ -19,7 +19,7 @@ function notice(title: string, body: string, status: number): Response {
   return htmlResponse(
     `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${title} — Bloomia</title>
+    <title>${title} | Bloomia</title>
     <style>
       body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
         background:#F2EBE1; color:#2C2228; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
@@ -36,7 +36,7 @@ export async function GET(_req: NextRequest, { params }: { params: { token: stri
   const token = params.token;
 
   if (!token) {
-    return notice("Not found", "This protocol link is invalid.", 404);
+    return notice("Not found", "This link is invalid.", 404);
   }
 
   const { data: order, error } = await supabase
@@ -47,16 +47,16 @@ export async function GET(_req: NextRequest, { params }: { params: { token: stri
 
   if (error || !order) {
     return notice(
-      "Protocol not found",
-      "We couldn't find a protocol for this link. Please check the link in your email, or contact support.",
+      "Plan not found",
+      "We couldn't find a plan for this link. Please check the link in your email, or contact support.",
       404
     );
   }
 
   if (!order.protocol_data) {
     return notice(
-      "Your protocol is on its way",
-      "Your protocol is still being generated. Please check back shortly — you'll also receive an email once it's ready.",
+      "Your plan is on its way",
+      "Your plan is still being built. Please check back shortly. You'll also receive an email once it's ready.",
       200
     );
   }
@@ -79,7 +79,7 @@ export async function GET(_req: NextRequest, { params }: { params: { token: stri
     console.error("protocol render error:", err);
     return notice(
       "Something went wrong",
-      "We had trouble displaying your protocol. Please contact support and we'll sort it out right away.",
+      "We had trouble displaying your plan. Please contact support and we'll sort it out right away.",
       500
     );
   }

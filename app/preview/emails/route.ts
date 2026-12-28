@@ -58,17 +58,17 @@ interface Buyer {
 }
 
 const BUYERS: Buyer[] = [
-  { key: "protocol-nights", label: "Protocol only · her nights are the hardest part", intake: hardNights },
-  { key: "protocol-other", label: "Protocol only · something else is the hardest part", intake: otherThings },
-  { key: "protocol-sleeps", label: "Protocol only · she told us she sleeps well", intake: sleepsWell },
-  { key: "audio", label: "Protocol + audio pack", intake: hardNights, addons: ["audio"] },
-  { key: "partner", label: "Protocol + partner page", intake: otherThings, addons: ["partner"] },
-  { key: "both", label: "Protocol + both add-ons", intake: hardNights, addons: ["partner", "audio"] },
-  { key: "starter", label: "Protocol + first two weeks of the sleep program", intake: hardNights, program: "starter" },
-  { key: "full", label: "Protocol + the 8-week sleep program", intake: hardNights, program: "full" },
+  { key: "protocol-nights", label: "Plan only · her nights are the hardest part", intake: hardNights },
+  { key: "protocol-other", label: "Plan only · something else is the hardest part", intake: otherThings },
+  { key: "protocol-sleeps", label: "Plan only · she told us she sleeps well", intake: sleepsWell },
+  { key: "audio", label: "Plan + audio pack", intake: hardNights, addons: ["audio"] },
+  { key: "partner", label: "Plan + partner page", intake: otherThings, addons: ["partner"] },
+  { key: "both", label: "Plan + both add-ons", intake: hardNights, addons: ["partner", "audio"] },
+  { key: "starter", label: "Plan + first two weeks of the sleep program", intake: hardNights, program: "starter" },
+  { key: "full", label: "Plan + the 8-week sleep program", intake: hardNights, program: "full" },
   {
     key: "everything",
-    label: "Protocol + both add-ons + the 8-week sleep program",
+    label: "Plan + both add-ons + the 8-week sleep program",
     intake: hardNights,
     addons: ["partner", "audio"],
     program: "full",
@@ -184,7 +184,7 @@ function index(): string {
 <table>${letterRows}</table>
 
 <h2>After she buys</h2>
-<p>Days count from the delivery of her Protocol. Each list is what she gets if she buys nothing more: an offer stops the moment she owns the thing.</p>
+<p>Days count from the delivery of her plan. Each list is what she gets if she buys nothing more: an offer stops the moment she owns the thing.</p>
 ${buyers}
 </body></html>`;
 }
@@ -215,7 +215,7 @@ export async function GET(req: NextRequest) {
         unsubscribeUrl: `${BASE}/api/unsubscribe?id=…`,
         ...(as
           ? {
-              protocolUrl: `${BASE}/protocol/${TOKEN}`,
+              protocolUrl: `${BASE}/plan/${TOKEN}`,
               extrasUrl: `${BASE}/extras/${TOKEN}`,
               owns: as === "owner" ? { program: true, partner: true, audio: true } : {},
             }
@@ -242,7 +242,7 @@ export async function GET(req: NextRequest) {
         to: "sample@example.com",
         name: buyer.intake.name,
         ...(id >= 300
-          ? { footnoteHtml: `You are receiving this because you bought a Bloomia Protocol. <a href="#" style="color:#735563;">Unsubscribe from offers</a>` }
+          ? { footnoteHtml: `You are receiving this because you bought a Bloomia plan. <a href="#" style="color:#735563;">Unsubscribe from offers</a>` }
           : {}),
       })
     );

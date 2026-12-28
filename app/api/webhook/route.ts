@@ -100,7 +100,7 @@ async function processOrder(orderId: string, stripeSessionId: string, addons: Ad
       (err) => console.error(`extras: delivery time not stored — order ${orderId}:`, err)
     );
 
-    const protocolUrl = `${base()}/protocol/${accessToken}`;
+    const protocolUrl = `${base()}/plan/${accessToken}`;
     // Her Protocol is built and open on the confirmation page. If the email is refused, the
     // order stays delivered and the reason is kept, so the link can be sent to her by hand.
     try {
@@ -154,7 +154,7 @@ async function recordExtra(orderId: string, item: string) {
         name: order.name,
         subject: `Your ${ADDONS[item].name.toLowerCase()} is ready`,
         heading: `${ADDONS[item].name}: ready for you.`,
-        paragraphs: ["Thank you. It is waiting on your extras page, next to your Protocol."],
+        paragraphs: ["Thank you. It is waiting on your extras page, next to your plan."],
         button: { label: "Open my extras", url: `${base()}/extras/${token}` },
       });
     } else if (isProgramId(item)) {

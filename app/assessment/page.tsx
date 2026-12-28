@@ -8,6 +8,7 @@ import { FunnelHeader } from "@/components/site";
 import {
   FINAL_STEP,
   SCREENS,
+  priorityLabel,
   screensFor,
   stepOf,
   symptomLabel,
@@ -278,7 +279,11 @@ export default function AssessmentPage() {
   const showContinue = screen.kind !== "single" || answered;
   const firstName = String(data.name ?? "").trim();
   const title =
-    screen.kind === "email" && firstName ? `Where should we send your Protocol, ${firstName}?` : screen.title;
+    screen.kind === "email" && firstName ? `Where should we send your plan, ${firstName}?` : screen.title;
+
+  // Right after she has chosen it, her priority is said back to her
+  const priority = screen.key === "duration" ? priorityLabel(data) : undefined;
+  const kicker = priority ? `Your priority: ${priority}` : screen.kicker;
 
   return (
     <div className="quiz">
@@ -299,7 +304,7 @@ export default function AssessmentPage() {
 
       <main className="quiz-main">
         <div className="quiz-card" key={screen.key}>
-          {index === 0 && <p className="quiz-kicker">Free check · about 2 minutes</p>}
+          {kicker && <p className="quiz-kicker">{kicker}</p>}
           {screen.intro && <p className="quiz-intro">{screen.intro}</p>}
           <h1 id={titleId}>{title}</h1>
           {screen.sub && <p className="quiz-sub">{screen.sub}</p>}
@@ -381,7 +386,7 @@ export default function AssessmentPage() {
           {screen.kind === "email" && (
             <p className="quiz-note">
               <Icon name="lock" />
-              Your answers stay private. We&rsquo;ll email you about your Protocol, and you can unsubscribe any
+              Your answers stay private. We&rsquo;ll email you about your plan, and you can unsubscribe any
               time.
             </p>
           )}

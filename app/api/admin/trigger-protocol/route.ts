@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
       .update({ status: "delivered", protocol_data: protocol, access_token: accessToken })
       .eq("id", orderId);
 
-    const protocolUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/protocol/${accessToken}`;
+    const protocolUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/plan/${accessToken}`;
     await deliverProtocol(protocolUrl, order.email, order.name);
 
     console.log(`✓ Protocol delivered — order ${orderId} — ${protocolUrl}`);

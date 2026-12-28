@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
             product_data: {
               name: PROTOCOL.name,
               description:
-                "Your 20+ page personalized protocol — ready in minutes, on screen and in your inbox.",
+                "Know exactly where to start tomorrow morning. Ready in minutes, on screen and in your inbox.",
             },
             unit_amount: PROTOCOL.cents,
           },

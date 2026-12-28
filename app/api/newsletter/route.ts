@@ -129,7 +129,7 @@ export async function GET(req: NextRequest) {
         unsubscribeUrl: `${base}/api/unsubscribe?id=${newest.id}`,
         ...(bought
           ? {
-              protocolUrl: `${base}/protocol/${bought.access_token}`,
+              protocolUrl: `${base}/plan/${bought.access_token}`,
               extrasUrl: `${base}/extras/${bought.access_token}`,
               owns: {
                 program: Boolean(extras.program),

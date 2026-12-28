@@ -9,7 +9,7 @@ import "./home.css";
 const stats: [string, string][] = [
   ["77%", "Of top posts in a menopause forum are about how women feel"],
   ["26%", "Of doctors’ menopause notes mention it"],
-  ["42%", "Of US women aged 40–44 aren’t sure what stage they’re in"],
+  ["42%", "Of US women aged 40 to 44 aren’t sure what stage they’re in"],
 ];
 
 // How she feels first, then what a clinic would list
@@ -44,7 +44,7 @@ const costs: { scene: number; title: string; text: string }[] = [
   {
     scene: 5,
     title: "Your sense of self",
-    text: "The weight you can’t shift. The hair that’s thinning. The face that looks tired even after a full night. It’s not vanity — it’s a signal that your body needs a different kind of support now.",
+    text: "The weight you can’t shift. The hair that’s thinning. The face that looks tired even after a full night. It’s not vanity. It’s a signal that your body needs a different kind of support now.",
   },
   {
     scene: 4,
@@ -57,37 +57,37 @@ const inside: { icon: string; title: string; text: string; tag: string }[] = [
   {
     icon: "body",
     title: "What’s happening in your body",
-    text: "The specific hormonal mechanisms behind your symptom cluster — explained clearly, without overwhelm.",
-    tag: "Personalised",
+    text: "The specific hormonal mechanisms behind your symptom cluster, explained clearly, without overwhelm.",
+    tag: "Personalized",
   },
   {
     icon: "nutrition",
-    title: "Nutrition Protocol",
+    title: "Nutrition Plan",
     text: "Foods, meal timing, and the one dietary shift most likely to reduce your top symptoms within 2 weeks.",
     tag: "Action plan",
   },
   {
     icon: "sleep",
     title: "Sleep Rescue Plan",
-    text: "A step-by-step evening and waking protocol designed for hormonal sleep disruption — not generic insomnia.",
-    tag: "Personalised",
+    text: "A step-by-step evening and waking routine designed for hormonal sleep disruption, not generic insomnia.",
+    tag: "Personalized",
   },
   {
     icon: "movement",
     title: "Movement Strategy",
-    text: "What to do, what to reduce, and how to exercise with your hormones — not against them.",
+    text: "What to do, what to reduce, and how to exercise with your hormones, not against them.",
     tag: "6-week plan",
   },
   {
     icon: "supplements",
     title: "Supplement Evidence Guide",
-    text: "What the research supports for menopause symptoms, what it doesn’t, and what to check with your pharmacist first.",
+    text: "What the research supports for perimenopause and menopause symptoms, what it doesn’t, and what to check with your pharmacist first.",
     tag: "Evidence-graded",
   },
   {
     icon: "brief",
     title: "Your Doctor’s Brief",
-    text: "A print-ready summary of your symptoms, questions to ask, and treatments to request — so you leave no appointment empty-handed.",
+    text: "A print-ready summary of your symptoms, questions to ask, and treatments to request, so you leave no appointment empty-handed.",
     tag: "Print-ready",
   },
 ];
@@ -98,51 +98,51 @@ const steps: [string, string][] = [
     "Tell us about your symptoms, sleep, nutrition, lifestyle, and goals. Takes about 2 minutes. No medical jargon, no pressure.",
   ],
   [
-    "Your Protocol is built",
-    "Your answers shape your Protocol — your symptoms, health context, and goals brought together into one coherent plan.",
+    "Your plan is built",
+    "Your symptoms, health context, and goals are brought together and put in order: what to do first, and what can wait.",
   ],
   [
     "Ready in minutes",
-    "Your Protocol opens on screen as soon as it’s built — usually within a few minutes of payment — and the link lands in your inbox. Print it, save it, take it to your doctor. It’s yours.",
+    "Your plan opens on screen as soon as it’s built, usually within a few minutes of payment, and the link lands in your inbox. Print it, save it, take it to your doctor. It’s yours.",
   ],
 ];
 
 const faq: [string, string][] = [
   [
     "Is this medical advice?",
-    "No — and we’re upfront about that. Bloomia provides evidence-based lifestyle and wellness guidance grounded in published research. It is not a diagnosis or prescription. The Doctor’s Brief section is specifically designed to help you have a better conversation with your healthcare provider.",
+    "No, and we’re upfront about that. Bloomia provides evidence-based lifestyle and wellness guidance grounded in published research. It is not a diagnosis or prescription. The Doctor’s Brief section is specifically designed to help you have a better conversation with your healthcare provider.",
   ],
   [
-    "Is my Protocol written by AI?",
-    "Partly, and we’d rather say so. The passages that speak to your own situation are drafted by an AI model from your assessment answers, inside a structure and safety rules we wrote. No doctor reviews it before it reaches you — which is why it is lifestyle guidance, not medical advice, and why it comes with a brief to take to your own doctor. The supplement guide is not written by AI: it is the same for every woman and contains no doses.",
+    "Is my plan written by AI?",
+    "Partly, and we’d rather say so. The passages that speak to your own situation are drafted by an AI model from your assessment answers, inside a structure and safety rules we wrote. No doctor reviews it before it reaches you, which is why it is lifestyle guidance, not medical advice, and why it comes with a brief to take to your own doctor. The supplement guide is not written by AI: it is the same for every woman and contains no doses.",
   ],
   [
-    "I’m already on HRT — is this still useful?",
-    "Absolutely. HRT addresses hormonal symptoms — but it doesn’t tell you how to eat, move, and sleep in a way that works with your hormonal environment. Many women on HRT still struggle with weight, sleep, and energy. Your Protocol is calibrated around your HRT status.",
+    "I’m already on HRT. Is this still useful?",
+    "Absolutely. HRT addresses hormonal symptoms, but it doesn’t tell you how to eat, move, and sleep in a way that works with your hormonal environment. Many women on HRT still struggle with weight, sleep, and energy. Your plan is calibrated around your HRT status.",
   ],
   [
     "What happens to my answers?",
-    "Your intake responses are used solely to generate your Protocol. They are never sold, shared, or used for marketing. Your health information is private — full stop.",
+    "Your intake responses are used solely to generate your plan. They are never sold, shared, or used for marketing. Your health information is private, full stop.",
   ],
   [
-    "How is this different from a generic menopause guide?",
-    "A generic guide gives the same advice to every woman. Your Protocol is generated from your specific answers — your symptoms, their severity, your diet, your sleep patterns, your goals, and your health context. The result is a document that reads like it was written for you — because it was.",
+    "How is this different from a generic perimenopause guide?",
+    "A generic guide gives the same advice to every woman. Your plan is generated from your specific answers: your symptoms, their severity, your diet, your sleep patterns, your goals, and your health context. The result reads like it was written for you, because it was.",
   ],
   [
     "What if I’m not happy with it?",
-    "If your Protocol doesn’t feel genuinely personalised and useful, email us within 30 days for a full refund. No questions asked. We’re confident enough in what we’ve built to stand behind it completely.",
+    "If your plan doesn’t feel genuinely personalized and useful, email us within 30 days for a full refund. No questions asked. We’re confident enough in what we’ve built to stand behind it completely.",
   ],
 ];
 
 const includes = [
-  "20+ page personalised PDF protocol",
+  "Your personalized 6-week plan",
   "Your hormonal mechanics explained clearly",
   "Nutrition plan mapped to your symptoms",
-  "Sleep rescue protocol for your disruption type",
+  "Sleep rescue plan for your disruption type",
   "Movement strategy for your hormonal stage",
   "Supplement evidence guide: what’s worth it, what isn’t",
-  "Doctor’s brief — print and take to your appointment",
-  "Ready in minutes — on screen and in your inbox",
+  "Doctor’s brief to print and take to your appointment",
+  "Ready in minutes, on screen and in your inbox",
   "30-day money-back guarantee",
 ];
 
@@ -173,26 +173,23 @@ export default function HomePage() {
                 It’s not just you
               </div>
               <h1>
-                You don’t feel like
-                <br />
-                yourself anymore.
+                Your body has changed.
                 <br />
                 <em>
-                  There’s a{" "}
+                  Nobody gave you{" "}
                   <span className="flourish">
-                    reason.
+                    instructions.
                     <Flourish />
                   </span>
                 </em>
               </h1>
               <p>
-                The short fuse. The fog. The 3am wake-ups. <strong>It may be perimenopause</strong>, which can begin
-                years before your periods stop, and many women are never told. Get a plan built around what you’re
-                living with, ready in minutes.
+                Get a personalized 6-week plan to help you navigate perimenopause and menopause, one priority at a
+                time.
               </p>
               <div className="actions">
                 <a className="main" href="/assessment">
-                  Take the free check <Icon name="arrow" />
+                  Find my starting point <Icon name="arrow" />
                 </a>
                 <a className="subaction" href="#inside">
                   See what’s inside
@@ -203,12 +200,12 @@ export default function HomePage() {
                 Free <span>·</span> 2 minutes <span>·</span> Your plan is $27 if you want it
               </div>
             </div>
-            <a href="#inside" className="floating tint-0" aria-label="See what’s inside your Protocol">
+            <a href="#inside" className="floating tint-0" aria-label="See what’s inside your plan">
               <div className="dayhead">
                 <Drawing i={0} />
                 <div>
-                  <span>20+ page Protocol</span>
-                  <strong>Built around your symptoms</strong>
+                  <span>Your 6-week plan</span>
+                  <strong>One priority at a time</strong>
                 </div>
               </div>
               <div className="mini-track">
@@ -263,7 +260,7 @@ export default function HomePage() {
               In her words
             </div>
             <blockquote>
-              “The brainfog, anger, and anxiety have had a huge impact — it’s terrifying to lose myself that way. I
+              “The brainfog, anger, and anxiety have had a huge impact. It’s terrifying to lose myself that way. I
               thought I should be OK because I was on HRT. The more we talk about this and fight for the correct
               treatment for us personally, the more everyone will ‘get it’. It is a personal ride every woman goes on
               and there isn’t a one-solution fix for all.”
@@ -278,11 +275,11 @@ export default function HomePage() {
             <div className="lead center">
               <div className="eyebrow">What it’s actually costing you</div>
               <h2>
-                This isn’t “just” menopause. <em>It’s your whole life.</em>
+                This isn’t “just” perimenopause. <em>It’s your whole life.</em>
               </h2>
               <p>
-                Menopause symptoms don’t stay in the bedroom. They follow you to work, into your relationships, into
-                the mirror. And the longer they go unmanaged with a plan that’s actually built for you — the higher
+                These symptoms don’t stay in the bedroom. They follow you to work, into your relationships, into
+                the mirror. And the longer they go unmanaged with a plan that’s actually built for you, the higher
                 the cost.
               </p>
             </div>
@@ -299,11 +296,11 @@ export default function HomePage() {
             </div>
             <div className="panel why">
               <h3>
-                Why nothing has worked so far — <em>and it’s not your fault</em>
+                Why nothing has worked so far, <em>and it’s not your fault</em>
               </h3>
               <ul>
                 <li>
-                  Generic menopause advice is written for the average woman. But your symptoms are a specific
+                  Generic advice is written for the average woman. But your symptoms are a specific
                   combination that no average addresses.
                 </li>
                 <li>
@@ -315,11 +312,11 @@ export default function HomePage() {
                   top four barriers women report.
                 </li>
                 <li>
-                  Apps track symptoms but don’t tell you what to actually <i>do</i> about them — let alone in what
+                  Apps track symptoms but don’t tell you what to actually <i>do</i> about them, let alone in what
                   order, or calibrated to your life.
                 </li>
                 <li>
-                  Supplement brands promise results without understanding your full picture — HRT status, health
+                  Supplement brands promise results without understanding your full picture: HRT status, health
                   conditions, diet, stress load.
                 </li>
               </ul>
@@ -330,16 +327,16 @@ export default function HomePage() {
         <section className="short frame turning">
           <img alt="" width="44" height="44" src="/favicon.svg" />
           <h2>
-            What you need isn’t more information. <em>It’s your protocol.</em>
+            What you need isn’t more information. <em>It’s a place to start.</em>
           </h2>
           <p>
-            Not a generic guide. Not a symptom tracker. A <strong>complete, evidence-based action plan</strong> built
-            from your specific answers — your symptoms, your stage, your body, your goals. Written as if a specialist
+            Not a generic guide. Not a symptom tracker. A <strong>clear, evidence-based plan</strong> built
+            from your specific answers: your symptoms, your stage, your body, your goals. Written as if a specialist
             sat down with you for two hours and designed it just for you.
           </p>
         </section>
 
-        <section className="frame two sample tint-3" id="protocol">
+        <section className="frame two sample tint-3" id="plan">
           <div className="samplebg">
             <Bloom />
             <div className="paper docmock">
@@ -351,9 +348,9 @@ export default function HomePage() {
                 BL-2026-00847
               </div>
               <h3>
-                Your Menopause <em>Protocol</em>
+                Your 6-Week <em>Plan</em>
               </h3>
-              <p className="docname">Prepared for Sarah, 48 — Late perimenopause</p>
+              <p className="docname">Prepared for Sarah, 48</p>
               <div className="docbars" aria-hidden="true">
                 {bars.map((h, i) => (
                   <i key={i} style={{ height: h + "%" }} />
@@ -363,7 +360,6 @@ export default function HomePage() {
                 <span>Late Perimenopause</span>
                 <span>2 yr symptoms</span>
                 <span>4 focus areas</span>
-                <span>6-week plan</span>
               </div>
               <div className="doclines" aria-hidden="true">
                 <i className="accent" />
@@ -377,26 +373,23 @@ export default function HomePage() {
             </div>
           </div>
           <div>
-            <div className="eyebrow">The solution</div>
+            <div className="eyebrow">Your personalized plan</div>
             <h2>
-              Your Personalized Menopause Management <em>Protocol</em>
+              Know exactly where to start <em>tomorrow morning.</em>
             </h2>
-            <p>
-              A 20+ page document, generated specifically from your intake, that tells you exactly what to do — for
-              your symptoms, your stage, your life.
-            </p>
+            <p>One priority. A manageable first week. A complete six-week plan when you’re ready.</p>
             <ul className="checklist">
               <li>
                 <Icon name="check" />
                 <span>
-                  Explains <i>what’s actually happening</i> in your body right now — in plain language
+                  Explains <i>what’s actually happening</i> in your body right now, in plain language
                 </span>
               </li>
               <li>
                 <Icon name="check" />A 6-week nutrition plan built around your diet, restrictions, and symptom triggers
               </li>
               <li>
-                <Icon name="check" />A sleep rescue protocol designed for your specific disruption pattern
+                <Icon name="check" />A sleep rescue plan designed for your specific disruption pattern
               </li>
               <li>
                 <Icon name="check" />A movement strategy calibrated to your activity level and hormonal state
@@ -409,13 +402,13 @@ export default function HomePage() {
               </li>
             </ul>
             <a className="main" href="/assessment">
-              Start my assessment <Icon name="arrow" />
+              Find my starting point <Icon name="arrow" />
             </a>
           </div>
         </section>
 
         <section className="section frame interests" id="inside">
-          <div className="eyebrow center">What’s inside your Protocol</div>
+          <div className="eyebrow center">What’s inside your plan</div>
           <h2>
             Six sections. <em>One clear plan.</em>
           </h2>
@@ -439,10 +432,10 @@ export default function HomePage() {
             <div>
               <div className="eyebrow">How it works</div>
               <h2>
-                From your answers to your plan — <em>in minutes</em>
+                From your answers to your plan, <em>in minutes</em>
               </h2>
               <a className="main" href="/assessment">
-                Start my assessment <Icon name="arrow" />
+                Find my starting point <Icon name="arrow" />
               </a>
             </div>
             <ol className="steps">
@@ -488,7 +481,7 @@ export default function HomePage() {
             <div className="pricing-copy">
               <div className="eyebrow">One-time · No subscription</div>
               <h2>
-                Your Personalized Menopause Management <em>Protocol</em>
+                Your Personalized <em style={{ whiteSpace: "nowrap" }}>6-Week Plan</em>
               </h2>
               <div className="amount">
                 <b className="price">
@@ -497,7 +490,7 @@ export default function HomePage() {
                 <span>One payment. Yours forever.</span>
               </div>
               <a className="main" href="/assessment">
-                Start my assessment — $27 <Icon name="arrow" />
+                Find my starting point <Icon name="arrow" />
               </a>
               <div className="trust">
                 <span>
@@ -536,9 +529,9 @@ export default function HomePage() {
           <h2>
             You’ve been managing this long enough. <em>It’s time for a plan.</em>
           </h2>
-          <p>Two minutes to answer. Ready in minutes. A Protocol built entirely around you — finally.</p>
+          <p>Two minutes to answer. Ready in minutes. A plan built entirely around you, finally.</p>
           <a className="main" href="/assessment">
-            Build my Protocol — $27 <Icon name="arrow" />
+            Find my starting point <Icon name="arrow" />
           </a>
         </section>
       </main>

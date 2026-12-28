@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, getAllPosts, getCategories } from "@/lib/blog";
 
-// The public pages, and only those. A buyer's pages (/protocol, /program, /extras), the
+// The public pages, and only those. A buyer's pages (/plan, /program, /extras), the
 // order and confirmation pages, the previews and the endpoints are private or steps in a
 // flow: they are never listed here, and robots.ts keeps crawlers out of them.
 // Dates come from the posts, never from the clock, so this file is built with the site.

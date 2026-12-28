@@ -157,9 +157,7 @@ hr{margin:24px 0;border:0;border-bottom:1px solid var(--line)}
   .frame{width:89%}
   .nav{height:70px}
   .navright{gap:12px}
-  .access{padding:9px 14px;font-size:.91rem}
-  .access .full{display:none}
-  .access .brief{display:inline}
+  .access{padding:9px 12px;font-size:.8rem}
   .eyebrow{font-size:.72rem;letter-spacing:.11em;gap:8px}
   .navnote{font-size:.66rem;letter-spacing:.09em;gap:6px}
   .navnote .sep,.navnote .extra{display:none}
@@ -176,9 +174,14 @@ hr{margin:24px 0;border:0;border-bottom:1px solid var(--line)}
   .bloom-foot{padding-top:41px}
 }
 @media(max-width:390px){
-  .brand{font-size:1.95rem;gap:5px}
+  .brand{font-size:1.8rem;gap:5px}
+  .access{padding:8px 10px;font-size:.78rem}
   .brand img{width:30px;height:30px}
   .navright{gap:7px}
-  .access{font-size:.86rem;padding:8px 11px}
+}
+/* No room for the whole label next to the logo */
+@media(max-width:359px){
+  .access .full{display:none}
+  .access .brief{display:inline}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

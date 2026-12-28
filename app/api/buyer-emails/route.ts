@@ -73,7 +73,7 @@ export async function GET(req: NextRequest) {
           name: order.name ?? undefined,
           ...(marketing
             ? {
-                footnoteHtml: `You are receiving this because you bought a Bloomia Protocol. <a href="${unsubscribeUrl}" style="color:#735563;">Unsubscribe from offers</a>`,
+                footnoteHtml: `You are receiving this because you bought a Bloomia plan. <a href="${unsubscribeUrl}" style="color:#735563;">Unsubscribe from offers</a>`,
                 headers: {
                   "List-Unsubscribe": `<${unsubscribeUrl}>`,
                   "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",

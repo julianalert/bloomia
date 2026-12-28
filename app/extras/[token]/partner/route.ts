@@ -12,7 +12,7 @@ const html = (body: string, status = 200) =>
 
 const notice = (title: string, text: string, status: number) =>
   html(
-    `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${title} — Bloomia</title></head>
+    `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${title} | Bloomia</title></head>
     <body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8eeeb;color:#371b2a;font-family:-apple-system,'Segoe UI',Arial,sans-serif;">
     <div style="max-width:460px;text-align:center;padding:40px 32px;"><h1 style="font-size:24px;margin:0 0 12px;">${title}</h1><p style="font-size:15px;line-height:1.6;color:#594450;margin:0;">${text}</p></div></body></html>`,
     status

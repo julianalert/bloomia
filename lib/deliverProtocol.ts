@@ -27,13 +27,13 @@ function emailHtml(name: string, protocolUrl: string, extras?: DeliveredExtras):
         </td></tr>
         <tr><td style="padding:36px 32px;">
           <p style="margin:0 0 16px; font-family:'DM Sans',-apple-system,'Segoe UI',Arial,sans-serif; font-size:16px; color:#371b2a;">${greeting}</p>
-          <h1 style="margin:0 0 16px; font-family:Newsreader,Georgia,'Times New Roman',serif; font-size:30px; font-weight:400; line-height:1.15; letter-spacing:-0.025em; color:#371b2a;">Your personalized Menopause Protocol is ready.</h1>
+          <h1 style="margin:0 0 16px; font-family:Newsreader,Georgia,'Times New Roman',serif; font-size:30px; font-weight:400; line-height:1.15; letter-spacing:-0.025em; color:#371b2a;">Your personalized plan is ready.</h1>
           <p style="margin:0 0 28px; font-family:'DM Sans',-apple-system,'Segoe UI',Arial,sans-serif; font-size:15px; line-height:1.7; color:#594450;">
-            We've built your 20+ page protocol from your assessment — what's happening in your body, your nutrition and sleep plans, a movement strategy, a supplement evidence guide, and a doctor's brief. It's all waiting for you online, ready to read, print, or take to your next appointment.
+            It is built from your assessment, and there is no need to read it all today. Start with what is happening in your body. Sleep, food, movement and your doctor's brief are there when you're ready.
           </p>
           <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px;">
             <tr><td style="border-radius:80px; background:#a51947;">
-              <a href="${protocolUrl}" style="display:inline-block; padding:16px 40px; font-family:'DM Sans',-apple-system,'Segoe UI',Arial,sans-serif; font-size:15px; font-weight:600; color:#ffffff; text-decoration:none; border-radius:80px;">View your Protocol →</a>
+              <a href="${protocolUrl}" style="display:inline-block; padding:16px 40px; font-family:'DM Sans',-apple-system,'Segoe UI',Arial,sans-serif; font-size:15px; font-weight:600; color:#ffffff; text-decoration:none; border-radius:80px;">View your plan →</a>
             </td></tr>
           </table>
 ${
@@ -50,7 +50,7 @@ ${
             <a href="${protocolUrl}" style="color:#a51947;">${protocolUrl}</a>
           </p>
           <p style="margin:0; font-family:'DM Sans',-apple-system,'Segoe UI',Arial,sans-serif; font-size:12px; line-height:1.6; color:#735563;">
-            Keep this link private — anyone with it can view your protocol. Bloomia provides evidence-informed lifestyle and wellness guidance and is not a substitute for medical advice.
+            Keep this link private: anyone with it can view your plan. Bloomia provides evidence-informed lifestyle and wellness guidance and is not a substitute for medical advice.
           </p>
         </td></tr>
       </table>
@@ -70,7 +70,7 @@ export async function deliverProtocol(
   const { error } = await resend.emails.send({
     from: FROM_ADDRESS,
     to: email,
-    subject: name ? `${name}, your Bloomia Protocol is ready` : "Your Bloomia Protocol is ready",
+    subject: name ? `${name}, your Bloomia plan is ready` : "Your Bloomia plan is ready",
     html: emailHtml(name ?? "", protocolUrl, extras),
   });
   if (error) throw new Error(`delivery email not sent: ${error.message}`);

@@ -38,8 +38,8 @@ const hrtContext: Record<string, string> = {
 
 const durationLabels: Record<string, string> = {
   lt6mo: "less than 6 months",
-  "6_12": "6–12 months",
-  "1_3yr": "1–3 years",
+  "6_12": "6 to 12 months",
+  "1_3yr": "1 to 3 years",
   "3plus": "3+ years",
 };
 
@@ -55,8 +55,8 @@ const dietLabels: Record<string, string> = {
 const activityLabels: Record<string, string> = {
   sed: "mostly sedentary",
   light: "light (occasional walks)",
-  mod: "moderate (2–3 times a week)",
-  active: "active (4–5 times a week)",
+  mod: "moderate (2 to 3 times a week)",
+  active: "active (4 to 5 times a week)",
   very: "very active (daily)",
 };
 
@@ -82,7 +82,7 @@ export function buildProtocolPrompt(data: IntakeData): string {
   const topSymptoms = symptoms.map((s) => symptomLabels[s] ?? s).join(", ");
 
   // The assessment asks which symptom disrupts her life the most. Older orders
-  // rated every symptom 1–3 instead and typed the worst one in their own words;
+  // rated every symptom 1 to 3 instead and typed the worst one in their own words;
   // both are read here.
   const worst = data.worst_symptom
     ? symptomLabels[data.worst_symptom] ?? data.worst_symptom
@@ -138,9 +138,9 @@ export function buildProtocolPrompt(data: IntakeData): string {
     .join("\n");
 
   return `
-You are a specialist menopause health writer creating a deeply personalized Menopause Management Protocol document for a real woman.
+You are a specialist menopause health writer creating a deeply personalized 6-week perimenopause and menopause plan for a real woman.
 
-The tone is warm, expert, and direct — like a brilliant friend who happens to be a menopause specialist. Every recommendation must reference her specific situation. Write to her directly as "you" in every section, the Doctor's Brief included: she is the reader, so never refer to her in the third person ("she", "her", "${data.name} should…"). Use her name (${data.name}) now and then, at most once in a section. Never write generic advice.
+The tone is warm, expert, and direct, like a brilliant friend who happens to be a menopause specialist. Every recommendation must reference her specific situation. Write to her directly as "you" in every section, the Doctor's Brief included: she is the reader, so never refer to her in the third person ("she", "her", "${data.name} should…"). Use her name (${data.name}) now and then, at most once in a section. Never write generic advice.
 
 ## About ${data.name}
 
@@ -151,73 +151,73 @@ ${safetyWarning}${stageNote}
 
 ## Supplements
 
-Do not recommend, name or dose any supplement, vitamin, mineral, herb or over-the-counter remedy anywhere in this document, including the daily schedule. The Protocol carries a fixed supplement evidence guide that is the same for every woman. Where a nutrient matters, name the foods that provide it. If she listed supplements or medicines she already takes, do not comment on them beyond telling her to review them with her doctor or pharmacist.
+Do not recommend, name or dose any supplement, vitamin, mineral, herb or over-the-counter remedy anywhere in this document, including the daily schedule. The plan carries a fixed supplement evidence guide that is the same for every woman. Where a nutrient matters, name the foods that provide it. If she listed supplements or medicines she already takes, do not comment on them beyond telling her to review them with her doctor or pharmacist.
 
 ## Your task
 
-Generate a complete, structured Menopause Management Protocol for ${data.name}.
+Generate a complete, structured 6-week plan for ${data.name}.
 
 Return ONLY a valid JSON object with no markdown, no backticks, no preamble, no explanation. Just the raw JSON.
 
 Every section below is shown to her as written: nothing is filled in around it, so each one must stand on its own and be about her.
 
-Write in American English (estrogen, fiber). Every string is plain text: no HTML and no markdown, except **bold** around at most one key phrase in a paragraph. Each "headline" is one short line of at most 12 words, shown under the section's title. Keep to the number of entries asked for in each list: the page is laid out for them.
+Write in American English (estrogen, fiber). Never use an em dash or an en dash: write a comma, a colon or two sentences, and "2 to 4" for a range. Call this document "your plan", never a protocol. Every string is plain text: no HTML and no markdown, except **bold** around at most one key phrase in a paragraph. Each "headline" is one short line of at most 12 words, shown under the section's title. Keep to the number of entries asked for in each list: the page is laid out for them.
 
 The JSON must follow this exact structure:
 
 {
   "cover": {
-    "stage": "string — e.g. 'Late Perimenopause'",
-    "duration": "string — e.g. '2 years'",
+    "stage": "string: e.g. 'Late Perimenopause'",
+    "duration": "string: e.g. '2 years'",
     "focus_areas": number,
-    "plan_weeks": number,
-    "fingerprint_scores": [array of 8 integers 1–10, in this order: hot_flashes, night_sweats, sleep, weight, mood_anxiety, brain_fog, fatigue, libido]
+    "plan_weeks": 6,
+    "fingerprint_scores": [array of 8 integers 1 to 10, in this order: hot_flashes, night_sweats, sleep, weight, mood_anxiety, brain_fog, fatigue, libido]
   },
   "whats_happening": {
-    "headline": "string — personalised to her stage and symptoms",
-    "summary": "string — 3–4 sentences explaining exactly what is happening hormonally for HER, referencing her specific symptom cluster",
-    "key_callout": "string — one powerful insight specific to her situation",
+    "headline": "string: personalised to her stage and symptoms",
+    "summary": "string: 3 to 4 sentences explaining exactly what is happening hormonally for HER, referencing her specific symptom cluster",
+    "key_callout": "string: one powerful insight specific to her situation",
     "mechanisms": [
-      exactly 4 entries, the ones that explain HER symptoms: { "number": "01", "title": "string", "body": "string — 2–3 sentences", "tag": "string — 1 to 3 words, e.g. 'Sleep + anxiety'" }
+      exactly 4 entries, the ones that explain HER symptoms: { "number": "01", "title": "string", "body": "string: 2 to 3 sentences", "tag": "string: 1 to 3 words, e.g. 'Sleep + anxiety'" }
     ]
   },
   "nutrition": {
     "headline": "string",
-    "profile_callout": "string — references her specific diet style, quality rating, and top challenges",
-    "key_insight": "string — the single highest-impact dietary change for HER symptoms, with concrete example and expected timeline",
+    "profile_callout": "string: references her specific diet style, quality rating, and top challenges",
+    "key_insight": "string: the single highest-impact dietary change for HER symptoms, with concrete example and expected timeline",
     "foods": [
-      exactly 6 entries, each a group of foods that fits her diet style: { "name": "string — the group, e.g. 'Magnesium-rich foods'", "why": "string — one sentence tied to her symptoms", "examples": ["4 or 5 foods"] }
+      exactly 6 entries, each a group of foods that fits her diet style: { "name": "string: the group, e.g. 'Magnesium-rich foods'", "why": "string: one sentence tied to her symptoms", "examples": ["4 or 5 foods"] }
     ],
-    "reduce_note": "string — what to reduce and why, personalised to her diet style"
+    "reduce_note": "string: what to reduce and why, personalised to her diet style"
   },
   "sleep": {
     "headline": "string",
-    "pattern_callout": "string — names her specific disruption pattern and its hormonal cause",
+    "pattern_callout": "string: names her specific disruption pattern and its hormonal cause",
     "steps": [
-      exactly 4 entries, in the order she should take them up: { "week_range": "string — e.g. 'Weeks 1–2 · Environment'", "title": "string", "body": "string — 3–4 sentences, specific and actionable" }
+      exactly 4 entries, in the order she should take them up, spread over weeks 1 to 6: { "week_range": "string: e.g. 'Weeks 1 to 2 · Environment'", "title": "string", "body": "string: 3 to 4 sentences, specific and actionable" }
     ]
   },
   "movement": {
     "headline": "string",
-    "reframe_callout": "string — personalised to her current activity level and what needs to change",
+    "reframe_callout": "string: personalised to her current activity level and what needs to change",
     "recommendations": [
-      exactly 4 entries: { "priority": "string — 'PRIORITY 01', 'PRIORITY 02'… or 'LIMIT THIS' for something to do less of", "title": "string", "body": "string — 2–3 sentences", "tag": "string — 1 to 4 words, e.g. '30–45 min sessions'" }
+      exactly 4 entries: { "priority": "string: 'PRIORITY 01', 'PRIORITY 02'… or 'LIMIT THIS' for something to do less of", "title": "string", "body": "string: 2 to 3 sentences", "tag": "string: 1 to 4 words, e.g. '30 to 45 min sessions'" }
     ]
   },
   "daily_rhythm": {
     "headline": "string",
-    "intro": "string — one sentence about why timing matters for her hormonal pattern",
+    "intro": "string: one sentence about why timing matters for her hormonal pattern",
     "schedule": [
-      8 to 10 entries from waking to bedtime, consistent with the sections above: { "time": "string — 24-hour, e.g. '06:30'", "title": "string", "desc": "string — 1–2 sentences, specific and actionable" }
+      8 to 10 entries from waking to bedtime, consistent with the sections above: { "time": "string: 24-hour, e.g. '06:30'", "title": "string", "desc": "string: 1 to 2 sentences, specific and actionable" }
     ]
   },
   "doctors_brief": {
-    "intro": "string — one or two sentences, empowering, references her experience if she mentioned dismissal",
+    "intro": "string: one or two sentences, empowering, references her experience if she mentioned dismissal",
     "symptoms_to_discuss": ["3 to 6 entries: HER symptoms only, each with what she reported about severity and duration"],
-    "hrt_questions": ["3 or 4 questions about HRT that fit her HRT status — an empty array if she has a history of breast cancer"],
+    "hrt_questions": ["3 or 4 questions about HRT that fit her HRT status, or an empty array if she has a history of breast cancer"],
     "non_hormonal_options": ["2 to 4 specific non-hormonal treatments to ask about, relevant to her symptoms. Never a hormone in any form: no estrogen (vaginal or local estrogen included), DHEA or prasterone, testosterone, progesterone or tibolone"],
     "tests_to_request": ["3 to 5 specific blood tests and scans, each with a few words on why"],
-    "closing_note": "string — one sentence of encouragement"
+    "closing_note": "string: one sentence of encouragement"
   }
 }
 `.trim();

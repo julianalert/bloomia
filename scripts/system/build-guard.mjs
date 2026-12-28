@@ -71,7 +71,7 @@ const PROTECTED = [
   'lib/buyerSequence.ts',
   'lib/buyerEmail.ts',
   // The buyer's private pages
-  'app/protocol/',
+  'app/plan/',
   'app/program/',
   'app/extras/',
   // The database, the scripts (this one included), the social pipeline

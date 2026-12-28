@@ -48,7 +48,7 @@ export function renderPartnerPage(intake: IntakeData, firstName: string): string
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
-<title>For the person who lives with ${name} — Bloomia</title>
+<title>For the person who lives with ${name} | Bloomia</title>
 <style>
   @font-face{font-family:DM;src:url('/type/body.woff2') format('woff2');font-weight:100 1000;font-display:swap}
   @font-face{font-family:News;src:url('/type/editorial.woff2') format('woff2');font-weight:200 800;font-display:swap}

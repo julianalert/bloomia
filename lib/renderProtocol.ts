@@ -26,10 +26,24 @@ const escapeHtml = (value: unknown): string =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+/**
+ * The brand uses no long dash and calls this her plan, never a protocol. The model sometimes
+ * slips, and plans already stored were written before that: both are put right when shown.
+ */
+const houseStyle = (value: string): string =>
+  value
+    .trim()
+    .replace(/^[—–]\s*|\s*[—–]$/g, "")
+    .replace(/(\d[^\s—–]{0,2})(?:\s*–\s*|—)(?=\d)/g, "$1 to ") // "1–2 weeks", "2am–4am"
+    .replace(/\s*—\s*|\s+–\s+/g, ", ")
+    .replace(/–/g, "-")
+    .replace(/\bprotocol(s?)\b/g, "plan$1")
+    .replace(/\bProtocol(s?)\b/g, "Plan$1");
+
 /** A string from the plan, escaped. The model's **bold** is the one piece of formatting kept. */
 const text = (value: unknown): string =>
   typeof value === "string" || typeof value === "number"
-    ? escapeHtml(String(value).trim()).replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>")
+    ? escapeHtml(houseStyle(String(value))).replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>")
     : "";
 
 /** A list from the plan: its entries that are objects, or nothing. */
@@ -113,7 +127,7 @@ ${lines(f.examples).map((e) => `          <span class="food-tag">${e}</span>`).j
       </div>`
     );
   return page([
-    header("🥗", "amber", "Protocol 01 · Nutrition", "Eating for Your Hormones", text(s.headline)),
+    header("🥗", "amber", "Part 01 · Nutrition", "Eating for Your Hormones", text(s.headline)),
     callout("amber", "Your Nutrition Profile", text(s.profile_callout)),
     cards.length ? `    <div class="nutrient-grid">\n${cards.join("\n")}\n    </div>` : "",
     callout("sage", "The one swap that matters most for you", text(s.key_insight)),
@@ -139,7 +153,7 @@ function sleep(protocol: ProtocolData): string {
       </div>`
     );
   return page([
-    header("🌙", "plum", "Protocol 02 · Sleep", "Sleep Rescue Protocol", text(s.headline)),
+    header("🌙", "plum", "Part 02 · Sleep", "Sleep Rescue Plan", text(s.headline)),
     callout("plum", "Your sleep pattern", text(s.pattern_callout)),
     steps.length ? `    <div class="timeline">\n${steps.join("\n")}\n    </div>` : "",
   ]);
@@ -162,7 +176,7 @@ function movement(protocol: ProtocolData): string {
       </div>`;
     });
   return page([
-    header("🏃‍♀️", "sage", "Protocol 03 · Movement", "Movement Strategy", text(s.headline)),
+    header("🏃‍♀️", "sage", "Part 03 · Movement", "Movement Strategy", text(s.headline)),
     callout("sage", "What needs to change for you", text(s.reframe_callout)),
     cards.length ? `    <div class="protocol-grid">\n${cards.join("\n")}\n    </div>` : "",
   ]);
@@ -184,7 +198,7 @@ function dailyRhythm(protocol: ProtocolData): string {
     );
   if (!rows.length) return "";
   return page([
-    header("🕐", "amber", "Protocol 05 · Daily Structure", "Your Symptom-Optimised Day", text(s.headline)),
+    header("🕐", "amber", "Part 05 · Daily Structure", "Your Symptom-Optimised Day", text(s.headline)),
     paragraph(text(s.intro)),
     `    <div class="rhythm-list">\n${rows.join("\n")}\n    </div>`,
   ]);
@@ -220,16 +234,16 @@ ${entries.map((e) => `          <li>${e}</li>`).join("\n")}
 
   const who = [text(intake.name), intake.age ? text(intake.age) : ""].filter(Boolean).join(", ");
   const stage = text(protocol.cover?.stage);
-  const summary = ["Patient Summary", [who, stage].filter(Boolean).join(" — ")].filter(Boolean).join(": ");
+  const summary = ["Patient Summary", [who, stage].filter(Boolean).join(" · ")].filter(Boolean).join(": ");
 
   return page([
     header(
       "🩺",
       "plum",
-      "Protocol 06 · Advocacy",
+      "Part 06 · Advocacy",
       "Your Doctor's Brief",
       text(s.intro) ||
-        "Take this to your next appointment — your symptoms summarised, your options laid out, your questions ready"
+        "Take this to your next appointment: your symptoms summarized, your options laid out, your questions ready"
     ),
     blocks.length
       ? `    <div class="doc-brief">
@@ -241,7 +255,7 @@ ${blocks.join("\n\n")}
     callout(
       "sage",
       "Remember",
-      `You are allowed to ask for a referral to a <strong>menopause specialist</strong> (not just your GP). In many countries, dedicated menopause clinics exist — a specialist visit is often the fastest path to the right treatment. You don't have to accept "this is just menopause" as the end of the conversation.`
+      `You are allowed to ask for a referral to a <strong>menopause specialist</strong> (not just your GP). In many countries, dedicated menopause clinics exist, and a specialist visit is often the fastest path to the right treatment. You don't have to accept "this is just menopause" as the end of the conversation.`
     ),
     paragraph(text(s.closing_note)),
   ]);
@@ -283,7 +297,7 @@ function coverMeta(protocol: ProtocolData): string {
     cell(text(cover.stage), "Stage"),
     cell(text(cover.duration), "Duration"),
     cell(areas ? String(areas) : "", "Focus areas"),
-    cell(weeks ? `${weeks} wk` : "", "Protocol span"),
+    cell(weeks ? `${weeks} wk` : "", "Plan length"),
   ]
     .filter(Boolean)
     .join("\n        ");
@@ -306,7 +320,7 @@ function documentId(order: ProtocolOrder): string {
 function contents(protocol: ProtocolData, present: Record<string, boolean>): string {
   const weeks = Number(protocol.cover?.plan_weeks) || 0;
   const entries: [string, string, boolean][] = [
-    ["01", "Nutrition Protocol", present.nutrition],
+    ["01", "Nutrition Plan", present.nutrition],
     ["02", "Sleep Rescue Plan", present.sleep],
     ["03", "Movement Strategy", present.movement],
     ["04", "Supplement Evidence Guide", true],
@@ -316,7 +330,7 @@ function contents(protocol: ProtocolData, present: Record<string, boolean>): str
   return `    <!-- Table of Contents -->
     <div class="sec-header" style="margin-top: 36px;">
       <div class="sec-meta">
-        <p class="sec-eyebrow">What's inside your protocol</p>
+        <p class="sec-eyebrow">What's inside your plan</p>
         <h2>Your ${weeks ? `${weeks}-Week ` : ""}Roadmap</h2>
       </div>
     </div>
@@ -396,7 +410,7 @@ export function fillProtocolTemplate(
   const present = Object.fromEntries(Object.entries(sections).map(([key, html]) => [key, Boolean(html)]));
 
   let html = template;
-  html = fill(html, "title", `${name ? `${name}'s ` : "Your "}Personalized Menopause Management Protocol`);
+  html = fill(html, "title", `${name ? `${name}'s ` : "Your "}Personalized 6-Week Plan`);
   html = fill(html, "document_id", documentId(order));
   html = fill(
     html,
@@ -419,7 +433,7 @@ export function loadProtocolTemplate(): string {
 
 /**
  * Render the full hosted protocol page for a given order, live from the
- * stored protocol data. Used by the /protocol/[token] route.
+ * stored protocol data. Used by the /plan/[token] route.
  */
 export function renderProtocolPage(intake: IntakeData, protocol: ProtocolData, order: ProtocolOrder = {}): string {
   return fillProtocolTemplate(loadProtocolTemplate(), intake, protocol, order);

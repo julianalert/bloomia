@@ -29,7 +29,7 @@ import "./order.css";
 const SAVED_KEY = "bloomia_quiz";
 
 const LIST_PRICE = "$97";
-const DISCOUNT = "−$70";
+const DISCOUNT = "-$70";
 
 /** "a", "a and b", "a, b and c" */
 function joinList(items: string[]): string {
@@ -219,7 +219,7 @@ function summaryRows(data: IntakeData, name: string): SummaryRow[] {
   const worst = worstOf(data);
   const others = (data.symptoms ?? []).filter((s) => s !== worst);
   const rows: SummaryRow[] = [
-    { key: "Disrupts you most", value: labelOf("worst_symptom", worst) },
+    { key: "Your one priority", value: labelOf("worst_symptom", worst) },
     { key: worst ? "Also dealing with" : "Dealing with", tags: labelsOf("symptoms", others) },
     { key: "For how long", value: labelOf("duration", data.duration) },
     { key: "Your periods", value: labelOf("stage", data.stage) },
@@ -405,7 +405,7 @@ export default function OrderPage() {
   const worst = worstOf(data);
   const inside = insideItems(data);
   const summary = summaryRows(data, name);
-  const planName = name ? `${name}’s Menopause Protocol` : "Your Menopause Protocol";
+  const planName = name ? `${name}’s 6-Week Plan` : "Your 6-Week Plan";
   const duration = DURATION_PHRASES[data.duration ?? ""];
   const otherCount = (data.symptoms ?? []).filter((s) => s !== worst).length;
   const total = dollars(PROTOCOL.cents + addons.reduce((sum, id) => sum + ADDONS[id].cents, 0));
@@ -437,7 +437,7 @@ export default function OrderPage() {
           <li className="line" aria-hidden="true" />
           <li>
             <span className="dot">3</span>
-            Get your Protocol
+            Get your plan
           </li>
         </ol>
       </div>
@@ -468,7 +468,7 @@ export default function OrderPage() {
                 </>
               ) : (
                 <h1>
-                  {name ? `${name}, your` : "Your"} Protocol is <em>one step away.</em>
+                  {name ? `${name}, your` : "Your"} plan is <em>one step away.</em>
                 </h1>
               )}
             </div>
@@ -487,7 +487,7 @@ export default function OrderPage() {
 
             <section className="panel card sec-inside">
               <header className="card-head">
-                <h2>{read ? "The plan built around your answers" : "What’s inside your Protocol"}</h2>
+                <h2>{read ? "The plan built around your answers" : "What’s inside your plan"}</h2>
               </header>
               <ol className="inside-list">
                 {inside.map((item, i) => (
@@ -565,7 +565,7 @@ export default function OrderPage() {
 
               <div className="order-box-body">
                 <div className="order-line">
-                  <span>Personalized Menopause Protocol</span>
+                  <span>Personalized 6-Week Plan</span>
                   <span>{LIST_PRICE}.00</span>
                 </div>
                 <div className="order-line">
@@ -618,8 +618,8 @@ export default function OrderPage() {
 
                 {paid && (
                   <p className="notice" role="status">
-                    This order is already paid. The link to your Protocol is in your inbox, in the email “your Bloomia
-                    Protocol is ready”. Can’t find it? Write to hello@getbloomia.com.
+                    This order is already paid. The link to your plan is in your inbox, in the email that says it is
+                    ready. Can’t find it? Write to hello@getbloomia.com.
                   </p>
                 )}
                 {error && (
@@ -643,7 +643,7 @@ export default function OrderPage() {
                     </>
                   ) : (
                     <>
-                      Get my Protocol <Icon name="arrow" />
+                      Get my plan <Icon name="arrow" />
                     </>
                   )}
                 </button>
@@ -659,7 +659,7 @@ export default function OrderPage() {
                   </li>
                   <li>
                     <Icon name="ban" />
-                    No subscription — ever
+                    No subscription, ever
                   </li>
                   <li>
                     <Icon name="shield" />
@@ -669,7 +669,7 @@ export default function OrderPage() {
 
                 <div className="urgency-bar">
                   <span className="urgency-dot" />
-                  <span>Launch price — ends soon. Normally {LIST_PRICE}.</span>
+                  <span>Launch price, ends soon. Normally {LIST_PRICE}.</span>
                 </div>
 
                 <div className="order-guarantee">
@@ -677,7 +677,7 @@ export default function OrderPage() {
                   <div>
                     <div className="og-title">30-day money-back guarantee</div>
                     <div className="og-desc">
-                      If the Protocol doesn&apos;t help, email us within 30 days for a full refund. No questions asked.
+                      If the plan doesn&apos;t help, email us within 30 days for a full refund. No questions asked.
                     </div>
                   </div>
                 </div>
@@ -720,7 +720,7 @@ export default function OrderPage() {
           disabled={loading || paid}
           tabIndex={mainCtaVisible ? -1 : undefined}
         >
-          {loading ? "Redirecting…" : error ? "Try again" : "Get my Protocol"} {!loading && <Icon name="arrow" />}
+          {loading ? "Redirecting…" : error ? "Try again" : "Get my plan"} {!loading && <Icon name="arrow" />}
         </button>
       </div>
     </>

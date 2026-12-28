@@ -34,20 +34,20 @@ export const sampleProtocol: ProtocolData = {
   whats_happening: {
     headline: "Your symptoms, decoded",
     summary:
-      "Amara, you're in late perimenopause, and the cluster you're describing — night sweats, 3am wake-ups, stubborn belly weight, and a new layer of anxiety — is a classic cortisol–estrogen cascade. As estrogen and progesterone decline, your nervous system loses two of its key stabilisers, which is why your sleep fractures first and everything else amplifies from there. This is physiological, not a personal failing — and crucially, it's interruptible.",
+      "Amara, you're in late perimenopause, and the cluster you're describing, night sweats, 3am wake-ups, stubborn belly weight, and a new layer of anxiety, is a classic cortisol–estrogen cascade. As estrogen and progesterone decline, your nervous system loses two of its key stabilisers, which is why your sleep fractures first and everything else amplifies from there. This is physiological, not a personal failing, and crucially, it's interruptible.",
     key_callout:
-      "Your 3am waking is progesterone-driven fragmentation, not insomnia — which means the fix is different from generic sleep advice.",
+      "Your 3am waking is progesterone-driven fragmentation, not insomnia, which means the fix is different from generic sleep advice.",
     mechanisms: [
       { number: "01", title: "The Cortisol–Estrogen Loop", body: "Falling estrogen makes your brain's thermostat hypersensitive, triggering night sweats and a stress response.", tag: "Primary driver" },
       { number: "02", title: "Progesterone Depletion", body: "Progesterone calms the brain via GABA receptors. Its decline explains your anxiety and broken sleep at once.", tag: "Sleep + anxiety" },
       { number: "03", title: "Insulin Resistance Shift", body: "Lower estrogen changes how your cells handle carbs, driving energy crashes and abdominal fat storage.", tag: "Weight related" },
-      { number: "04", title: "Serotonin Fluctuation", body: "Estrogen supports serotonin, so mood instability here is physiological — and highly addressable.", tag: "Mood + fog" },
+      { number: "04", title: "Serotonin Fluctuation", body: "Estrogen supports serotonin, so mood instability here is physiological, and highly addressable.", tag: "Mood + fog" },
     ],
   },
   nutrition: {
     headline: "Eating for your hormones",
     profile_callout:
-      "You eat a Mediterranean-style diet and rate its quality 3/5, with high stress and afternoon energy dips. This protocol builds on what you already do rather than replacing it.",
+      "You eat a Mediterranean-style diet and rate its quality 3/5, with high stress and afternoon energy dips. This plan builds on what you already do rather than replacing it.",
     key_insight:
       "Your single highest-impact change is protein distribution: aim for 25–30g protein at each meal instead of loading it at dinner. This stabilises blood sugar, blunts the 4pm cortisol spike, and tends to reduce night-sweat frequency within 4–6 weeks.",
     foods: [
@@ -55,12 +55,12 @@ export const sampleProtocol: ProtocolData = {
       { name: "Magnesium-rich foods", why: "Calms the nervous system for deeper sleep.", examples: ["Dark chocolate", "Almonds", "Spinach", "Avocado", "Black beans"] },
     ],
     reduce_note:
-      "Reduce (don't eliminate) alcohol and after-1pm caffeine — both are common night-sweat triggers. Halving them is sustainable and nearly as effective as cutting them out.",
+      "Reduce (don't eliminate) alcohol and after-1pm caffeine, both are common night-sweat triggers. Halving them is sustainable and nearly as effective as cutting them out.",
   },
   sleep: {
-    headline: "Sleep rescue protocol",
+    headline: "Sleep rescue plan",
     pattern_callout:
-      "You fall asleep fine but wake 3–4 times between 2am and 5am, mostly from night sweats — progesterone-driven fragmentation, not delayed-onset insomnia. The approach is correspondingly different.",
+      "You fall asleep fine but wake 3–4 times between 2am and 5am, mostly from night sweats, progesterone-driven fragmentation, not delayed-onset insomnia. The approach is correspondingly different.",
     steps: [
       { week_range: "Weeks 1–2", title: "Cool your sleep architecture", body: "Drop the bedroom to 16–18°C, switch to moisture-wicking bedding, and keep a fan on your side." },
       { week_range: "Weeks 2–4", title: "When you wake at 3am", body: "No phone. Cold cloth on wrists, then cognitive shuffling to interrupt rumination. Most women resettle in 15–20 minutes." },
@@ -85,11 +85,11 @@ export const sampleProtocol: ProtocolData = {
   },
   doctors_brief: {
     intro:
-      "You don't have to accept being dismissed. Bring this to your next appointment — your symptoms are summarised, your options laid out, your questions ready.",
+      "You don't have to accept being dismissed. Bring this to your next appointment, your symptoms are summarised, your options laid out, your questions ready.",
     symptoms_to_discuss: ["Severe night sweats waking 3–4× nightly", "Two years of fragmented sleep", "Unresponsive abdominal weight gain"],
     hrt_questions: ["Am I a candidate for transdermal HRT?", "Could low-dose progesterone help my sleep?"],
     non_hormonal_options: ["Fezolinetant (Veozah)", "Low-dose SSRI if anxiety escalates"],
     tests_to_request: ["FSH + LH", "Full thyroid panel", "Fasting insulin + HbA1c", "Vitamin D"],
-    closing_note: "You deserve a plan built around you — and now you have one.",
+    closing_note: "You deserve a plan built around you, and now you have one.",
   },
 };

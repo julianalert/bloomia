@@ -35,7 +35,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const post = getPost(params.slug);
   if (!post) return {};
-  const title = `${post.seoTitle ?? post.title} — ${SITE_NAME}`;
+  const title = `${post.seoTitle ?? post.title} | ${SITE_NAME}`;
   const url = `${SITE_URL}/blog/${post.slug}`;
   const image = post.hero?.src
     ? { url: `${SITE_URL}${post.hero.src}`, width: IMAGE_WIDTH, height: IMAGE_HEIGHT, alt: post.hero.alt }

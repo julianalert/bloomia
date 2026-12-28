@@ -8,9 +8,9 @@ import "./privacy.css";
 // Change one, change the other.
 
 export const metadata: Metadata = {
-  title: "Privacy policy — Bloomia",
+  title: "Privacy policy | Bloomia",
   description:
-    "What Bloomia collects to write your Protocol, who helps us process it, what our advertising tag tells Meta, and how to have your data deleted.",
+    "What Bloomia collects to write your plan, who helps us process it, what our advertising tag tells Meta, and how to have your data deleted.",
 };
 
 const CONTACT = "hello@getbloomia.com";
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           <p className="muted">Last updated: December 27, 2026</p>
 
           <p>
-            Bloomia writes a personalized menopause management Protocol from the answers you give in our
+            Bloomia writes a personalized perimenopause and menopause plan from the answers you give in our
             assessment. Those answers are about your health, so this page says plainly what we collect, who
             sees it and how to have it deleted. Questions: <Mail />.
           </p>
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
               payment. We never see or store your card number.
             </li>
             <li>
-              <strong>Your Protocol,</strong> once it is written.
+              <strong>Your plan,</strong> once it is written.
             </li>
             <li>
               <strong>How the assessment is used:</strong> which screens were seen and completed, the options
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
 
           <h2>What we use it for</h2>
           <ul>
-            <li>To write your Protocol and send it to you.</li>
+            <li>To write your plan and send it to you.</li>
             <li>To take your payment and answer you if you write to us.</li>
             <li>
               To email you about your assessment if you complete it without ordering: a short series of
@@ -75,10 +75,10 @@ export default function PrivacyPage() {
           <ul>
             <li>
               <strong>Supabase</strong> stores our database: your answers, your name and email, your order and
-              your Protocol.
+              your plan.
             </li>
             <li>
-              <strong>Anthropic</strong> provides the AI model that drafts your Protocol. It receives your
+              <strong>Anthropic</strong> provides the AI model that drafts your plan. It receives your
               answers, your first name and your age. It does not receive your email address.
             </li>
             <li>
@@ -131,22 +131,22 @@ export default function PrivacyPage() {
           </ul>
           <p>We set no other advertising or analytics cookies.</p>
 
-          <h2>Your Protocol&rsquo;s link</h2>
+          <h2>Your plan&rsquo;s link</h2>
           <p>
-            Your Protocol is on a private page whose address we email to you. Anyone who has that address can
+            Your plan is on a private page whose address we email to you. Anyone who has that address can
             read it, so keep it to yourself.
           </p>
 
           <h2>How long we keep it</h2>
           <p>
-            We keep your answers and your Protocol so that your link keeps working, until you ask us to
+            We keep your answers and your plan so that your link keeps working, until you ask us to
             delete them.
           </p>
 
           <h2>Your choices</h2>
           <p>
             Write to <Mail /> from the address you gave us, and we will send you a copy of what we hold about
-            you, correct it, or delete it: your answers, your Protocol, your name and your email. Stripe keeps
+            you, correct it, or delete it: your answers, your plan, your name and your email. Stripe keeps
             payment records for as long as the law requires.
           </p>
 
