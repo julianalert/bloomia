@@ -94,7 +94,7 @@ In perimenopause, periods can become lighter or heavier, shorter or longer, or s
 
 ### Mood
 
-You may feel more irritable, anxious or low in these years, and that is tiring in itself. They also feed into sleep, and poor sleep feeds back into mood. The [NHS notes](https://www.nhs.uk/conditions/menopause/symptoms/) that mood and memory symptoms may feel worse when you are sleeping badly and feel very tired.
+You may feel more irritable, anxious or low in these years, and that is tiring in itself. If a short fuse is part of it, our post on [perimenopause rage](/blog/perimenopause-rage) looks at what is known about anger at this stage. They also feed into sleep, and poor sleep feeds back into mood. The [NHS notes](https://www.nhs.uk/conditions/menopause/symptoms/) that mood and memory symptoms may feel worse when you are sleeping badly and feel very tired.
 
 ### Everything else in your life
 
