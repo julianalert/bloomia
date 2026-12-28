@@ -146,8 +146,6 @@ const includes = [
   "30-day money-back guarantee",
 ];
 
-const bars = [72, 88, 64, 56, 80, 44, 36, 28, 60, 48, 70, 32];
-
 function Flourish() {
   return (
     <svg aria-hidden="true" viewBox="0 0 174 15" fill="none">
@@ -351,15 +349,14 @@ export default function HomePage() {
                 Your 6-Week <em>Plan</em>
               </h3>
               <p className="docname">Prepared for Sarah, 48</p>
-              <div className="docbars" aria-hidden="true">
-                {bars.map((h, i) => (
-                  <i key={i} style={{ height: h + "%" }} />
-                ))}
-              </div>
+              <p className="docpriority">
+                <span>Your one priority</span>
+                Waking at 3am
+              </p>
               <div className="docpills">
-                <span>Late Perimenopause</span>
-                <span>2 yr symptoms</span>
-                <span>4 focus areas</span>
+                <span>Irritability</span>
+                <span>Brain fog</span>
+                <span>Night sweats</span>
               </div>
               <div className="doclines" aria-hidden="true">
                 <i className="accent" />

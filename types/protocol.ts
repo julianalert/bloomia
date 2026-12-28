@@ -4,7 +4,8 @@ export interface ProtocolData {
     duration: string;
     focus_areas: number;
     plan_weeks: number;
-    fingerprint_scores: number[]; // 8 values 1–10
+    /** No longer generated or shown: the model made these scores up. Older orders still carry them. */
+    fingerprint_scores?: number[];
   };
   whats_happening: {
     headline: string;

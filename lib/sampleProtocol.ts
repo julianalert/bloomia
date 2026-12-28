@@ -9,6 +9,7 @@ export const sampleIntake: IntakeData = {
   age: 47,
   stage: "peri_late",
   symptoms: ["night_sweats", "sleep", "weight", "anxiety", "brain_fog", "fatigue"],
+  worst_symptom: "sleep",
   severity: { hf: 3, sl: 3, mo: 2, wt: 2, fa: 2, bf: 2 },
   duration: "1_3yr",
   hrt: "none",
@@ -29,7 +30,6 @@ export const sampleProtocol: ProtocolData = {
     duration: "2 years",
     focus_areas: 4,
     plan_weeks: 6,
-    fingerprint_scores: [7, 9, 8, 6, 5, 6, 7, 3],
   },
   whats_happening: {
     headline: "Your symptoms, decoded",

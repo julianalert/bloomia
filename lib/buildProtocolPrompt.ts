@@ -170,8 +170,7 @@ The JSON must follow this exact structure:
     "stage": "string: e.g. 'Late Perimenopause'",
     "duration": "string: e.g. '2 years'",
     "focus_areas": number,
-    "plan_weeks": 6,
-    "fingerprint_scores": [array of 8 integers 1 to 10, in this order: hot_flashes, night_sweats, sleep, weight, mood_anxiety, brain_fog, fatigue, libido]
+    "plan_weeks": 6
   },
   "whats_happening": {
     "headline": "string: personalised to her stage and symptoms",

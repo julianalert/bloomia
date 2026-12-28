@@ -46,7 +46,7 @@ export function missingParts(protocol: ProtocolData): string[] {
   const listed = (v: unknown) => Array.isArray(v) && v.length > 0;
   const p = (protocol ?? {}) as Partial<ProtocolData>;
   const checks: [string, boolean][] = [
-    ["cover", Boolean(p.cover) && filled(p.cover?.stage) && listed(p.cover?.fingerprint_scores)],
+    ["cover", Boolean(p.cover) && filled(p.cover?.stage)],
     ["whats_happening", filled(p.whats_happening?.summary) && listed(p.whats_happening?.mechanisms)],
     ["nutrition", filled(p.nutrition?.key_insight) && listed(p.nutrition?.foods)],
     ["sleep", filled(p.sleep?.pattern_callout) && listed(p.sleep?.steps)],

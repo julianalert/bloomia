@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { IntakeData } from "@/types/intake";
 import { ProtocolData } from "@/types/protocol";
+import { SYMPTOMS, priorityLabel } from "./quiz";
 
 // Turns a buyer's generated plan into her hosted Protocol page.
 //
@@ -263,28 +264,36 @@ ${blocks.join("\n\n")}
 
 // ── The cover ──
 
-const FP_LABELS = ["Hot flashes", "Night sweats", "Sleep", "Weight", "Anxiety", "Brain fog", "Fatigue", "Libido"];
-const FP_COLORS = [
-  "rgba(228,150,128,0.95)",
-  "rgba(228,150,128,0.95)",
-  "rgba(228,150,128,0.9)",
-  "rgba(246,172,120,0.8)",
-  "rgba(176,209,173,0.75)",
-  "rgba(176,209,173,0.65)",
-  "rgba(207,188,240,0.6)",
-  "rgba(207,188,240,0.5)",
-];
-
-function fingerprint(protocol: ProtocolData): string {
-  const scores = Array.isArray(protocol.cover?.fingerprint_scores) ? protocol.cover.fingerprint_scores : [];
-  return FP_LABELS.map((label, i) => {
-    const score = Math.max(0, Math.min(10, Number(scores[i]) || 0));
-    const heightPx = Math.max(score, 1) * 9; // 9–90px
-    return `<div class="fp-bar-wrap">
-          <div class="fp-bar" style="height:${heightPx}px; background: ${FP_COLORS[i]};"></div>
-          <div class="fp-label">${label}</div>
-        </div>`;
-  }).join("\n        ");
+/**
+ * Her own answers, never the model's: the symptom she called hardest to live with, then the
+ * others she picked, in her order. The assessment does not ask how strong each one is, so
+ * nothing here is scored. Left out when the order holds no symptom we know.
+ */
+function toldUs(intake: IntakeData): string {
+  const priority = priorityLabel(intake);
+  const others = (intake.symptoms ?? [])
+    .map((v) => SYMPTOMS.find((s) => s.v === v))
+    .map((s) => s && (s.short ?? s.l))
+    .filter((label): label is string => Boolean(label) && label !== priority);
+  if (!priority && !others.length) return "";
+  return `<div class="told">
+${
+  priority
+    ? `        <div class="told-priority">
+          <p class="told-label">Your one priority</p>
+          <strong>${escapeHtml(priority)}</strong>
+        </div>`
+    : ""
+}
+${
+  others.length
+    ? `        <p class="told-label">${priority ? "You also told us about" : "You told us about"}</p>
+        <ul class="told-list">
+${others.map((label) => `          <li>${escapeHtml(label)}</li>`).join("\n")}
+        </ul>`
+    : ""
+}
+      </div>`;
 }
 
 function coverMeta(protocol: ProtocolData): string {
@@ -417,7 +426,7 @@ export function fillProtocolTemplate(
     "cover_name",
     name ? `Prepared for ${[name, intake.age ? text(intake.age) : ""].filter(Boolean).join(", ")}` : ""
   );
-  html = fill(html, "fingerprint", fingerprint(protocol));
+  html = fill(html, "told_us", toldUs(intake));
   html = fill(html, "cover_meta", coverMeta(protocol));
   html = fill(html, "whats_happening", whatsHappening(protocol, contents(protocol, present)));
   for (const [key, section] of Object.entries(sections)) html = fill(html, key, section);
