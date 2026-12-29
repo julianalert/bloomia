@@ -47,8 +47,9 @@
     "volume": 12100,
     "kd": 2,
     "brief": "The answer first: for most women over 45 the diagnosis is made from symptoms and periods, not from a test, and the guidelines say why (hormone levels swing day to day). When a doctor does order tests and what each one looks for, what at-home kits measure and their limits, and what to bring to the appointment instead. Cite the guidelines by name.",
-    "status": "planned",
-    "format": "question"
+    "status": "published",
+    "format": "question",
+    "publishedOn": "2026-12-29"
   },
   {
     "order": 4,

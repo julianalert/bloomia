@@ -135,7 +135,7 @@ If you would like to see your own symptoms laid out in one place before an appoi
 
 What helps depends on what is behind the tiredness, which is why the first visit is often about finding out. Questions you can bring:
 
-- **Could this be my iron, my thyroid or my blood sugar?** Ask which blood tests make sense for you, and what each one checks.
+- **Could this be my iron, my thyroid or my blood sugar?** Ask which blood tests make sense for you, and what each one checks. A hormone test usually cannot show perimenopause itself, as our post on [whether there is a test for perimenopause](/blog/perimenopause-test) explains.
 - **Could I have sleep apnea?** Mention it if anyone has told you that you snore, gasp or stop breathing in your sleep.
 - **What can be done about my night sweats?** The NHS describes hormone therapy as one way to manage menopause symptoms, and names non-hormonal options for hot flashes and night sweats, including cognitive behavioral therapy (CBT) and some other prescription medicines. The [NHS treatment page](https://www.nhs.uk/conditions/menopause/treatment/) explains what each involves. Which, if any, suits you is a conversation with your clinician, who knows your history.
 - **Are my periods part of this?** Tell your doctor how heavy and how long they are, and ask whether you need a blood test for iron.

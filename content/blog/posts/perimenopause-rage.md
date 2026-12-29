@@ -132,7 +132,7 @@ If you would like to see your own symptoms laid out in one place before an appoi
 
 A good first visit is about finding out what is behind the anger. Questions you can bring:
 
-- **Could this be part of perimenopause?** Bring your mood and cycle notes, and describe how often it happens and how strong it is.
+- **Could this be part of perimenopause?** Bring your mood and cycle notes, and describe how often it happens and how strong it is. Notes like these usually tell a doctor more than a single hormone result, as our post on [testing for perimenopause](/blog/perimenopause-test) explains.
 - **Could I be depressed or anxious?** The guidelines on perimenopausal depression say doctors should look at both mood and menopause symptoms, often using a short questionnaire.
 - **What are my options for low mood or anxiety?** According to the same guidelines, talking therapies and antidepressants are the front-line treatments for depression at this stage.
 - **What can be done about my sleep and night sweats?** Treating what breaks your sleep may also take some pressure off your mood.
