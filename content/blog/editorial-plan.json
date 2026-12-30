@@ -64,8 +64,9 @@
     "volume": 2900,
     "kd": 8,
     "brief": "Trouble falling asleep and staying asleep in perimenopause. What is known about the causes (night sweats, hormone changes, mood, age), what the guidelines recommend first (the behavioural method known as CBT-I) and what its steps are in plain words, what else is offered by a doctor, and the signs of another sleep problem (loud snoring with pauses, restless legs). No product, no dose.",
-    "status": "planned",
-    "format": "symptom"
+    "status": "published",
+    "format": "symptom",
+    "publishedOn": "2026-12-30"
   },
   {
     "order": 5,
@@ -79,7 +80,7 @@
     ],
     "volume": 3600,
     "kd": 5,
-    "brief": "The fluttering or pounding heart, often with a hot flash or at night. What studies say about how common it is, what can set it off, and what a doctor checks. This is a post where safety comes first: the warning signs that mean emergency care (chest pain, fainting, breathlessness) sit in the first screen, and the post never tells her it is 'just hormones'.",
+    "brief": "The fluttering or pounding heart, often with a hot flash or at night. What studies say about how common it is, what can set it off, and what a doctor checks. This is a post where safety comes first: the warning signs that mean emergency care (chest pain, fainting, breathlessness) sit in the first screen, and the post never tells her it is 'just hormones'. First page on 2026-12-30: an answer box, then telehealth and app brands only (joinmidi, forhers, myalloy, flo, mymenopausecentre) and a forum thread: winnable. People also ask \"what vitamin am I lacking\": answer it honestly from a source (what a doctor may check in the blood, such as iron or thyroid), never with a vitamin to take.",
     "status": "planned",
     "format": "symptom"
   },
@@ -133,20 +134,18 @@
   },
   {
     "order": 9,
-    "slug": "perimenopause-doctor",
-    "title": "Which Doctor to See for Perimenopause, and How to Find One Who Listens",
-    "category": "your-doctor",
-    "primary": "perimenopause doctor",
+    "slug": "hot-flashes-during-period",
+    "title": "Hot Flashes During Your Period: Is It Perimenopause?",
+    "category": "body",
+    "primary": "hot flashes during period",
     "secondary": [
-      "perimenopause doctor near me",
-      "menopause specialist",
-      "menopause specialist near me"
+      "hot flashes before period"
     ],
-    "volume": 880,
-    "kd": 1,
-    "brief": "Who treats perimenopause (a family doctor, a gynecologist, a certified menopause practitioner), how to find one with the public directory of The Menopause Society, what to prepare (a symptom and period log, three questions, what she has tried), and what to do when she is told it is 'just stress'. Practical and US-first; link only to directories you opened.",
+    "volume": 5400,
+    "kd": 4,
+    "brief": "Hot flashes that come around her period, often years before periods stop. What is known about why (estrogen falls just before and during a period), how to tell it from other causes of flushing, and what it says about where she is in the transition. A table: hot flashes by timing and what each may mean.",
     "status": "planned",
-    "format": "how-to"
+    "format": "question"
   },
   {
     "order": 10,
@@ -196,18 +195,20 @@
   },
   {
     "order": 13,
-    "slug": "hot-flashes-during-period",
-    "title": "Hot Flashes During Your Period: Is It Perimenopause?",
-    "category": "body",
-    "primary": "hot flashes during period",
+    "slug": "perimenopause-doctor",
+    "title": "Which Doctor to See for Perimenopause, and How to Find One Who Listens",
+    "category": "your-doctor",
+    "primary": "perimenopause doctor",
     "secondary": [
-      "hot flashes before period"
+      "perimenopause doctor near me",
+      "menopause specialist",
+      "menopause specialist near me"
     ],
-    "volume": 5400,
-    "kd": 4,
-    "brief": "Hot flashes that come around her period, often years before periods stop. What is known about why (estrogen falls just before and during a period), how to tell it from other causes of flushing, and what it says about where she is in the transition. A table: hot flashes by timing and what each may mean.",
+    "volume": 880,
+    "kd": 1,
+    "brief": "Who treats perimenopause (a family doctor, a gynecologist, a certified menopause practitioner), how to find one with the public directory of The Menopause Society, what to prepare (a symptom and period log, three questions, what she has tried), and what to do when she is told it is 'just stress'. Practical and US-first; link only to directories you opened. First page on 2026-12-30: three local map results, the Menopause Society's practitioner directory and hospital service pages: the intent is mostly local, so moved down four places; still worth writing for the 'which doctor' question.",
     "status": "planned",
-    "format": "question"
+    "format": "how-to"
   },
   {
     "order": 14,
@@ -319,6 +320,22 @@
   },
   {
     "order": 21,
+    "slug": "dry-mouth-menopause",
+    "title": "Dry Mouth in Menopause: Why It Happens and What Helps",
+    "category": "body",
+    "primary": "dry mouth menopause",
+    "secondary": [
+      "menopause dry mouth",
+      "dry mouth perimenopause"
+    ],
+    "volume": 1600,
+    "kd": 0,
+    "brief": "Symptom post. How a dry mouth feels (sticky, burning, a changed taste, trouble with dry food), what is known about the link with falling estrogen, and the other common causes a doctor or dentist would look at first: medicines that dry the mouth, diabetes, Sjogren's disease, mouth breathing, dehydration. Everyday steps with their source, why a dentist matters (more decay and gum problems), and when to be seen (a sore or lump that does not heal, trouble swallowing, dry eyes as well). No product, no brand of spray or toothpaste. Evidence: first page on 2026-12-29 was mostly sellers (toothpaste, spray) and a telehealth brand, with one review on PubMed Central (Xerostomia: a comprehensive review with a focus on mid-life health, J Midlife Health 2022, PMC9583374), opened 2026-12-30.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 22,
     "slug": "hip-pain-menopause",
     "title": "Hip Pain in Menopause: Why Your Hips Ache and What Helps",
     "category": "body",
@@ -334,7 +351,7 @@
     "format": "symptom"
   },
   {
-    "order": 22,
+    "order": 23,
     "slug": "strength-training-for-menopause-belly",
     "title": "Strength Training for Menopause Belly: What It Can and Cannot Do",
     "category": "options",
@@ -349,7 +366,7 @@
     "format": "how-to"
   },
   {
-    "order": 23,
+    "order": 24,
     "slug": "perimenopause-cramps",
     "title": "Perimenopause Cramps: Cramping With or Without a Period",
     "category": "body",
@@ -364,7 +381,7 @@
     "format": "symptom"
   },
   {
-    "order": 24,
+    "order": 25,
     "slug": "low-estrogen-symptoms",
     "title": "Low Estrogen Symptoms: The Signs, the Causes and What to Ask",
     "category": "glossary",
@@ -379,7 +396,23 @@
     "format": "question"
   },
   {
-    "order": 25,
+    "order": 26,
+    "slug": "dry-eyes-menopause",
+    "title": "Dry Eyes in Menopause: Why They Sting and What Helps",
+    "category": "body",
+    "primary": "dry eyes menopause",
+    "secondary": [
+      "menopause dry eyes",
+      "perimenopause dry eyes"
+    ],
+    "volume": 1000,
+    "kd": 4,
+    "brief": "Symptom post. Gritty, burning or watery eyes, tired eyes at a screen, trouble with contact lenses. What is known about sex hormones and the tear film, the other causes an eye doctor looks at (screens, medicines, contact lenses, autoimmune disease), everyday steps with their source, what an eye doctor can offer, and that studies on hormone therapy and dry eye disagree: report, never recommend. When to be seen urgently: sudden eye pain, a red eye with blurred vision, light sensitivity. No brand of drops. Evidence: first page on 2026-12-29 had Johns Hopkins and a review on PubMed Central (Dry eye syndrome in menopause and perimenopausal age group, J Midlife Health 2017, PMC5496280, opened 2026-12-30), then eye clinics and brand blogs.",
+    "status": "planned",
+    "format": "symptom"
+  },
+  {
+    "order": 27,
     "slug": "bleeding-between-periods-perimenopause",
     "title": "Bleeding Between Periods in Perimenopause: What Needs Checking",
     "category": "body",
@@ -394,7 +427,7 @@
     "format": "symptom"
   },
   {
-    "order": 26,
+    "order": 28,
     "slug": "perimenopause-brain-fog",
     "title": "Perimenopause Brain Fog: Why Words Go Missing and What Helps",
     "category": "mood-and-mind",
@@ -409,7 +442,7 @@
     "format": "symptom"
   },
   {
-    "order": 27,
+    "order": 29,
     "slug": "perimenopause-restless-legs",
     "title": "Restless Legs in Perimenopause: Why Your Legs Will Not Settle at Night",
     "category": "sleep",
@@ -424,7 +457,7 @@
     "format": "symptom"
   },
   {
-    "order": 28,
+    "order": 30,
     "slug": "heavy-periods-perimenopause",
     "title": "Heavy Periods in Perimenopause: What Is Normal and When to Get Help",
     "category": "body",
@@ -439,7 +472,7 @@
     "format": "symptom"
   },
   {
-    "order": 29,
+    "order": 31,
     "slug": "when-does-perimenopause-start",
     "title": "When Does Perimenopause Start? The Usual Age and the First Signs",
     "category": "is-it-perimenopause",
@@ -454,7 +487,7 @@
     "format": "question"
   },
   {
-    "order": 30,
+    "order": 32,
     "slug": "hair-loss-menopause",
     "title": "Menopause Hair Loss: Why Hair Thins and What Is Known to Help",
     "category": "body",
@@ -470,7 +503,7 @@
     "format": "symptom"
   },
   {
-    "order": 31,
+    "order": 33,
     "slug": "perimenopause-diet",
     "title": "Perimenopause Diet: What the Evidence Says About Eating in Your 40s",
     "category": "options",
@@ -485,7 +518,7 @@
     "format": "comparison"
   },
   {
-    "order": 32,
+    "order": 34,
     "slug": "perimenopause-low-libido",
     "title": "Low Libido in Perimenopause: Why Desire Changes and What Helps",
     "category": "body",
@@ -500,7 +533,7 @@
     "format": "symptom"
   },
   {
-    "order": 33,
+    "order": 35,
     "slug": "average-age-for-menopause",
     "title": "The Average Age for Menopause, and What Changes It",
     "category": "is-it-perimenopause",
@@ -515,7 +548,7 @@
     "format": "question"
   },
   {
-    "order": 34,
+    "order": 36,
     "slug": "perimenopause-and-joint-pain",
     "title": "Joint Pain in Perimenopause: Why Everything Aches and What Helps",
     "category": "body",
@@ -531,7 +564,7 @@
     "format": "symptom"
   },
   {
-    "order": 35,
+    "order": 37,
     "slug": "perimenopause-supplements",
     "title": "Perimenopause Supplements: What the Evidence Actually Says",
     "category": "options",
@@ -546,7 +579,7 @@
     "format": "comparison"
   },
   {
-    "order": 36,
+    "order": 38,
     "slug": "how-long-does-menopause-last",
     "title": "How Long Does Menopause Last? Symptoms Year by Year",
     "category": "is-it-perimenopause",
@@ -561,7 +594,7 @@
     "format": "question"
   },
   {
-    "order": 37,
+    "order": 39,
     "slug": "perimenopause-at-35",
     "title": "Perimenopause at 35: Is It Possible, and What Else It Could Be",
     "category": "is-it-perimenopause",
@@ -578,7 +611,7 @@
     "format": "question"
   },
   {
-    "order": 38,
+    "order": 40,
     "slug": "does-hrt-cause-weight-gain",
     "title": "Does HRT Cause Weight Gain? What the Trials Found",
     "category": "options",
@@ -593,7 +626,7 @@
     "format": "question"
   },
   {
-    "order": 39,
+    "order": 41,
     "slug": "stages-of-menopause",
     "title": "The Stages of Menopause: Perimenopause, Menopause, Postmenopause",
     "category": "glossary",
@@ -608,7 +641,7 @@
     "format": "glossary"
   },
   {
-    "order": 40,
+    "order": 42,
     "slug": "menopause-night-sweats",
     "title": "Menopause Night Sweats: Why They Happen and What Helps You Sleep",
     "category": "sleep",
@@ -625,7 +658,7 @@
     "format": "symptom"
   },
   {
-    "order": 41,
+    "order": 43,
     "slug": "premenopause-vs-perimenopause",
     "title": "Premenopause vs Perimenopause: What Is the Difference?",
     "category": "glossary",
@@ -640,7 +673,7 @@
     "format": "question"
   },
   {
-    "order": 42,
+    "order": 44,
     "slug": "perimenopause-vs-menopause",
     "title": "Perimenopause vs Menopause: What Changes, and How It Is Worked Out",
     "category": "is-it-perimenopause",
@@ -655,7 +688,7 @@
     "format": "question"
   },
   {
-    "order": 43,
+    "order": 45,
     "slug": "how-long-does-perimenopause-last",
     "title": "How Long Does Perimenopause Last?",
     "category": "is-it-perimenopause",
@@ -670,7 +703,7 @@
     "format": "question"
   },
   {
-    "order": 44,
+    "order": 46,
     "slug": "irregular-periods-perimenopause",
     "title": "Irregular Periods in Perimenopause: What to Expect, Phase by Phase",
     "category": "body",
@@ -686,7 +719,7 @@
     "format": "symptom"
   },
   {
-    "order": 45,
+    "order": 47,
     "slug": "what-are-the-34-symptoms-of-perimenopause",
     "title": "The 34 Symptoms of Perimenopause: The List, and Where It Comes From",
     "category": "is-it-perimenopause",
@@ -701,7 +734,7 @@
     "format": "question"
   },
   {
-    "order": 46,
+    "order": 48,
     "slug": "what-does-progesterone-do",
     "title": "What Does Progesterone Do? A Plain Guide for Your Forties",
     "category": "glossary",
@@ -716,7 +749,7 @@
     "format": "glossary"
   },
   {
-    "order": 47,
+    "order": 49,
     "slug": "menopause-belly",
     "title": "Menopause Belly: Why Your Waist Changes and What Is in Your Control",
     "category": "body",
@@ -731,7 +764,7 @@
     "format": "symptom"
   },
   {
-    "order": 48,
+    "order": 50,
     "slug": "hrt-side-effects",
     "title": "HRT Side Effects: The Common, the Rare and What to Report",
     "category": "options",
@@ -746,7 +779,7 @@
     "format": "question"
   },
   {
-    "order": 49,
+    "order": 51,
     "slug": "perimenopause-weight-gain",
     "title": "Perimenopause Weight Gain: Why It Happens and What Helps",
     "category": "body",
@@ -761,7 +794,7 @@
     "format": "symptom"
   },
   {
-    "order": 50,
+    "order": 52,
     "slug": "hrt-pros-and-cons",
     "title": "HRT Pros and Cons: What the Guidelines Say in 2027",
     "category": "options",
@@ -776,7 +809,7 @@
     "format": "comparison"
   },
   {
-    "order": 51,
+    "order": 53,
     "slug": "what-is-perimenopause",
     "title": "What Is Perimenopause? A Clear Guide to the Years Before Menopause",
     "category": "is-it-perimenopause",
@@ -792,7 +825,7 @@
     "format": "question"
   },
   {
-    "order": 52,
+    "order": 54,
     "slug": "does-hormone-replacement-therapy-cause-cancer",
     "title": "Does HRT Cause Cancer? What the Research Shows",
     "category": "options",
@@ -807,7 +840,7 @@
     "format": "question"
   },
   {
-    "order": 53,
+    "order": 55,
     "slug": "perimenopause-treatment",
     "title": "Perimenopause Treatment: Every Option, and What Each Is For",
     "category": "options",
@@ -822,7 +855,7 @@
     "format": "comparison"
   },
   {
-    "order": 54,
+    "order": 56,
     "slug": "perimenopause-depression",
     "title": "Perimenopause Depression: The Signs, the Risk and Getting Help",
     "category": "mood-and-mind",
@@ -837,7 +870,7 @@
     "format": "symptom"
   },
   {
-    "order": 55,
+    "order": 57,
     "slug": "bleeding-after-menopause",
     "title": "Bleeding After Menopause: Why It Always Needs Checking",
     "category": "your-doctor",
@@ -852,7 +885,7 @@
     "format": "question"
   },
   {
-    "order": 56,
+    "order": 58,
     "slug": "mood-swings-perimenopause",
     "title": "Perimenopause Mood Swings: What Is Happening and What Helps",
     "category": "mood-and-mind",
@@ -867,7 +900,7 @@
     "format": "symptom"
   },
   {
-    "order": 57,
+    "order": 59,
     "slug": "how-long-do-hot-flashes-last",
     "title": "How Long Do Hot Flashes Last? One Flash, and the Years",
     "category": "body",
@@ -882,7 +915,7 @@
     "format": "question"
   },
   {
-    "order": 58,
+    "order": 60,
     "slug": "what-causes-hot-flashes",
     "title": "What Causes Hot Flashes? The Body's Thermostat, Explained",
     "category": "body",
@@ -897,7 +930,7 @@
     "format": "question"
   },
   {
-    "order": 59,
+    "order": 61,
     "slug": "perimenopause-symptoms",
     "title": "Perimenopause Symptoms: The Full Guide, by What You Are Feeling",
     "category": "is-it-perimenopause",
@@ -913,7 +946,7 @@
     "format": "question"
   },
   {
-    "order": 60,
+    "order": 62,
     "slug": "what-do-hot-flashes-feel-like",
     "title": "What Do Hot Flashes Feel Like? How to Know if That Was One",
     "category": "body",
@@ -928,7 +961,7 @@
     "format": "question"
   },
   {
-    "order": 61,
+    "order": 63,
     "slug": "hrt-in-perimenopause",
     "title": "HRT in Perimenopause: Can You Start Before Your Periods Stop?",
     "category": "options",

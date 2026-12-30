@@ -71,9 +71,9 @@ figures below as where to look first, not as a forecast of traffic.
   ages 35 to 38 are one post; "hrt pros and cons" carries "benefits of hrt". The second
   wording is a secondary keyword, not a second page.
 - **Clusters and their pillars**: the symptom posts lead to "Perimenopause symptoms"
-  (59); the option posts to "Perimenopause treatment" (53); the word posts to "What is
-  perimenopause" (51) and "The stages of menopause" (39); the aches to "Joint pain in
-  perimenopause" (34).
+  (61); the option posts to "Perimenopause treatment" (55); the word posts to "What is
+  perimenopause" (53) and "The stages of menopause" (41); the aches to "Joint pain in
+  perimenopause" (36).
 - **Every brief carries its caution.** Where a topic could do harm (the heart, bleeding,
   depression, cancer, supplements, hormone therapy), the brief says what the first screen
   must say and what the post never does.
@@ -91,11 +91,9 @@ figures below as where to look first, not as a forecast of traffic.
 
 ## The queue
 
-61 topics, all `planned`, on 2026-12-27. Together their primary keywords are searched about
-738,000 times a month.
+63 topics on 2026-12-30: 4 published (1, 2, 3, 4), 59 planned. Together their primary keywords are searched about 741,000 times a month.
 
-By category: body 22, is-it-perimenopause 11, options 10, sleep 6, glossary 5,
-mood-and-mind 5, your-doctor 2. By difficulty: 28 under KD 10, 17 from 10 to 19, 13 from 20
+By category: body 24, is-it-perimenopause 11, options 10, sleep 6, mood-and-mind 5, glossary 5, your-doctor 2. By difficulty: 30 under KD 10, 17 from 10 to 19, 13 from 20
 to 35, 3 above 35 (the last pillars).
 
 | # | Post | Search | Volume | KD | Category | Format |
@@ -108,11 +106,11 @@ to 35, 3 above 35 (the last pillars).
 | 6 | Can You Get Pregnant During Perimenopause? | can you get pregnant during perimenopause | 6,600 | 0 | is-it-perimenopause | question |
 | 7 | Why Do I Keep Waking Up at 3am? What Is Going On and What Helps | why do i keep waking up at 3am | 6,600 | 25 | sleep | question |
 | 8 | Dizziness in Perimenopause: Causes, What Helps, When to Get Checked | dizziness perimenopause | 2,400 | 0 | body | symptom |
-| 9 | Which Doctor to See for Perimenopause, and How to Find One Who Listens | perimenopause doctor | 880 | 1 | your-doctor | how-to |
+| 9 | Hot Flashes During Your Period: Is It Perimenopause? | hot flashes during period | 5,400 | 4 | body | question |
 | 10 | Night Sweats Before Your Period: Is It Perimenopause? | night sweats before period | 3,600 | 4 | sleep | question |
 | 11 | Breast Pain in Perimenopause: Why It Happens and What Eases It | perimenopause breast pain | 5,400 | 0 | body | symptom |
 | 12 | Perimenopause Anxiety: Why It Can Start Now, and What Helps | perimenopause anxiety | 2,400 | 15 | mood-and-mind | symptom |
-| 13 | Hot Flashes During Your Period: Is It Perimenopause? | hot flashes during period | 5,400 | 4 | body | question |
+| 13 | Which Doctor to See for Perimenopause, and How to Find One Who Listens | perimenopause doctor | 880 | 1 | your-doctor | how-to |
 | 14 | Itchy Skin in Perimenopause: Causes and What Calms It | perimenopause itching | 4,400 | 0 | body | symptom |
 | 15 | Low Progesterone Symptoms: What They Are and What They Are Not | low progesterone symptoms | 27,100 | 0 | glossary | question |
 | 16 | Can Perimenopause Cause Nausea? | can perimenopause cause nausea | 5,400 | 0 | body | question |
@@ -120,48 +118,53 @@ to 35, 3 above 35 (the last pillars).
 | 18 | Perimenopause Bloating: Why It Happens and What Eases It | perimenopause bloating | 2,400 | 0 | body | symptom |
 | 19 | Perimenopause Headaches and Migraines: Why They Change and What Helps | perimenopause and headaches | 3,600 | 4 | body | symptom |
 | 20 | Sleep Aids for Menopause: What the Evidence Says About Each Kind | sleep aids for menopause | 1,900 | 3 | sleep | comparison |
-| 21 | Hip Pain in Menopause: Why Your Hips Ache and What Helps | hip pain menopause | 4,400 | 0 | body | symptom |
-| 22 | Strength Training for Menopause Belly: What It Can and Cannot Do | strength training for menopause belly | 2,400 | 5 | options | how-to |
-| 23 | Perimenopause Cramps: Cramping With or Without a Period | perimenopause cramps | 1,900 | 0 | body | symptom |
-| 24 | Low Estrogen Symptoms: The Signs, the Causes and What to Ask | low estrogen symptoms | 27,100 | 8 | glossary | question |
-| 25 | Bleeding Between Periods in Perimenopause: What Needs Checking | bleeding between periods perimenopause | 3,600 | 8 | body | symptom |
-| 26 | Perimenopause Brain Fog: Why Words Go Missing and What Helps | perimenopause brain fog | 2,400 | 14 | mood-and-mind | symptom |
-| 27 | Restless Legs in Perimenopause: Why Your Legs Will Not Settle at Night | perimenopause restless legs | 390 | 0 | sleep | symptom |
-| 28 | Heavy Periods in Perimenopause: What Is Normal and When to Get Help | heavy periods perimenopause | 3,600 | 6 | body | symptom |
-| 29 | When Does Perimenopause Start? The Usual Age and the First Signs | when does perimenopause start | 33,100 | 14 | is-it-perimenopause | question |
-| 30 | Menopause Hair Loss: Why Hair Thins and What Is Known to Help | hair loss menopause | 5,400 | 7 | body | symptom |
-| 31 | Perimenopause Diet: What the Evidence Says About Eating in Your 40s | perimenopause diet | 4,400 | 9 | options | comparison |
-| 32 | Low Libido in Perimenopause: Why Desire Changes and What Helps | perimenopause low libido | 720 | 13 | body | symptom |
-| 33 | The Average Age for Menopause, and What Changes It | average age for menopause | 18,100 | 11 | is-it-perimenopause | question |
-| 34 | Joint Pain in Perimenopause: Why Everything Aches and What Helps | perimenopause and joint pain | 3,600 | 8 | body | symptom |
-| 35 | Perimenopause Supplements: What the Evidence Actually Says | perimenopause supplements | 14,800 | 10 | options | comparison |
-| 36 | How Long Does Menopause Last? Symptoms Year by Year | how long does menopause last | 33,100 | 13 | is-it-perimenopause | question |
-| 37 | Perimenopause at 35: Is It Possible, and What Else It Could Be | perimenopause at 35 | 880 | 16 | is-it-perimenopause | question |
-| 38 | Does HRT Cause Weight Gain? What the Trials Found | does hrt cause weight gain | 8,100 | 10 | options | question |
-| 39 | The Stages of Menopause: Perimenopause, Menopause, Postmenopause | stages of menopause | 5,400 | 13 | glossary | glossary |
-| 40 | Menopause Night Sweats: Why They Happen and What Helps You Sleep | menopause night sweats | 1,900 | 22 | sleep | symptom |
-| 41 | Premenopause vs Perimenopause: What Is the Difference? | premenopause vs perimenopause | 9,900 | 16 | glossary | question |
-| 42 | Perimenopause vs Menopause: What Changes, and How It Is Worked Out | perimenopause vs menopause | 9,900 | 18 | is-it-perimenopause | question |
-| 43 | How Long Does Perimenopause Last? | how long does perimenopause last | 12,100 | 18 | is-it-perimenopause | question |
-| 44 | Irregular Periods in Perimenopause: What to Expect, Phase by Phase | irregular periods perimenopause | 14,800 | 12 | body | symptom |
-| 45 | The 34 Symptoms of Perimenopause: The List, and Where It Comes From | what are the 34 symptoms of perimenopause | 5,400 | 18 | is-it-perimenopause | question |
-| 46 | What Does Progesterone Do? A Plain Guide for Your Forties | what does progesterone do | 12,100 | 17 | glossary | glossary |
-| 47 | Menopause Belly: Why Your Waist Changes and What Is in Your Control | menopause belly | 3,600 | 13 | body | symptom |
-| 48 | HRT Side Effects: The Common, the Rare and What to Report | hrt side effects | 12,100 | 21 | options | question |
-| 49 | Perimenopause Weight Gain: Why It Happens and What Helps | perimenopause weight gain | 5,400 | 24 | body | symptom |
-| 50 | HRT Pros and Cons: What the Guidelines Say in 2027 | hrt pros and cons | 2,900 | 26 | options | comparison |
-| 51 | What Is Perimenopause? A Clear Guide to the Years Before Menopause | what is perimenopause | 49,500 | 24 | is-it-perimenopause | question |
-| 52 | Does HRT Cause Cancer? What the Research Shows | does hormone replacement therapy cause cancer | 4,400 | 23 | options | question |
-| 53 | Perimenopause Treatment: Every Option, and What Each Is For | perimenopause treatment | 9,900 | 24 | options | comparison |
-| 54 | Perimenopause Depression: The Signs, the Risk and Getting Help | perimenopause depression | 2,400 | 28 | mood-and-mind | symptom |
-| 55 | Bleeding After Menopause: Why It Always Needs Checking | bleeding after menopause | 12,100 | 29 | your-doctor | question |
-| 56 | Perimenopause Mood Swings: What Is Happening and What Helps | mood swings perimenopause | 1,600 | 30 | mood-and-mind | symptom |
-| 57 | How Long Do Hot Flashes Last? One Flash, and the Years | how long do hot flashes last | 5,400 | 32 | body | question |
-| 58 | What Causes Hot Flashes? The Body's Thermostat, Explained | what causes hot flashes | 6,600 | 32 | body | question |
-| 59 | Perimenopause Symptoms: The Full Guide, by What You Are Feeling | perimenopause symptoms | 201,000 | 41 | is-it-perimenopause | question |
-| 60 | What Do Hot Flashes Feel Like? How to Know if That Was One | what do hot flashes feel like | 5,400 | 39 | body | question |
-| 61 | HRT in Perimenopause: Can You Start Before Your Periods Stop? | hrt in perimenopause | 60,500 | 39 | options | question |
+| 21 | Dry Mouth in Menopause: Why It Happens and What Helps | dry mouth menopause | 1,600 | 0 | body | symptom |
+| 22 | Hip Pain in Menopause: Why Your Hips Ache and What Helps | hip pain menopause | 4,400 | 0 | body | symptom |
+| 23 | Strength Training for Menopause Belly: What It Can and Cannot Do | strength training for menopause belly | 2,400 | 5 | options | how-to |
+| 24 | Perimenopause Cramps: Cramping With or Without a Period | perimenopause cramps | 1,900 | 0 | body | symptom |
+| 25 | Low Estrogen Symptoms: The Signs, the Causes and What to Ask | low estrogen symptoms | 27,100 | 8 | glossary | question |
+| 26 | Dry Eyes in Menopause: Why They Sting and What Helps | dry eyes menopause | 1,000 | 4 | body | symptom |
+| 27 | Bleeding Between Periods in Perimenopause: What Needs Checking | bleeding between periods perimenopause | 3,600 | 8 | body | symptom |
+| 28 | Perimenopause Brain Fog: Why Words Go Missing and What Helps | perimenopause brain fog | 2,400 | 14 | mood-and-mind | symptom |
+| 29 | Restless Legs in Perimenopause: Why Your Legs Will Not Settle at Night | perimenopause restless legs | 390 | 0 | sleep | symptom |
+| 30 | Heavy Periods in Perimenopause: What Is Normal and When to Get Help | heavy periods perimenopause | 3,600 | 6 | body | symptom |
+| 31 | When Does Perimenopause Start? The Usual Age and the First Signs | when does perimenopause start | 33,100 | 14 | is-it-perimenopause | question |
+| 32 | Menopause Hair Loss: Why Hair Thins and What Is Known to Help | hair loss menopause | 5,400 | 7 | body | symptom |
+| 33 | Perimenopause Diet: What the Evidence Says About Eating in Your 40s | perimenopause diet | 4,400 | 9 | options | comparison |
+| 34 | Low Libido in Perimenopause: Why Desire Changes and What Helps | perimenopause low libido | 720 | 13 | body | symptom |
+| 35 | The Average Age for Menopause, and What Changes It | average age for menopause | 18,100 | 11 | is-it-perimenopause | question |
+| 36 | Joint Pain in Perimenopause: Why Everything Aches and What Helps | perimenopause and joint pain | 3,600 | 8 | body | symptom |
+| 37 | Perimenopause Supplements: What the Evidence Actually Says | perimenopause supplements | 14,800 | 10 | options | comparison |
+| 38 | How Long Does Menopause Last? Symptoms Year by Year | how long does menopause last | 33,100 | 13 | is-it-perimenopause | question |
+| 39 | Perimenopause at 35: Is It Possible, and What Else It Could Be | perimenopause at 35 | 880 | 16 | is-it-perimenopause | question |
+| 40 | Does HRT Cause Weight Gain? What the Trials Found | does hrt cause weight gain | 8,100 | 10 | options | question |
+| 41 | The Stages of Menopause: Perimenopause, Menopause, Postmenopause | stages of menopause | 5,400 | 13 | glossary | glossary |
+| 42 | Menopause Night Sweats: Why They Happen and What Helps You Sleep | menopause night sweats | 1,900 | 22 | sleep | symptom |
+| 43 | Premenopause vs Perimenopause: What Is the Difference? | premenopause vs perimenopause | 9,900 | 16 | glossary | question |
+| 44 | Perimenopause vs Menopause: What Changes, and How It Is Worked Out | perimenopause vs menopause | 9,900 | 18 | is-it-perimenopause | question |
+| 45 | How Long Does Perimenopause Last? | how long does perimenopause last | 12,100 | 18 | is-it-perimenopause | question |
+| 46 | Irregular Periods in Perimenopause: What to Expect, Phase by Phase | irregular periods perimenopause | 14,800 | 12 | body | symptom |
+| 47 | The 34 Symptoms of Perimenopause: The List, and Where It Comes From | what are the 34 symptoms of perimenopause | 5,400 | 18 | is-it-perimenopause | question |
+| 48 | What Does Progesterone Do? A Plain Guide for Your Forties | what does progesterone do | 12,100 | 17 | glossary | glossary |
+| 49 | Menopause Belly: Why Your Waist Changes and What Is in Your Control | menopause belly | 3,600 | 13 | body | symptom |
+| 50 | HRT Side Effects: The Common, the Rare and What to Report | hrt side effects | 12,100 | 21 | options | question |
+| 51 | Perimenopause Weight Gain: Why It Happens and What Helps | perimenopause weight gain | 5,400 | 24 | body | symptom |
+| 52 | HRT Pros and Cons: What the Guidelines Say in 2027 | hrt pros and cons | 2,900 | 26 | options | comparison |
+| 53 | What Is Perimenopause? A Clear Guide to the Years Before Menopause | what is perimenopause | 49,500 | 24 | is-it-perimenopause | question |
+| 54 | Does HRT Cause Cancer? What the Research Shows | does hormone replacement therapy cause cancer | 4,400 | 23 | options | question |
+| 55 | Perimenopause Treatment: Every Option, and What Each Is For | perimenopause treatment | 9,900 | 24 | options | comparison |
+| 56 | Perimenopause Depression: The Signs, the Risk and Getting Help | perimenopause depression | 2,400 | 28 | mood-and-mind | symptom |
+| 57 | Bleeding After Menopause: Why It Always Needs Checking | bleeding after menopause | 12,100 | 29 | your-doctor | question |
+| 58 | Perimenopause Mood Swings: What Is Happening and What Helps | mood swings perimenopause | 1,600 | 30 | mood-and-mind | symptom |
+| 59 | How Long Do Hot Flashes Last? One Flash, and the Years | how long do hot flashes last | 5,400 | 32 | body | question |
+| 60 | What Causes Hot Flashes? The Body's Thermostat, Explained | what causes hot flashes | 6,600 | 32 | body | question |
+| 61 | Perimenopause Symptoms: The Full Guide, by What You Are Feeling | perimenopause symptoms | 201,000 | 41 | is-it-perimenopause | question |
+| 62 | What Do Hot Flashes Feel Like? How to Know if That Was One | what do hot flashes feel like | 5,400 | 39 | body | question |
+| 63 | HRT in Perimenopause: Can You Start Before Your Periods Stop? | hrt in perimenopause | 60,500 | 39 | options | question |
 
 ## What changed
 
 - 2026-12-27: the plan was built, 61 topics, none published.
+- 2026-12-27 to 2026-12-30: posts 1 to 4 published (fatigue, rage, the test, insomnia).
+- 2026-12-30: two topics added from the research of 2026-12-29, "dry mouth menopause" (21, about 1,600 a month, KD 0) and "dry eyes menopause" (26, about 1,000, KD 4); the topics after each moved down. A review on PubMed Central supports each.
+- 2026-12-30: "perimenopause doctor" (now 13) and "hot flashes during period" (now 9) swapped: the first page for the doctor search is local maps, a directory and hospital pages.
