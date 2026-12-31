@@ -81,8 +81,9 @@
     "volume": 3600,
     "kd": 5,
     "brief": "The fluttering or pounding heart, often with a hot flash or at night. What studies say about how common it is, what can set it off, and what a doctor checks. This is a post where safety comes first: the warning signs that mean emergency care (chest pain, fainting, breathlessness) sit in the first screen, and the post never tells her it is 'just hormones'. First page on 2026-12-30: an answer box, then telehealth and app brands only (joinmidi, forhers, myalloy, flo, mymenopausecentre) and a forum thread: winnable. People also ask \"what vitamin am I lacking\": answer it honestly from a source (what a doctor may check in the blood, such as iron or thyroid), never with a vitamin to take.",
-    "status": "planned",
-    "format": "symptom"
+    "status": "published",
+    "format": "symptom",
+    "publishedOn": "2026-12-31"
   },
   {
     "order": 6,

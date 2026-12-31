@@ -91,7 +91,7 @@ figures below as where to look first, not as a forecast of traffic.
 
 ## The queue
 
-63 topics on 2026-12-30: 4 published (1, 2, 3, 4), 59 planned. Together their primary keywords are searched about 741,000 times a month.
+63 topics on 2026-12-31: 5 published (1 to 5), 58 planned. Together their primary keywords are searched about 741,000 times a month.
 
 By category: body 24, is-it-perimenopause 11, options 10, sleep 6, mood-and-mind 5, glossary 5, your-doctor 2. By difficulty: 30 under KD 10, 17 from 10 to 19, 13 from 20
 to 35, 3 above 35 (the last pillars).
@@ -165,6 +165,6 @@ to 35, 3 above 35 (the last pillars).
 ## What changed
 
 - 2026-12-27: the plan was built, 61 topics, none published.
-- 2026-12-27 to 2026-12-30: posts 1 to 4 published (fatigue, rage, the test, insomnia).
+- 2026-12-27 to 2026-12-31: posts 1 to 5 published (fatigue, rage, the test, insomnia, heart palpitations).
 - 2026-12-30: two topics added from the research of 2026-12-29, "dry mouth menopause" (21, about 1,600 a month, KD 0) and "dry eyes menopause" (26, about 1,000, KD 4); the topics after each moved down. A review on PubMed Central supports each.
 - 2026-12-30: "perimenopause doctor" (now 13) and "hot flashes during period" (now 9) swapped: the first page for the doctor search is local maps, a directory and hospital pages.

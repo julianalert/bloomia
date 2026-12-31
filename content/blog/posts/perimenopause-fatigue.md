@@ -90,7 +90,7 @@ Night sweats are hot flashes that happen in your sleep. You may wake soaked, or 
 
 ### Heavier periods
 
-In perimenopause, periods can become lighter or heavier, shorter or longer, or skip altogether. When they are heavier, you lose more iron. The [NHS lists feeling tired or short of breath a lot](https://www.nhs.uk/conditions/heavy-periods/) among the signs of heavy periods, and a doctor may check your blood for iron deficiency anemia.
+In perimenopause, periods can become lighter or heavier, shorter or longer, or skip altogether. When they are heavier, you lose more iron. The [NHS lists feeling tired or short of breath a lot](https://www.nhs.uk/conditions/heavy-periods/) among the signs of heavy periods, and a doctor may check your blood for iron deficiency anemia. Low iron can also make your heartbeat more noticeable, as our post on [heart palpitations in perimenopause](/blog/perimenopause-heart-palpitations) explains.
 
 ### Mood
 
