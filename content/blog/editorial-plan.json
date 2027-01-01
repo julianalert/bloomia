@@ -97,8 +97,9 @@
     "volume": 6600,
     "kd": 0,
     "brief": "Yes, until menopause is confirmed: say it in the first sentence. Why ovulation still happens with irregular periods, what the guidelines say about how long contraception is needed (by age), why a missed period is not proof either way, and what to ask a doctor. Keep to the guidelines; name no brand of contraceptive.",
-    "status": "planned",
-    "format": "question"
+    "status": "published",
+    "format": "question",
+    "publishedOn": "2027-01-01"
   },
   {
     "order": 7,

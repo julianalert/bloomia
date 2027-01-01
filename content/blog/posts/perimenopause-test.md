@@ -107,7 +107,7 @@ At-home kits sold for perimenopause usually measure FSH in urine. The [FDA expla
 
 Some companies also sell blood or saliva panels that measure several hormones at once. The same problem applies: one sample cannot show a pattern that changes from week to week. Whatever you use, the FDA's advice is to discuss your symptoms and your results with your doctor.
 
-> **Good to know:** You can still get pregnant in perimenopause, even with irregular periods. [The Menopause Society notes](https://menopause.org/patient-education/menopause-topics/perimenopause) that women who do not want a pregnancy are advised to use birth control until 1 year after their final period. Talk to your clinician before making any change.
+> **Good to know:** You can still get pregnant in perimenopause, even with irregular periods. [The Menopause Society notes](https://menopause.org/patient-education/menopause-topics/perimenopause) that women who do not want a pregnancy are advised to use birth control until 1 year after their final period. Talk to your clinician before making any change. The post on [pregnancy during perimenopause](/blog/can-you-get-pregnant-during-perimenopause) covers how long birth control is usually needed.
 
 ## What to bring to your doctor instead
 
