@@ -104,7 +104,7 @@ Anger and irritability are not specific to perimenopause, and several other caus
 | Possible cause | What might point to it | Who can help |
 |---|---|---|
 | Depression | Feeling low, flat or hopeless, losing interest in things, irritability most days | Your doctor or a mental health professional |
-| Anxiety | Constant worry, tension, a racing heart, trouble relaxing | Your doctor or a mental health professional |
+| Anxiety | Constant worry, tension, a [racing heart](/blog/perimenopause-heart-palpitations), trouble relaxing | Your doctor or a mental health professional |
 | Lack of sleep | Waking often, night sweats, snoring or gasping in your sleep | Your doctor |
 | Ongoing stress | Anger tied to one place, person or load you carry | A counselor, your doctor |
 | Alcohol or other substances | Anger that is worse after drinking or the morning after | Your doctor |

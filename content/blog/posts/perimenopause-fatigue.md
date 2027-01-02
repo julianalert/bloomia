@@ -82,7 +82,7 @@ There is rarely one cause. The tiredness usually comes from several changes at o
 
 ### Broken sleep
 
-Sleep is a large part of it. In the [Study of Women's Health Across the Nation](https://pmc.ncbi.nlm.nih.gov/articles/PMC2491500/), which followed 3,045 women aged 42 to 52 in the US with yearly visits over several years, trouble falling asleep and staying asleep became more common as women moved through the menopausal transition. At the start of the study, 28.0% of women who were still premenopausal and 34.3% of those in early perimenopause reported a sleep difficulty at least three times a week. Falling estrogen levels were linked to more trouble sleeping. Our post on [perimenopause insomnia](/blog/perimenopause-insomnia) looks at what the guidelines recommend first when trouble sleeping lasts.
+Sleep is a large part of it. In the [Study of Women's Health Across the Nation](https://pmc.ncbi.nlm.nih.gov/articles/PMC2491500/), which followed 3,045 women aged 42 to 52 in the US with yearly visits over several years, trouble falling asleep and staying asleep became more common as women moved through the menopausal transition. At the start of the study, 28.0% of women who were still premenopausal and 34.3% of those in early perimenopause reported a sleep difficulty at least three times a week. Falling estrogen levels were linked to more trouble sleeping. Our post on [perimenopause insomnia](/blog/perimenopause-insomnia) looks at what the guidelines recommend first when trouble sleeping lasts. If it is the early hours that break your sleep, our post on [waking up at 3am](/blog/why-do-i-keep-waking-up-at-3am) looks at what can wake you and what to do in the moment.
 
 ### Night sweats
 

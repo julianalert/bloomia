@@ -121,7 +121,7 @@ There is evidence from women at this stage. In [a randomized trial of 106 women 
 
 > **Good to know:** The 2021 guideline notes that early in CBT-I many people feel sleepier, more tired or more irritable during the day, mostly while time in bed is being limited. It says this step may not suit people who drive or operate machinery for work, or who have a history of mania or seizures. It is best done with a clinician who can adjust it. Do not drive when you feel sleepy.
 
-If you are awake at 3am tonight, the same ideas apply in small: if you have been lying awake for what feels like a long while, get up, sit somewhere dim and quiet, and go back when you feel sleepy. Our coming post on waking up at 3am will look at that night in more detail.
+If you are awake at 3am tonight, the same ideas apply in small: if you have been lying awake for what feels like a long while, get up, sit somewhere dim and quiet, and go back when you feel sleepy. Our post on [why you keep waking up at 3am](/blog/why-do-i-keep-waking-up-at-3am) looks at that night in more detail.
 
 ## What you can do in the meantime
 

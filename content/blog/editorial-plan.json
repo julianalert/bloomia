@@ -114,8 +114,9 @@
     "volume": 6600,
     "kd": 25,
     "brief": "The search closest to what Bloomia's customers describe. Why waking in the second half of the night is common in midlife (lighter sleep late in the night, night sweats, alcohol, worry, the clock-watching loop), what to do when it happens tonight, and what to change over two weeks. The signs that it is something else (sleep apnea, low mood). The assessment link fits best after the 'what to change' section.",
-    "status": "planned",
-    "format": "question"
+    "status": "published",
+    "format": "question",
+    "publishedOn": "2027-01-02"
   },
   {
     "order": 8,
